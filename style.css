@@ -1,4 +1,4 @@
-:root { color-scheme: light; --ink:#12284c; --soft:#4d626c; --line:#d5dfe3; --snow:#edf3f5; --go:#d9331f;
+:root { color-scheme: light; --ink:#14262e; --soft:#4d626c; --line:#d5dfe3; --snow:#edf3f5; --go:#d9331f;
   --blue:#1766c2; --red:#cf2435; --black:#14181a; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--snow); color:var(--ink); font:16px/1.45 -apple-system,"Avenir Next","Segoe UI",sans-serif; }
@@ -89,7 +89,7 @@ details[open] .hint::after { content:"\2212"; }
 [data-page=welcome] { background:var(--go); color:#fff; padding:0; overflow:hidden; }
 [data-page=welcome] main { max-width:none; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 24px 6vh; }
 .ride { width:min(46vw,28vh,200px); overflow:visible; fill:none; stroke:currentColor; stroke-width:32; stroke-linecap:round; stroke-linejoin:round; }
-.sky { fill:var(--ink); stroke:none; }
+.sky { fill:#8ec9dc; stroke:none; }
 .cabin { animation:ride 1.8s cubic-bezier(.16,.8,.3,1) both; }
 @keyframes ride { from { transform:translate(-1500px,146.7px); } }
 [data-page=welcome] h1 { margin:40px 0 0; font:700 clamp(26px,9vw,42px)/1 "Libre Caslon Text","Times New Roman",serif; letter-spacing:.06em; text-transform:uppercase; }
