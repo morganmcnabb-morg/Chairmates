@@ -16,9 +16,10 @@ A social ski app that answers one question: **where should I ski next?** It trac
 - [x] **Level**: "Ski this next" only suggests runs that suit it (beginner blue, intermediate blue and red, advanced any)
 - [x] **Profile**: name, home mountain, level, totals, ski days. Birthday only shows in my own edit list. Friends have one too (sample data)
 - [ ] **Add friends**: last onboarding step, needs accounts
-- [x] **Homepage**: a chairlift with me and my group on the chairs, and a free seat to invite someone. Start day seats me. Then group and conditions; the feed stays on its own page. Conditions and locations are sample data
+- [x] **Homepage**: a chairlift with me and my group on the chairs, and a free seat to invite someone. Start day seats me. Then group and conditions; the feed stays on its own page. Mates' locations are sample data
 - [x] **1. Feed**: first version built with made-up data, awaiting my verdict
 - [ ] **2. Record**: big Start/Stop, live vertical, run count, lift or run
+- [x] **Conditions**: real open lifts and runs, snow, avalanche level and weather for my home mountain, on a real map. Vote runs or the mountain up or down, and comment. Votes last 12 hours, comments 48
 - [ ] **3. Rate this run**: one tap on the lift (good, icy, crowded)
 - [ ] **4. Live map**: friends, and runs that are good now
 - [ ] **5. Day summary**: shown on stop, can be posted to the feed
@@ -37,7 +38,9 @@ The problem: finding friends and adding people to groups is hard in Slopes.
 - Prototype as a web page first. The iPhone app comes after Xcode is installed.
 
 - Look: sleek and clean, lots of white space, few controls. It should not look like Slopes.
-- Run ratings older than 2 hours are ignored.
+- Conditions data: LiftRadar for lifts and snow (about three times a day, Europe only), Open-Meteo for weather. Liftie was ruled out because it blocks apps. Ask LiftRadar, the resorts and Open-Meteo about terms before charging money.
+- Real run lines are drawn for St. Anton only. Other mountains get lists and a plain map.
+- Comments on runs are public to all signed-in skiers. Reporting and blocking are needed before launch.
 - Logo: minimal red outline gondola with two windows, grip and slanted cable, not coloured in. Chosen and locked. Feel: clean, a bit Slim Aarons. Lettering: CHAIRMATES in Libre Caslon capitals (free, open licence), spaced out, all bold, inspired by the Kulm Hotel St. Moritz sign. Red #d9331f is the brand colour.
 - Working name: **Chairmates**. No App Store matches found in the US, UK or Switzerland. chairmates.com and .app are registered; .ski had no record (checked 2026-12-27).
 - Ruled out: Chairlift (existing social ski app), Onpiste (Rossignol's On Piste app), Last Chair (existing ski app), Groomers (ugly second meaning).

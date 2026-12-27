@@ -36,19 +36,12 @@ const DAYS = [
     best: 0, runs: [["sun", 33], ["sun", 36]],
     likes: 2, comments: [["Ines", "Two more than last week"]] }
 ];
-// What is happening on the mountain right now (used by the homepage).
-// ratings: [run id, minutes ago, "good" | "icy" | "crowded"]
+// Sample mates for the homepage chairlift, shown until you have a real group.
 const LIVE = {
-  resort: "larch", time: "11:42",
-  via: { meadow: "Valley lift", ridge: "Summit lift", north: "Summit lift", home: "Summit lift" },
-  labels: { meadow: [76, 118, "end"], ridge: [160, 46, "end"], north: [254, 90, "start"], home: [140, 163, "start"] },
-  ratings: [["north", 8, "good"], ["north", 15, "good"], ["north", 21, "good"], ["north", 40, "good"], ["north", 55, "icy"],
-    ["ridge", 12, "good"], ["ridge", 30, "good"], ["ridge", 34, "crowded"], ["meadow", 5, "crowded"], ["meadow", 19, "crowded"],
-    ["meadow", 48, "good"], ["home", 150, "good"]],
   friends: [
-    { who: "Noor", tint: "#0b6e69", where: "Skiing North Bowl", mins: 1, at: [224, 70] },
-    { who: "Theo", tint: "#8a3b12", where: "On the Valley lift", mins: 2, at: [94, 128] },
-    { who: "Ines", tint: "#5a3d8a", where: "Not sharing location", mins: null, at: null }
+    { who: "Noor", tint: "#0b6e69", where: "Skiing North Bowl", mins: 1 },
+    { who: "Theo", tint: "#8a3b12", where: "On the Valley lift", mins: 2 },
+    { who: "Ines", tint: "#5a3d8a", where: "Not sharing location", mins: null }
   ]
 };
 // Friends' profiles.
