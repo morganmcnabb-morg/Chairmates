@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chairmates logo: a gondola" viewBox="0 0 1024 1024" fill="none" stroke="#bd3b2b" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><rect width="1024" height="1024" fill="#f3ecdf" stroke="none"/><path d="M-40 236 L1064 128"/>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chairmates logo: a gondola" viewBox="0 0 1024 1024" fill="none" stroke="#bd3b2b" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><rect width="1024" height="1024" fill="#cfe3ec" stroke="none"/>
+      <path fill="#f8fbfc" stroke="none" d="M0 1024 V700 L190 500 L330 640 L640 330 L1024 730 V1024Z"/><path d="M-40 236 L1064 128"/>
       <g class="cabin">
         <path d="M456 187 L568 176" stroke-width="54"/>
         <path d="M512 190 V322 M408 398 L512 322 L616 398"/>
