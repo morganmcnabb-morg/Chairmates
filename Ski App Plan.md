@@ -1,0 +1,46 @@
+# Ski App Plan
+
+Updated 2026-12-27.
+
+## The idea
+A social ski app that answers one question: **where should I ski next?** It tracks vertical, shows where friends are, and shows which runs are good right now. Not a full Slopes replacement.
+
+## Why not just use Slopes
+- Slopes feels hard to use to me.
+- It already has vertical, friends on a map and skier condition reports, so those alone aren't a reason to switch.
+- The best angle is quick, live run ratings that expire after a couple of hours.
+
+## Screens
+- [x] **Homepage**: first version built with made-up data. One answer (which run to ski next), simple map, runs and friends behind a tap
+- [x] **1. Feed**: first version built with made-up data, awaiting my verdict
+- [ ] **2. Record**: big Start/Stop, live vertical, run count, lift or run
+- [ ] **3. Rate this run**: one tap on the lift (good, icy, crowded)
+- [ ] **4. Live map**: friends, and runs that are good now
+- [ ] **5. Day summary**: shown on stop, can be posted to the feed
+- [ ] **6. Friends and privacy**: who sees my location, and for how long
+
+## Decisions
+- Vertical skied down is the headline number. Lift vertical is off the feed cards because it nearly matches.
+- Prototype as a web page first. The iPhone app comes after Xcode is installed.
+
+- Look: sleek and clean, lots of white space, few controls. It should not look like Slopes.
+- Run ratings older than 2 hours are ignored.
+
+## Open questions
+- Should the homepage only suggest runs that suit my ability? Right now it picks the best rated, even if it's a black run.
+- What does the homepage show when I'm not on a mountain?
+
+## Biggest risks
+- **Empty map:** live ratings need enough people at one resort on the same day. Start with one resort and a few friend groups.
+- **Recording:** lift detection, GPS accuracy and battery life need testing on real snow.
+
+## Still to do
+- [ ] Finish the macOS update, then install Xcode
+- [ ] Show the feed to a few skiing friends and ask which number they look at
+- [ ] Pick the test resort
+- [ ] Try run ratings in a WhatsApp group for one ski day
+
+## Sources
+- [Slopes pricing](https://getslopes.com/premium)
+- [Slopes release notes](https://getslopes.com/whatsnew_ios)
+- [Strava's winter update](https://www.t3.com/active/strava-winter-sport-updates-nov-2025)

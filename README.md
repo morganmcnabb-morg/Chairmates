@@ -1,0 +1,14 @@
+# Ski app
+
+Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install needed.
+
+- `data.js`: made-up resorts, people and ski days. Edit this to change the feed.
+- `home.js`: the homepage. Ratings older than 2 hours are ignored.
+- `shared.js`: the bottom bar and helpers used by both pages.
+- `app.js`: the feed. Turns that data into cards. Vertical is calculated from the runs, not typed in.
+- `style.css`: the look.
+
+Likes and comments are saved only in your own browser. There are no accounts, no GPS recording
+and no sharing between people yet.
+
+See `Ski App Plan.md` for the plan and next screens.

@@ -1,0 +1,34 @@
+// Text is always set with textContent, so a comment can never run as code.
+function el(tag, props = {}, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k in node ? (node[k] = v) : node.setAttribute(k, v);
+  node.append(...kids);
+  return node;
+}
+const metres = n => n.toLocaleString("en-GB");
+
+// Bottom bar used by every screen. Start only runs a timer for now: there is no GPS yet.
+(() => {
+  const page = document.body.dataset.page;
+  const tab = (id, href, label) => {
+    const a = el("a", { href }, label);
+    if (page === id) a.setAttribute("aria-current", "page");
+    return a;
+  };
+  const go = el("button", { type: "button", className: "go" }, "Start day");
+  let began = 0;
+  try { began = Number(sessionStorage.getItem("ski-began")) || 0; } catch {}
+  const show = () => {
+    const s = Math.floor((Date.now() - began) / 1000);
+    go.textContent = began ? `Stop · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "Start day";
+    go.classList.toggle("on", !!began);
+  };
+  go.onclick = () => {
+    began = began ? 0 : Date.now();
+    try { sessionStorage.setItem("ski-began", began); } catch {}
+    show();
+  };
+  show();
+  setInterval(() => began && show(), 1000);
+  document.body.append(el("nav", {}, tab("home", "index.html", "Home"), go, tab("feed", "feed.html", "Feed")));
+})();
