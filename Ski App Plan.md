@@ -33,6 +33,13 @@ The problem: finding friends and adding people to groups is hard in Slopes.
 - Everyone picks a unique username at sign-up. Finding people by username is not built yet.
 - Joining a group never shares location by itself.
 
+## What people dislike about Slopes (checked 2026-12-27)
+Reddit blocks Claude, so this is 100 public App Store reviews from 10 countries, plus one SkiTalk thread. Small sample: 76 of the 100 were 5 stars, and only 15 were 3 stars or lower. Slopes averages 4.86 from about 89,000 US ratings.
+- **Missed runs or recording stops**: 6 of the 15. The top complaint, and three are from December 2026.
+- **Paywall or unclear pricing**: 5 of the 15.
+- **Finding friends**: barely mentioned (one review). My own biggest problem is not yet shown to be common. Ask skiing friends.
+- Meaning for Chairmates: recording has to be reliable before vertical can be the headline number.
+
 ## Decisions
 - Vertical skied down is the headline number. Lift vertical is off the feed cards because it nearly matches.
 - Prototype as a web page first. The iPhone app comes after Xcode is installed.
@@ -60,6 +67,8 @@ The problem: finding friends and adding people to groups is hard in Slopes.
 - [ ] Try run ratings in a WhatsApp group for one ski day
 
 ## Sources
+- [Slopes App Store reviews](https://apps.apple.com/us/app/slopes-ski-snowboard/id643351983?see-all=reviews)
+- [SkiTalk: tracker discrepancy](https://www.skitalk.com/threads/ski-tracker-app-discrepancy.26491/)
 - [Slopes pricing](https://getslopes.com/premium)
 - [Slopes release notes](https://getslopes.com/whatsnew_ios)
 - [Strava's winter update](https://www.t3.com/active/strava-winter-sport-updates-nov-2025)
