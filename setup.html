@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c3e2ec">
+<title>Set up · Chairmates</title>
+<link rel="icon" href="icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="ask">
+<main>
+  <div class="top"><a class="back" href="welcome.html">Back</a><span id="count"></span></div>
+  <form novalidate>
+    <section data-step="name">
+      <h1><label for="name">What's your name?</label></h1>
+      <p>Friends will see this next to your ski days.</p>
+      <input id="name" type="text" maxlength="30" autocomplete="given-name" autocapitalize="words" enterkeyhint="next">
+    </section>
+    <section data-step="birthday" hidden>
+      <h1><label for="birthday">When's your birthday?</label></h1>
+      <p>Only you can see this.</p>
+      <input id="birthday" type="date" min="1900-01-01" autocomplete="bday">
+    </section>
+    <section data-step="mountain" hidden>
+      <h1><label for="mountain">Where's your home mountain?</label></h1>
+      <p>Pick one, or type your own.</p>
+      <input id="mountain" type="text" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="next">
+      <div class="choices" id="places"></div>
+    </section>
+    <section data-step="level" hidden>
+      <h1 id="level-title" tabindex="-1">How do you ski?</h1>
+      <p>We'll suggest runs that suit you.</p>
+      <div class="choices" role="radiogroup" aria-labelledby="level-title">
+        <label><input type="radio" name="level" value="beginner"><span><b>Beginner</b>Blue runs</span></label>
+        <label><input type="radio" name="level" value="intermediate"><span><b>Intermediate</b>Blue and red runs</span></label>
+        <label><input type="radio" name="level" value="advanced"><span><b>Advanced</b>Any run, including black</span></label>
+      </div>
+    </section>
+    <p id="error" role="alert"></p>
+    <button type="submit">Continue</button>
+  </form>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>

@@ -12,9 +12,9 @@ A social ski app that answers one question: **where should I ski next?** It trac
 
 ## Screens
 - [x] **Welcome**: first visit only. Red lift and name on plain light blue (#c3e2ec), nothing else. Tap anywhere to go in
-- [x] **Your name**: second onboarding step. One question, saved on this device only
-- [ ] **Home mountain**: third onboarding step
-- [ ] **Add friends**: fourth onboarding step
+- [x] **Sign-up**: name, birthday (private), home mountain, level. One per screen, saved on this device only
+- [x] **Level**: "Ski this next" only suggests runs that suit it (beginner blue, intermediate blue and red, advanced any)
+- [ ] **Add friends**: last onboarding step, needs accounts
 - [x] **Homepage**: first version built with made-up data. One answer (which run to ski next), simple map, runs and friends behind a tap
 - [x] **1. Feed**: first version built with made-up data, awaiting my verdict
 - [ ] **2. Record**: big Start/Stop, live vertical, run count, lift or run
@@ -56,5 +56,6 @@ A social ski app that answers one question: **where should I ski next?** It trac
 ## Look (27 Dec 2026)
 
 - White pages, no cards, thin lines. Light blue only for the logo box, selected items and dividers.
-- Logo on every page and the app icon: red lift in a light blue (#c3e2ec) rounded square.
+- Logo: red lift inside a red rounded square outline, on the welcome screen and every page.
+- App icon: the same lift on light blue (#c3e2ec), no outline, because phones round the corners themselves.
 - Feed: runs and comments stay folded until tapped.

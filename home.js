@@ -11,7 +11,11 @@ const runs = Object.entries(resort.runs).map(([id, run]) => {
 }).sort((a, b) => b.share - a.share || b.count - a.count);
 
 const evidence = r => r.count ? `${r.good} of ${r.count} say good · ${r.latest} min ago` : "Nothing in the last 2 hours";
-const pick = runs[0];
+// Suggest only runs that suit the level chosen at sign-up. No level saved means any run.
+const SUITS = { beginner: ["blue"], intermediate: ["blue", "red"] };
+let level = "";
+try { level = JSON.parse(localStorage.getItem("chairmates-profile"))?.level; } catch {}
+const pick = runs.find(r => !SUITS[level] || SUITS[level].includes(r.grade)) || runs[0];
 
 const mapBox = el("div");
 mapBox.innerHTML = `<svg class="map" viewBox="0 0 360 200" role="img" aria-label="Map of ${resort.name} with runs, lifts and friends">
@@ -51,9 +55,9 @@ const friends = LIVE.friends.map(f => {
 const here = LIVE.friends.filter(f => f.at).length;
 
 document.getElementById("home").append(
-  el("p", { className: "brand" }, el("img", { src: "icon/icon.svg", alt: "" }), "Chairmates"),
+  el("p", { className: "brand" }, el("img", { src: "icon/logo.svg", alt: "" }), "Chairmates"),
   el("p", { className: "place" }, `${resort.name} · ${LIVE.time} · sample data`),
-  el("p", { className: "lead" }, "Ski this next"),
+  el("p", { className: "lead" }, pick.word === "Good" ? "Ski this next" : "Best for your level"),
   el("h1", { className: "next" }, pick.name),
   el("p", { className: "why" }, evidence(pick)),
   map, how,
