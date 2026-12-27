@@ -14,6 +14,7 @@ A social ski app that answers one question: **where should I ski next?** It trac
 - [x] **Welcome**: first visit only. Lift logo and white name on muted blue (#2c5871), nothing else. Sign-up uses the same blue. Tap anywhere to go in
 - [x] **Sign-up**: name, birthday (private), home mountain (country, then type to search), level. One per screen, saved on this device only
 - [x] **Level**: "Ski this next" only suggests runs that suit it (beginner blue, intermediate blue and red, advanced any)
+- [x] **Profile**: name, home mountain, level, totals, ski days. Birthday only shows in my own edit list. Friends have one too (sample data)
 - [ ] **Add friends**: last onboarding step, needs accounts
 - [x] **Homepage**: first version built with made-up data. One answer (which run to ski next), simple map, runs and friends behind a tap
 - [x] **1. Feed**: first version built with made-up data, awaiting my verdict
@@ -34,7 +35,6 @@ A social ski app that answers one question: **where should I ski next?** It trac
 - Ruled out: Chairlift (existing social ski app), Onpiste (Rossignol's On Piste app), Last Chair (existing ski app), Groomers (ugly second meaning).
 
 ## Open questions
-- Should the homepage only suggest runs that suit my ability? Right now it picks the best rated, even if it's a black run.
 - What does the homepage show when I'm not on a mountain?
 
 ## Biggest risks

@@ -5,6 +5,15 @@ function el(tag, props = {}, ...kids) {
   node.append(...kids);
   return node;
 }
+// Your sign-up answers, saved on this device.
+const me = () => { try { return JSON.parse(localStorage.getItem("chairmates-profile")) || {}; } catch { return {}; } };
+// Links to a friend's profile, and the round button that opens your own.
+const friendLink = name => el("a", { className: "friend", href: `profile.html?who=${encodeURIComponent(name)}` }, name);
+const meLink = () => {
+  const a = el("a", { className: "me", href: "profile.html" }, me().name ? [...me().name][0].toUpperCase() : "+");
+  a.setAttribute("aria-label", me().name ? "Your profile" : "Set up your profile");
+  return a;
+};
 // A row that opens to show more.
 const fold = (title, hint, list) => el("details", {}, el("summary", {}, el("span", {}, title), el("span", { className: "hint" }, hint)), list);
 const metres = n => n.toLocaleString("en-GB");

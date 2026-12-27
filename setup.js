@@ -20,6 +20,8 @@ const STEPS = [
   { id: "level", read: () => level()?.value, error: "Choose a level to continue." },
 ];
 let at = 0;
+// Opened from the profile to change one answer: save it and go straight back.
+const editing = new URLSearchParams(location.search).has("edit") && STEPS.every(s => profile[s.id]);
 
 function show() {
   const asked = STEPS.findIndex(s => s.id === location.hash.slice(1));
@@ -27,10 +29,10 @@ function show() {
   at = Math.max(0, asked);
   if (missing !== -1) at = Math.min(at, missing); // no skipping ahead
   document.querySelectorAll("section").forEach(s => { s.hidden = s.dataset.step !== STEPS[at].id; });
-  $("count").textContent = `${at + 1} of ${STEPS.length}`;
+  $("count").textContent = editing ? "" : `${at + 1} of ${STEPS.length}`;
   $("error").textContent = "";
-  document.querySelector(".back").href = at ? `#${STEPS[at - 1].id}` : "welcome.html";
-  document.querySelector("[type=submit]").textContent = at === STEPS.length - 1 ? "Done" : "Continue";
+  document.querySelector(".back").href = editing ? "profile.html" : at ? `#${STEPS[at - 1].id}` : "welcome.html";
+  document.querySelector("[type=submit]").textContent = editing ? "Save" : at === STEPS.length - 1 ? "Done" : "Continue";
   scrollTo(0, 0);
 }
 
@@ -110,6 +112,7 @@ document.querySelector("form").onsubmit = e => {
   profile[step.id] = answer;
   if (step.id === "mountain") profile.country = $("country").value;
   keep();
+  if (editing) return location.replace("profile.html");
   if (at < STEPS.length - 1) {
     location.hash = STEPS[at + 1].id;
     return;

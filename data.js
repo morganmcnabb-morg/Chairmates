@@ -51,3 +51,10 @@ const LIVE = {
     { who: "Ines", tint: "#5a3d8a", where: "Not sharing location", mins: null, at: null }
   ]
 };
+// Friends' profiles.
+const PEOPLE = {
+  Noor: { tint: "#0b6e69", mountain: "Larchhorn", level: "advanced" },
+  Theo: { tint: "#8a3b12", mountain: "Larchhorn", level: "intermediate" },
+  Ines: { tint: "#5a3d8a", mountain: "Steinalp", level: "advanced" },
+  Sam: { tint: "#345", mountain: "Steinalp", level: "beginner" }
+};

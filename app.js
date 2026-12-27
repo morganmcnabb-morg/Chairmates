@@ -76,7 +76,7 @@ function card(day) {
   face.style.background = day.tint;
   face.setAttribute("aria-hidden", "true");
   const parts = [
-    el("div", { className: "who" }, face, el("div", {}, el("h2", {}, day.who), el("p", {}, `${resort.name} · ${day.when}`)), like)
+    el("div", { className: "who" }, face, el("div", {}, el("h2", {}, friendLink(day.who)), el("p", {}, `${resort.name} · ${day.when}`)), like)
   ];
   if (day.note) parts.push(el("p", { className: "note" }, day.note));
   parts.push(
@@ -87,4 +87,7 @@ function card(day) {
       fold("Runs", `Best: ${t.best}`, el("ul", { className: "runs" }, ...rows.map(b => el("li", {}, b)))), talk));
   return el("article", { className: "day" }, ...parts);
 }
-document.getElementById("feed").append(...DAYS.map(card));
+if (document.body.dataset.page === "feed") {
+  document.querySelector(".brand").append(meLink());
+  document.getElementById("feed").append(...DAYS.map(card));
+}

@@ -13,8 +13,7 @@ const runs = Object.entries(resort.runs).map(([id, run]) => {
 const evidence = r => r.count ? `${r.good} of ${r.count} say good · ${r.latest} min ago` : "Nothing in the last 2 hours";
 // Suggest only runs that suit the level chosen at sign-up. No level saved means any run.
 const SUITS = { beginner: ["blue"], intermediate: ["blue", "red"] };
-let level = "";
-try { level = JSON.parse(localStorage.getItem("chairmates-profile"))?.level; } catch {}
+const { level } = me();
 const pick = runs.find(r => !SUITS[level] || SUITS[level].includes(r.grade)) || runs[0];
 
 const mapBox = el("div");
@@ -48,14 +47,14 @@ const friends = LIVE.friends.map(f => {
   const face = el("div", { className: "face" }, f.who[0]);
   face.style.background = f.tint;
   face.setAttribute("aria-hidden", "true");
-  return el("li", { className: "who" }, face, el("div", {}, el("b", {}, f.who),
+  return el("li", { className: "who" }, face, el("div", {}, el("b", {}, friendLink(f.who)),
     el("p", {}, f.mins === null ? f.where : `${f.where} · ${f.mins} min ago`)));
 });
 
 const here = LIVE.friends.filter(f => f.at).length;
 
 document.getElementById("home").append(
-  el("p", { className: "brand" }, el("img", { src: "icon/logo.svg", alt: "" }), "Chairmates"),
+  el("p", { className: "brand" }, el("img", { src: "icon/logo.svg", alt: "" }), "Chairmates", meLink()),
   el("p", { className: "place" }, `${resort.name} · ${LIVE.time} · sample data`),
   el("p", { className: "lead" }, pick.word === "Good" ? "Ski this next" : "Best for your level"),
   el("h1", { className: "next" }, pick.name),
