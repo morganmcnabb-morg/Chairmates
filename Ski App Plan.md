@@ -11,7 +11,7 @@ A social ski app that answers one question: **where should I ski next?** It trac
 - The best angle is quick, live run ratings that expire after a couple of hours.
 
 ## Screens
-- [x] **Welcome**: first visit only. Red lift and name on plain light blue (#c3e2ec), nothing else. Tap anywhere to go in
+- [x] **Welcome**: first visit only. Lift logo and cream name on muted blue (#2c5871), nothing else. Sign-up uses the same blue. Tap anywhere to go in
 - [x] **Sign-up**: name, birthday (private), home mountain, level. One per screen, saved on this device only
 - [x] **Level**: "Ski this next" only suggests runs that suit it (beginner blue, intermediate blue and red, advanced any)
 - [ ] **Add friends**: last onboarding step, needs accounts
@@ -56,6 +56,6 @@ A social ski app that answers one question: **where should I ski next?** It trac
 ## Look (27 Dec 2026)
 
 - White pages, no cards, thin lines. Light blue only for the logo box, selected items and dividers.
-- Logo: red lift inside a glossy red-edged rounded square, with soft light and shadow, on the welcome screen and every page.
-- App icon: the same lift on light blue (#c3e2ec), no outline, because phones round the corners themselves.
+- Matte finish: flat muted colours, no gradients or shine. Blue #2c5871, red #bd3b2b, cream #f3ecdf.
+- Logo: fine red lift on a flat cream rounded square. The app icon is the same.
 - Feed: runs and comments stay folded until tapped.
