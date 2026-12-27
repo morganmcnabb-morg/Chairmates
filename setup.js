@@ -1,4 +1,4 @@
-// Sign-up: one question per screen. Answers stay on this device until there are real accounts.
+// Sign-up: one question per screen. Your birthday stays on this device.
 const ELSEWHERE = "Somewhere else";
 const $ = id => document.getElementById(id);
 const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); // so "merib" finds "Méribel"
@@ -12,6 +12,10 @@ const keep = () => { try { localStorage.setItem("chairmates-profile", JSON.strin
 const level = () => document.querySelector("[name=level]:checked");
 const STEPS = [
   { id: "name", read: () => $("name").value.trim(), error: "Add your name to continue." },
+  { id: "username", read: () => {
+    const typed = $("username").value.trim().replace(/^@/, "").toLowerCase();
+    return /^[a-z0-9_]{3,20}$/.test(typed) && typed;
+  }, error: "Use 3 to 20 letters, numbers or _." },
   { id: "birthday", read: () => $("birthday").validity.valid ? $("birthday").value : "", error: "Add a real date in the past to continue." },
   { id: "mountain", read: () => {
     const typed = $("mountain").value.trim();
@@ -21,13 +25,13 @@ const STEPS = [
 ];
 let at = 0;
 // Opened from the profile to change one answer: save it and go straight back.
-const editing = new URLSearchParams(location.search).has("edit") && STEPS.every(s => profile[s.id]);
+const editing = new URLSearchParams(location.search).has("edit") && STEPS.every(s => profile[s.id] || s.id === "username"); // earlier sign-ups have no username
 
 function show() {
   const asked = STEPS.findIndex(s => s.id === location.hash.slice(1));
   const missing = STEPS.findIndex(s => !profile[s.id]);
   at = Math.max(0, asked);
-  if (missing !== -1) at = Math.min(at, missing); // no skipping ahead
+  if (missing !== -1 && !editing) at = Math.min(at, missing); // no skipping ahead
   document.querySelectorAll("section").forEach(s => { s.hidden = s.dataset.step !== STEPS[at].id; });
   $("count").textContent = editing ? "" : `${at + 1} of ${STEPS.length}`;
   $("error").textContent = "";
@@ -96,7 +100,7 @@ $("country").onchange = () => {
 };
 
 $("birthday").max = today;
-for (const id of ["name", "birthday"]) $(id).value = profile[id] || "";
+for (const id of ["name", "username", "birthday"]) $(id).value = profile[id] || "";
 if (profile.mountain) {
   $("mountain").value = profile.mountain;
   $("country").value = profile.country || Object.keys(PLACES).find(c => PLACES[c].includes(profile.mountain)) || ELSEWHERE;
@@ -105,10 +109,18 @@ if (profile.mountain) {
 const chosen = document.querySelector(`[name=level][value="${["beginner", "intermediate", "advanced"].includes(profile.level) ? profile.level : ""}"]`);
 if (chosen) chosen.checked = true;
 
-document.querySelector("form").onsubmit = e => {
+document.querySelector("form").onsubmit = async e => {
   e.preventDefault();
-  const step = STEPS[at], answer = step.read();
+  const step = STEPS[at], answer = step.read(), button = document.querySelector("[type=submit]");
+  if (button.disabled) return;
   if (!answer) { $("error").textContent = step.error; return; }
+  if (step.id === "username" && answer !== profile.username) {
+    $("error").textContent = "";
+    button.disabled = true;
+    try { await claimUsername({ ...profile, username: answer }); }
+    catch (problem) { $("error").textContent = explain(problem); return; }
+    finally { button.disabled = false; }
+  }
   profile[step.id] = answer;
   if (step.id === "mountain") profile.country = $("country").value;
   keep();

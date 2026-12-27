@@ -9,6 +9,14 @@ function el(tag, props = {}, ...kids) {
 const me = () => { try { return JSON.parse(localStorage.getItem("chairmates-profile")) || {}; } catch { return {}; } };
 const LEVELS = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" };
 const myGroup = () => { try { return JSON.parse(localStorage.getItem("chairmates-group")) || {}; } catch { return {}; } };
+// A round initial. The colour comes from the position in the list.
+const face = (name, i = 0) => {
+  const f = el("div", { className: "face" }, [...name][0].toUpperCase());
+  f.style.background = ["#7a4b2a", "#0b6e69", "#8a3b12", "#5a3d8a", "#334455"][i % 5];
+  f.setAttribute("aria-hidden", "true");
+  return f;
+};
+const keepGroup = group => { try { group ? localStorage.setItem("chairmates-group", JSON.stringify(group)) : localStorage.removeItem("chairmates-group"); } catch {} };
 // Links to a friend's profile, and the round button that opens your own.
 const friendLink = name => el("a", { className: "friend", href: `profile.html?who=${encodeURIComponent(name)}` }, name);
 const meLink = () => {
@@ -23,6 +31,7 @@ const metres = n => n.toLocaleString("en-GB");
 // Bottom bar used by every screen. Start only runs a timer for now: there is no GPS yet.
 (() => {
   const page = document.body.dataset.page;
+  if (page === "ask") return; // one-question screens have no bar
   const tab = (id, href, label) => {
     const a = el("a", { href }, label);
     if (page === id) a.setAttribute("aria-current", "page");

@@ -24,6 +24,7 @@
 
   page.append(
     el("div", { className: "person" }, face, el("div", {}, el("h1", {}, name),
+      ...(person.username ? [el("p", {}, `@${person.username}`)] : []),
       el("p", {}, person.mountain + (listed ? `, ${person.country}` : "")), el("p", {}, LEVELS[person.level] || ""))),
     el("div", { className: "sums" }, stat(days.length, days.length === 1 ? "ski day" : "ski days"), stat(runs, runs === 1 ? "run" : "runs"), stat(down, "m down")));
 
@@ -31,7 +32,7 @@
     const born = new Date(`${person.birthday}T12:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
     const row = (step, label, value) => el("li", {}, el("a", { href: `setup.html?edit#${step}` }, el("span", {}, label), el("span", {}, value)));
     page.append(el("div", { className: "folds" }, fold("Edit your details", "", el("ul", { className: "plain edit" },
-      row("name", "Name", person.name), row("birthday", "Birthday, only you see this", born),
+      row("name", "Name", person.name), row("username", "Username", person.username ? `@${person.username}` : "Add one"), row("birthday", "Birthday, only you see this", born),
       row("mountain", "Home mountain", person.mountain), row("level", "Comfort level", LEVELS[person.level])))));
   }
   page.append(...(days.length ? days.map(card)

@@ -22,24 +22,41 @@
     <button type="submit">Create group</button>
   </form>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="shared.js"></script>
+<script src="cloud.js"></script>
 <script>
-// Mock-up: one group, saved on this device only.
-const input = document.getElementById("group");
-let group = {};
-try { group = JSON.parse(localStorage.getItem("chairmates-group")) || {}; } catch {}
-if (group.name) {
-  input.value = group.name;
+const input = document.getElementById("group"), button = document.querySelector("[type=submit]"), error = document.getElementById("error");
+const renaming = new URLSearchParams(location.search).get("rename");
+const saved = myGroup();
+if (renaming) {
   document.querySelector("h1").textContent = "Rename your group";
   document.querySelector("label").textContent = "Your link will show the new name.";
-  document.querySelector("[type=submit]").textContent = "Save";
+  button.textContent = "Save";
   document.querySelector(".back").href = "group.html";
-}
-document.querySelector("form").onsubmit = e => {
+  if (saved.id === renaming) input.value = saved.name;
+} else if (saved.name && !saved.id) input.value = saved.name; // named in the mock-up, never created
+document.querySelector("form").onsubmit = async e => {
   e.preventDefault();
   const name = input.value.trim();
-  if (!name) { document.getElementById("error").textContent = "Add a name to continue."; return input.focus(); }
-  try { localStorage.setItem("chairmates-group", JSON.stringify({ ...group, name })); } catch {}
-  location.href = "group.html";
+  if (!name) { error.textContent = "Add a name to continue."; return input.focus(); }
+  if (!me().name) return location.assign("setup.html");
+  error.textContent = "";
+  button.disabled = true;
+  try {
+    let id = renaming;
+    if (id) {
+      if (!check(await cloud.from("groups").update({ name }).eq("id", id).select("id")).length) throw new Error("not yours");
+    } else {
+      await signIn(me());
+      id = check(await cloud.rpc("create_group", { group_name: name }));
+    }
+    keepGroup({ id, name });
+    location.href = "group.html";
+  } catch (problem) {
+    error.textContent = explain(problem);
+    button.disabled = false;
+  }
 };
 </script>
 </body>

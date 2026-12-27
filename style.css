@@ -160,6 +160,9 @@ nav a[aria-current] { background:none; font-weight:600; }
 .faces { display:flex; margin:24px 0 0; padding-left:10px; }
 .faces .face { width:52px; height:52px; margin-left:-10px; font-size:19px; box-shadow:0 0 0 3px #2c5871; }
 
+.remove { margin-left:auto; min-height:44px; padding:0 0 0 12px; background:none; color:var(--soft); font-size:14px; }
+button:disabled { opacity:.6; }
+
 /* Welcome screen: just the logo. The whole screen is one link into the app. */
 [data-page=welcome] { background:var(--alpine); color:var(--white); padding:0; overflow:hidden; }
 [data-page=welcome] main { max-width:none; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 24px 6vh; }

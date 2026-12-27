@@ -18,6 +18,11 @@
       <p>Help your friends find you.</p>
       <input id="name" type="text" maxlength="30" autocomplete="given-name" autocapitalize="words" enterkeyhint="next">
     </section>
+    <section data-step="username" hidden>
+      <h1><label for="username">Pick a username</label></h1>
+      <p>Letters, numbers and _ only. Yours alone.</p>
+      <input id="username" type="text" maxlength="21" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="@">
+    </section>
     <section data-step="birthday" hidden>
       <h1><label for="birthday">When's your birthday?</label></h1>
       <p>Only you can see this.</p>
@@ -47,6 +52,8 @@
   </form>
 </main>
 <script src="places.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="cloud.js"></script>
 <script src="setup.js"></script>
 </body>
 </html>

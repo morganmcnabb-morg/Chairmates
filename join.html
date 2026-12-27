@@ -11,9 +11,9 @@
 </head>
 <body data-page="ask">
 <main>
-  <div class="top"><span>Mock-up with sample friends</span></div>
+  <div class="top"><span>Chairmates</span></div>
   <form novalidate>
-    <section id="invite">
+    <section id="invite" hidden>
       <p id="from"></p>
       <h1 id="name"></h1>
       <div class="faces" id="faces"></div>
@@ -23,46 +23,55 @@
     <section id="done" hidden>
       <h1 id="in" tabindex="-1">You're in</h1>
       <p id="joined"></p>
-      <div class="faces" id="all"></div>
     </section>
     <p id="error" role="alert"></p>
-    <button type="submit">Join</button>
+    <button type="submit" hidden>Join</button>
   </form>
 </main>
-<script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="shared.js"></script>
+<script src="cloud.js"></script>
 <script>
-// Mock-up of what a friend sees after opening the group link. No download, one question.
+// What a friend sees after opening the group link. No download, one question.
+// The secret part of the link is after the #, so it never reaches a web server's logs.
 const $ = id => document.getElementById(id);
-const asked = new URLSearchParams(location.search);
-const from = (asked.get("from") || "A friend").slice(0, 30), group = (asked.get("group") || "Verbier crew").slice(0, 30);
-const people = [[from, "#7a4b2a"], ...Object.entries(PEOPLE).filter(([n]) => n !== from).slice(0, 3).map(([n, p]) => [n, p.tint])];
-const faces = list => list.map(([name, tint]) => {
-  const face = document.createElement("div");
-  face.className = "face";
-  face.style.background = tint;
-  face.textContent = [...name][0].toUpperCase();
-  face.setAttribute("aria-hidden", "true");
-  return face;
-});
-const names = new Intl.ListFormat("en-GB").format(people.map(p => p[0]));
-$("from").textContent = `${from} invited you to`;
-$("name").textContent = group;
-$("faces").append(...faces(people));
-$("who").textContent = `${names} are in this group.`;
-let joined = false;
-document.querySelector("form").onsubmit = e => {
+const token = location.hash.slice(1), button = document.querySelector("[type=submit]");
+const list = names => new Intl.ListFormat("en-GB").format(names.length > 5 ? [...names.slice(0, 4), `${names.length - 4} others`] : names);
+let invite, joined = false;
+(async () => {
+  try {
+    invite = check(await cloud.rpc("see_invite", { t: token }));
+    if (!invite) throw new Error("link expired");
+    $("from").textContent = `${invite.from} invited you to`;
+    $("name").textContent = invite.group;
+    $("faces").append(...invite.people.slice(0, 5).map(face));
+    $("who").textContent = `${list(invite.people)} ${invite.people.length === 1 ? "is" : "are"} in this group.`;
+    $("you").value = me().name || "";
+    $("invite").hidden = button.hidden = false;
+  } catch (problem) { $("error").textContent = explain(problem); }
+})();
+document.querySelector("form").onsubmit = async e => {
   e.preventDefault();
   if (joined) return location.assign("group.html");
+  if (!invite) return;
   const name = $("you").value.trim();
   if (!name) { $("error").textContent = "Add your name to join."; return $("you").focus(); }
-  joined = true;
   $("error").textContent = "";
-  $("invite").hidden = true;
-  $("done").hidden = false;
-  $("joined").textContent = `You're connected with ${names}. Nobody can see your location unless you share it.`;
-  $("all").append(...faces([...people, [name, "#bd3b2b"]]));
-  document.querySelector("[type=submit]").textContent = "Open the group";
-  $("in").focus();
+  button.disabled = true;
+  try {
+    const profile = { ...me(), name };
+    await signIn(profile);
+    const id = check(await cloud.rpc("join_group", { t: token }));
+    try { localStorage.setItem("chairmates-profile", JSON.stringify(profile)); } catch {}
+    keepGroup({ id, name: invite.group });
+    joined = true;
+    $("invite").hidden = true;
+    $("done").hidden = false;
+    $("joined").textContent = `You're connected with everyone in ${invite.group}. Nobody can see your location.`;
+    button.textContent = "Open the group";
+    $("in").focus();
+  } catch (problem) { $("error").textContent = explain(problem); }
+  button.disabled = false;
 };
 </script>
 </body>
