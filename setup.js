@@ -1,7 +1,5 @@
 // Sign-up: one question per screen. Answers stay on this device until there are real accounts.
-const PLACES = ["Verbier", "Zermatt", "St. Moritz", "Davos", "Laax", "Andermatt", "Engelberg", "Chamonix", "Val d'Isère", "Courchevel",
-  "Méribel", "Val Thorens", "St. Anton", "Lech", "Kitzbühel", "Ischgl", "Cortina d'Ampezzo", "Cervinia", "Whistler", "Banff",
-  "Vail", "Aspen", "Park City", "Jackson Hole", "Mammoth", "Niseko", "Hakuba", "Nozawa Onsen"];
+const ELSEWHERE = "Somewhere else";
 const $ = id => document.getElementById(id);
 const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); // so "merib" finds "Méribel"
 const now = new Date();
@@ -15,7 +13,10 @@ const level = () => document.querySelector("[name=level]:checked");
 const STEPS = [
   { id: "name", read: () => $("name").value.trim(), error: "Add your name to continue." },
   { id: "birthday", read: () => $("birthday").validity.valid ? $("birthday").value : "", error: "Add a real date in the past to continue." },
-  { id: "mountain", read: () => $("mountain").value.trim(), error: "Choose a mountain to continue." },
+  { id: "mountain", read: () => {
+    const typed = $("mountain").value.trim();
+    return $("country").value && (inCountry().find(n => plain(n) === plain(typed)) || typed);
+  }, error: "Choose a country and a mountain to continue." },
   { id: "level", read: () => level()?.value, error: "Choose a level to continue." },
 ];
 let at = 0;
@@ -33,30 +34,81 @@ function show() {
   scrollTo(0, 0);
 }
 
-function suggest() {
-  const typed = plain($("mountain").value.trim());
-  $("places").replaceChildren(...PLACES.filter(p => plain(p).includes(typed)).slice(0, 5).map(place => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = place;
-    b.setAttribute("aria-pressed", String(plain(place) === typed));
-    b.onclick = () => { $("mountain").value = place; suggest(); $("error").textContent = ""; };
-    return b;
-  }));
+// Home mountain: choose a country, then type to narrow its mountains.
+const inCountry = () => PLACES[$("country").value] || [];
+const finder = document.querySelector(".finder");
+let active = -1;
+$("country").append(...[...Object.keys(PLACES), ELSEWHERE].map(n => new Option(n, n)));
+
+function close() {
+  active = -1;
+  $("matches").hidden = true;
+  $("mountain").setAttribute("aria-expanded", "false");
+  $("mountain").removeAttribute("aria-activedescendant");
 }
+function choose(name) {
+  $("mountain").value = name;
+  $("error").textContent = "";
+  close();
+}
+function match(all) {
+  const typed = all ? "" : plain($("mountain").value.trim());
+  // Names with a word starting with what was typed come first, then any other match.
+  const starts = n => plain(n).split(/[\s'-]+/).some(w => w.startsWith(typed)) || plain(n).startsWith(typed);
+  const found = inCountry().filter(n => plain(n).includes(typed)).sort((a, b) => starts(b) - starts(a));
+  close();
+  $("matches").replaceChildren(...found.map((name, i) => {
+    const li = document.createElement("li");
+    li.id = `match-${i}`;
+    li.role = "option";
+    li.setAttribute("aria-selected", "false");
+    li.textContent = name;
+    li.onmousedown = e => e.preventDefault(); // keep the field focused until the tap lands
+    li.onclick = () => choose(name);
+    return li;
+  }));
+  $("matches").hidden = !found.length;
+  $("mountain").setAttribute("aria-expanded", String(!!found.length));
+}
+function move(step) {
+  const items = [...$("matches").children];
+  if ($("matches").hidden || !items.length) return match();
+  active = (active + step + items.length + (active < 0 && step < 0 ? 1 : 0)) % items.length;
+  items.forEach((li, i) => li.setAttribute("aria-selected", String(i === active)));
+  items[active].scrollIntoView({ block: "nearest" });
+  $("mountain").setAttribute("aria-activedescendant", items[active].id);
+}
+$("mountain").oninput = () => { $("error").textContent = ""; match(); };
+$("mountain").onfocus = () => { match(inCountry().includes($("mountain").value)); finder.scrollIntoView({ block: "start" }); };
+$("mountain").onblur = close;
+$("mountain").onkeydown = e => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); move(e.key === "ArrowDown" ? 1 : -1); }
+  else if (e.key === "Escape") close();
+  else if (e.key === "Enter" && active >= 0) { e.preventDefault(); choose($("matches").children[active].textContent); }
+};
+$("country").onchange = () => {
+  $("mountain").value = "";
+  $("error").textContent = "";
+  finder.hidden = !$("country").value;
+  if (!finder.hidden) $("mountain").focus();
+};
 
 $("birthday").max = today;
-for (const id of ["name", "birthday", "mountain"]) $(id).value = profile[id] || "";
+for (const id of ["name", "birthday"]) $(id).value = profile[id] || "";
+if (profile.mountain) {
+  $("mountain").value = profile.mountain;
+  $("country").value = profile.country || Object.keys(PLACES).find(c => PLACES[c].includes(profile.mountain)) || ELSEWHERE;
+  finder.hidden = false;
+}
 const chosen = document.querySelector(`[name=level][value="${["beginner", "intermediate", "advanced"].includes(profile.level) ? profile.level : ""}"]`);
 if (chosen) chosen.checked = true;
-$("mountain").oninput = suggest;
-suggest();
 
 document.querySelector("form").onsubmit = e => {
   e.preventDefault();
   const step = STEPS[at], answer = step.read();
   if (!answer) { $("error").textContent = step.error; return; }
   profile[step.id] = answer;
+  if (step.id === "mountain") profile.country = $("country").value;
   keep();
   if (at < STEPS.length - 1) {
     location.hash = STEPS[at + 1].id;
@@ -67,6 +119,6 @@ document.querySelector("form").onsubmit = e => {
 };
 addEventListener("hashchange", () => {
   show();
-  $(STEPS[at].id === "level" ? "level-title" : STEPS[at].id).focus();
+  $({ level: "level-title", mountain: "country" }[STEPS[at].id] || STEPS[at].id).focus();
 });
 show();

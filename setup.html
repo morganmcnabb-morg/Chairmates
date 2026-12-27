@@ -25,9 +25,13 @@
     </section>
     <section data-step="mountain" hidden>
       <h1><label for="mountain">Where's your home mountain?</label></h1>
-      <p>Pick one, or type your own.</p>
-      <input id="mountain" type="text" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="next">
-      <div class="choices" id="places"></div>
+      <p>Where you ski the most.</p>
+      <select id="country" aria-label="Country"><option value="">Choose a country</option></select>
+      <div class="finder" hidden>
+        <input id="mountain" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" placeholder="Type a mountain"
+          role="combobox" aria-expanded="false" aria-controls="matches" aria-autocomplete="list">
+        <ul id="matches" role="listbox" aria-label="Mountains" hidden></ul>
+      </div>
     </section>
     <section data-step="level" hidden>
       <h1 id="level-title" tabindex="-1">How do you ski?</h1>
@@ -42,6 +46,7 @@
     <button type="submit">Continue</button>
   </form>
 </main>
+<script src="places.js"></script>
 <script src="setup.js"></script>
 </body>
 </html>

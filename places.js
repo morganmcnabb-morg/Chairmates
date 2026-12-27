@@ -1,0 +1,21 @@
+// Ski areas offered at sign-up. Not complete: people can type any mountain that is missing.
+const PLACES = {
+  Andorra: ["Grandvalira", "Pal Arinsal"],
+  Argentina: ["Bariloche", "Las Leñas"],
+  Australia: ["Falls Creek", "Mount Buller", "Perisher", "Thredbo"],
+  Austria: ["Bad Gastein", "Ischgl", "Kitzbühel", "Lech", "Mayrhofen", "Obergurgl", "Obertauern", "Saalbach", "Schladming", "Sölden", "St. Anton", "Stubai", "Zell am See"],
+  Canada: ["Banff", "Big White", "Fernie", "Jasper", "Kicking Horse", "Lake Louise", "Mont-Tremblant", "Revelstoke", "Sun Peaks", "Whistler"],
+  Chile: ["Portillo", "Valle Nevado"],
+  France: ["Alpe d'Huez", "Avoriaz", "Chamonix", "Courchevel", "Flaine", "La Clusaz", "La Plagne", "Les Arcs", "Les Deux Alpes", "Megève", "Méribel", "Morzine", "Serre Chevalier", "Tignes", "Val d'Isère", "Val Thorens"],
+  Germany: ["Garmisch-Partenkirchen", "Oberstdorf"],
+  Italy: ["Alta Badia", "Bormio", "Cervinia", "Cortina d'Ampezzo", "Courmayeur", "Livigno", "Madonna di Campiglio", "Sestriere", "Val Gardena"],
+  Japan: ["Furano", "Hakuba", "Myoko", "Niseko", "Nozawa Onsen", "Rusutsu", "Shiga Kogen"],
+  "New Zealand": ["Cardrona", "Coronet Peak", "The Remarkables", "Treble Cone"],
+  Norway: ["Geilo", "Hemsedal", "Trysil"],
+  "South Korea": ["High1", "Yongpyong"],
+  Spain: ["Baqueira-Beret", "Formigal", "Sierra Nevada"],
+  Sweden: ["Åre", "Riksgränsen", "Sälen"],
+  Switzerland: ["Adelboden", "Andermatt", "Arosa", "Crans-Montana", "Davos", "Engelberg", "Flims", "Grindelwald", "Gstaad", "Klosters", "Laax", "Lenzerheide", "Mürren", "Nendaz", "Saas-Fee", "St. Moritz", "Verbier", "Villars", "Wengen", "Zermatt"],
+  "United Kingdom": ["Cairngorm", "Glencoe", "Glenshee", "Nevis Range", "The Lecht"],
+  "United States": ["Alta", "Aspen", "Beaver Creek", "Big Sky", "Breckenridge", "Copper Mountain", "Deer Valley", "Heavenly", "Jackson Hole", "Killington", "Mammoth", "Northstar", "Palisades Tahoe", "Park City", "Snowbird", "Steamboat", "Stowe", "Sun Valley", "Telluride", "Vail", "Winter Park"],
+};
