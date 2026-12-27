@@ -222,6 +222,6 @@ async function fill(box, wait, id, mountain) {
   painters.forEach(p => p());
 
   const credits = (report.source_details?.conditions || []).filter(s => s.attribution_required !== false).flatMap(s => [", ", link(s.url, new URL(s.url).hostname.replace("www.", ""))]);
-  box.append(el("p", { className: "fine" }, "Lift and run status is updated about three times a day, so check the resort's own signs. Votes last 12 hours, comments 48. Data: ", link("https://liftradar.eu", "LiftRadar (liftradar.eu)"), ...credits, "; weather ", link("https://open-meteo.com", "Open-Meteo"), "; map © OpenStreetMap contributors."));
+  box.append(el("p", { className: "fine" }, "Lift and run status is updated about three times a day, so check the resort's own signs. Votes last 8 hours, comments 48. Data: ", link("https://liftradar.eu", "LiftRadar (liftradar.eu)"), ...credits, "; weather ", link("https://open-meteo.com", "Open-Meteo"), "; map © OpenStreetMap contributors."));
   await Promise.all([weather, load().catch(() => { oops.textContent = "Votes and comments didn't load."; })]);
 }
