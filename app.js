@@ -52,7 +52,12 @@ function card(day) {
   showLike();
 
   const list = el("ul", { className: "comments" });
-  const add = ([who, text]) => list.append(el("li", {}, el("b", {}, who), " " + text));
+  const talk = fold("Comments", "", el("div", {}, list));
+  const add = ([who, text]) => {
+    list.append(el("li", {}, el("b", {}, who), " " + text));
+    talk.querySelector(".hint").textContent = list.children.length;
+  };
+  talk.querySelector(".hint").textContent = "0";
   [...day.comments, ...(saved.comments[day.id] || [])].forEach(add);
   const input = el("input", { type: "text", maxLength: 280, placeholder: "Add a comment" });
   input.setAttribute("aria-label", `Comment on ${day.who}'s day`);
@@ -65,19 +70,21 @@ function card(day) {
     save(); add(["You", text]); input.value = "";
   };
 
+  talk.lastChild.append(form);
+
   const face = el("div", { className: "face" }, day.who[0]);
   face.style.background = day.tint;
   face.setAttribute("aria-hidden", "true");
   const parts = [
-    el("div", { className: "who" }, face, el("div", {}, el("h2", {}, day.who), el("p", {}, `${resort.name} · ${day.when}`)))
+    el("div", { className: "who" }, face, el("div", {}, el("h2", {}, day.who), el("p", {}, `${resort.name} · ${day.when}`)), like)
   ];
   if (day.note) parts.push(el("p", { className: "note" }, day.note));
   parts.push(
-    el("p", { className: "big" }, metres(t.down), el("small", {}, " m skied down")),
-    el("p", { className: "stats" }, el("b", {}, String(day.runs.length)), " runs · ", el("b", {}, `${t.top} km/h`), " top · best run ", el("b", {}, t.best)),
-    map, el("p", { className: "key" }, "Solid lines are runs skied. Dashed lines are lifts."),
-    el("details", {}, el("summary", {}, "Run by run"), el("ul", { className: "runs" }, ...rows.map(b => el("li", {}, b)))),
-    like, list, form);
+    el("p", { className: "big" }, metres(t.down), el("small", {}, " m down")),
+    el("p", { className: "stats" }, el("b", {}, String(day.runs.length)), " runs · top speed ", el("b", {}, `${t.top} km/h`)),
+    map,
+    el("div", { className: "folds" },
+      fold("Runs", `Best: ${t.best}`, el("ul", { className: "runs" }, ...rows.map(b => el("li", {}, b)))), talk));
   return el("article", { className: "day" }, ...parts);
 }
 document.getElementById("feed").append(...DAYS.map(card));

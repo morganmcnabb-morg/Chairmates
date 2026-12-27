@@ -49,3 +49,9 @@ A social ski app that answers one question: **where should I ski next?** It trac
 - [Slopes pricing](https://getslopes.com/premium)
 - [Slopes release notes](https://getslopes.com/whatsnew_ios)
 - [Strava's winter update](https://www.t3.com/active/strava-winter-sport-updates-nov-2025)
+
+## Look (27 Dec 2026)
+
+- White pages, no cards, thin lines. Light blue only for the logo box, selected items and dividers.
+- Logo on every page and the app icon: red lift in a light blue (#c3e2ec) rounded square.
+- Feed: runs and comments stay folded until tapped.

@@ -5,6 +5,8 @@ function el(tag, props = {}, ...kids) {
   node.append(...kids);
   return node;
 }
+// A row that opens to show more.
+const fold = (title, hint, list) => el("details", {}, el("summary", {}, el("span", {}, title), el("span", { className: "hint" }, hint)), list);
 const metres = n => n.toLocaleString("en-GB");
 
 // Bottom bar used by every screen. Start only runs a timer for now: there is no GPS yet.
