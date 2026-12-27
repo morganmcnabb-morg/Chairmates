@@ -132,7 +132,7 @@ nav a[aria-current] { background:none; font-weight:600; }
 .person .face { width:76px; height:76px; font-size:30px; background:#2c5871; }
 .person > div:last-child { min-width:0; }
 .person h1 { font-size:32px; font-weight:600; letter-spacing:-.035em; overflow-wrap:anywhere; }
-.person p { margin:0; color:var(--soft); font-size:15px; overflow-wrap:anywhere; }
+.person p { margin:8px 0 0; color:var(--soft); font-size:15px; line-height:1.35; overflow-wrap:anywhere; }
 .sums { display:flex; gap:28px; margin:32px 0 0; }
 .sums p { margin:0; color:var(--soft); font-size:14px; }
 .sums b { display:block; color:var(--ink); font-size:30px; font-weight:500; line-height:1.1; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
