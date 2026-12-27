@@ -11,7 +11,7 @@
     const group = groups.find(g => g.id === saved.id) || groups[0];
     if (!group) { keepGroup(null); return location.replace("group-new.html"); }
     keepGroup({ id: group.id, name: group.name });
-    const members = check(await cloud.from("members").select("person_id, people(name, username, mountain, level)").eq("group_id", group.id).order("joined_at"));
+    const members = check(await cloud.from("members").select("person_id, people(name, username, mountain, level, photo)").eq("group_id", group.id).order("joined_at"));
     const link = new URL(`join.html#${check(await cloud.rpc("group_link", { g: group.id }))}`, location.href).href;
     const mine = group.owner === user;
 
@@ -30,7 +30,7 @@
       catch (problem) { said.textContent = explain(problem); }
     };
     const people = members.map(({ person_id, people: p }, i) => {
-      const row = el("li", { className: "who" }, face(p.name, i), el("div", {}, el("b", {}, person_id === user ? `${p.name} (you)` : p.name),
+      const row = el("li", { className: "who" }, face(p.name, i, p.photo), el("div", {}, el("b", {}, person_id === user ? `${p.name} (you)` : p.name),
         el("p", {}, [p.username && `@${p.username}`, p.mountain, LEVELS[p.level]].filter(Boolean).join(" · "))));
       if (mine && person_id !== user) {
         const remove = el("button", { type: "button", className: "remove" }, "Remove");

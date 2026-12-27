@@ -1,3 +1,15 @@
+// Crops to a small square and redraws it, which also strips the location phones hide in photos.
+async function shrink(file) {
+  const image = await createImageBitmap(file), side = Math.min(image.width, image.height);
+  const canvas = el("canvas", { width: 256, height: 256 }), draw = canvas.getContext("2d");
+  draw.fillStyle = "#fff";
+  draw.fillRect(0, 0, 256, 256);
+  draw.drawImage(image, (image.width - side) / 2, (image.height - side) / 2, side, side, 0, 0, 256, 256);
+  let quality = .85, photo;
+  do { photo = canvas.toDataURL("image/jpeg", quality); quality -= .15; } while (photo.length > 90000 && quality > .2);
+  return photo;
+}
+
 // profile.html is you. profile.html?who=Noor is a friend (sample people for now).
 (() => {
   const who = new URLSearchParams(location.search).get("who");
@@ -18,14 +30,51 @@
   const listed = person.country && person.country !== "Somewhere else";
   const stat = (n, label) => el("p", {}, el("b", {}, metres(n)), label);
 
-  const face = el("div", { className: "face" }, [...name][0].toUpperCase());
+  const face = el("div", { className: "face" }, inCircle(name, person.photo));
   if (person.tint) face.style.background = person.tint;
   face.setAttribute("aria-hidden", "true");
 
+  // Your own circle opens the photo picker.
+  const pick = el("input", { type: "file", accept: "image/*", hidden: true });
+  const said = el("p", { className: "said" });
+  said.setAttribute("role", "status");
+  const add = el("button", { type: "button", className: "photo" });
+  const remove = el("button", { type: "button", className: "photo" }, "Remove");
+  const circle = mine ? el("button", { type: "button", className: "own" }, face) : face;
+  const showPhoto = () => {
+    face.replaceChildren(inCircle(name, person.photo));
+    add.textContent = person.photo ? "Change photo" : "Add a photo";
+    circle.setAttribute("aria-label", add.textContent);
+    remove.hidden = !person.photo;
+  };
+  const savePhoto = async photo => {
+    said.textContent = "";
+    const next = { ...me(), photo };
+    try { localStorage.setItem("chairmates-profile", JSON.stringify(next)); }
+    catch { said.textContent = "There's no room to save that photo on this device."; return; }
+    person.photo = photo;
+    showPhoto();
+    try { if (await session()) await signIn(next); } // only once you have an account; otherwise it's sent when you make a group
+    catch { said.textContent = "Saved here, but your groups can't see it yet. Open your group to try again."; }
+  };
+  pick.onchange = async () => {
+    const file = pick.files[0];
+    pick.value = "";
+    if (!file) return;
+    try { await savePhoto(await shrink(file)); }
+    catch { said.textContent = "That photo couldn't be opened. Try a JPEG or PNG."; }
+  };
+  if (mine) {
+    circle.onclick = add.onclick = () => pick.click();
+    remove.onclick = () => savePhoto(null);
+    showPhoto();
+  }
+
   page.append(
-    el("div", { className: "person" }, face, el("div", {}, el("h1", {}, name),
+    el("div", { className: "person" }, circle, el("div", {}, el("h1", {}, name),
       ...(person.username ? [el("p", {}, `@${person.username}`)] : []),
       el("p", {}, person.mountain + (listed ? `, ${person.country}` : "")), el("p", {}, LEVELS[person.level] || ""))),
+    ...(mine ? [el("div", { className: "photos" }, add, remove, pick), said] : []),
     el("div", { className: "sums" }, stat(days.length, days.length === 1 ? "ski day" : "ski days"), stat(runs, runs === 1 ? "run" : "runs"), stat(down, "m down")));
 
   if (mine) {

@@ -4,11 +4,11 @@ const cloud = supabase.createClient("https://dyryzphsnizyzkxpcyzb.supabase.co", 
 const check = ({ data, error }) => { if (error) throw error; return data; };
 const session = async () => check(await cloud.auth.getSession()).session;
 
-// Guest sign-in, then save your name, mountain and level. Your birthday is never sent.
+// Guest sign-in, then save your name, photo, mountain and level. Your birthday is never sent.
 async function signIn(profile) {
   const user = (await session())?.user || check(await cloud.auth.signInAnonymously()).user;
-  const { name, username, mountain = null, country = null, level = null } = profile;
-  check(await cloud.from("people").upsert({ id: user.id, name, username, mountain, country, level }));
+  const { name, username, mountain = null, country = null, level = null, photo = null } = profile;
+  check(await cloud.from("people").upsert({ id: user.id, name, username, mountain, country, level, photo }));
   return user;
 }
 

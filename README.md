@@ -8,7 +8,7 @@ Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install 
 - `welcome.html`: shown on the first visit only. Open it directly to see it again.
 - `setup.html`, `setup.js`, `places.js` (mountains by country): sign-up. Name, username, birthday, home mountain and level, one per screen. The birthday stays on this device.
 - `home.js`: the homepage. Ratings older than 2 hours are ignored.
-- `profile.html`, `profile.js`: your profile, or a friend's with `?who=Noor`. Your own shows no ski days until recording exists.
+- `profile.html`, `profile.js`: your profile (with a photo, shrunk to 256 px and seen only by your groups), or a friend's with `?who=Noor`. Your own shows no ski days until recording exists.
 - `group-new.html`, `group.html`, `join.html`: real groups, stored in the database. Name one, share its link, friends join with their name.
 - `cloud.js`: the Supabase database (guest sign-in, people, groups, invite links). Its key is public by design; the database rules protect the data.
 - `shared.js`: the bottom bar and helpers used by every page.

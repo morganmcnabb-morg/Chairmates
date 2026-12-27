@@ -9,9 +9,11 @@ function el(tag, props = {}, ...kids) {
 const me = () => { try { return JSON.parse(localStorage.getItem("chairmates-profile")) || {}; } catch { return {}; } };
 const LEVELS = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" };
 const myGroup = () => { try { return JSON.parse(localStorage.getItem("chairmates-group")) || {}; } catch { return {}; } };
-// A round initial. The colour comes from the position in the list.
-const face = (name, i = 0) => {
-  const f = el("div", { className: "face" }, [...name][0].toUpperCase());
+// What goes in a round circle: the photo if there is one, otherwise the initial.
+const inCircle = (name, photo) => photo ? el("img", { src: photo, alt: "" }) : [...name][0].toUpperCase();
+// The colour comes from the position in the list.
+const face = (name, i = 0, photo) => {
+  const f = el("div", { className: "face" }, inCircle(name, photo));
   f.style.background = ["#7a4b2a", "#0b6e69", "#8a3b12", "#5a3d8a", "#334455"][i % 5];
   f.setAttribute("aria-hidden", "true");
   return f;
@@ -20,7 +22,7 @@ const keepGroup = group => { try { group ? localStorage.setItem("chairmates-grou
 // Links to a friend's profile, and the round button that opens your own.
 const friendLink = name => el("a", { className: "friend", href: `profile.html?who=${encodeURIComponent(name)}` }, name);
 const meLink = () => {
-  const a = el("a", { className: "me", href: "profile.html" }, me().name ? [...me().name][0].toUpperCase() : "+");
+  const a = el("a", { className: "me", href: "profile.html" }, me().name ? inCircle(me().name, me().photo) : "+");
   a.setAttribute("aria-label", me().name ? "Your profile" : "Set up your profile");
   return a;
 };
