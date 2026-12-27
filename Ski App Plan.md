@@ -26,7 +26,7 @@ A social ski app that answers one question: **where should I ski next?** It trac
 
 ## Friends and groups (must-have, not built)
 The problem: finding friends and adding people to groups is hard in Slopes.
-- **One link for the whole group.** Drop it in a chat, or show it as a QR code. Joining connects you to everyone in the group.
+- **One link for the whole group.** Drop it in a chat. No QR code for now. Joining connects you to everyone in the group.
 - **Connect your contacts.** See which contacts are already on Chairmates and tap to add them. Optional, never required.
 - Contacts need the iPhone app and accounts with verified phone numbers. The link can work on the web first.
 - Joining a group never shares location by itself.
