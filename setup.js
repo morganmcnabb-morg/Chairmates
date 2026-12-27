@@ -14,8 +14,8 @@ const STEPS = [
   { id: "name", read: () => $("name").value.trim(), error: "Add your name to continue." },
   { id: "username", read: () => {
     const typed = $("username").value.trim().replace(/^@/, "").toLowerCase();
-    return /^[a-z0-9_]{3,20}$/.test(typed) && typed;
-  }, error: "Use 3 to 20 letters, numbers or _." },
+    return /^[a-z0-9]{3,20}$/.test(typed) && typed;
+  }, error: "Use 3 to 20 letters and numbers." },
   { id: "birthday", read: () => $("birthday").validity.valid ? $("birthday").value : "", error: "Add a real date in the past to continue." },
   { id: "mountain", read: () => {
     const typed = $("mountain").value.trim();
