@@ -52,7 +52,7 @@ const here = LIVE.friends.filter(f => f.at).length;
 const fold = (title, hint, list) => el("details", {}, el("summary", {}, el("span", {}, title), el("span", { className: "hint" }, hint)), list);
 
 document.getElementById("home").append(
-  el("p", { className: "brand" }, el("img", { src: "icon/mark.svg", alt: "" }), "Chairmates"),
+  el("p", { className: "brand" }, el("img", { src: "icon/mark.svg", alt: "" }), el("span", {}, el("b", {}, "Chair"), "mates")),
   el("p", { className: "place" }, `${resort.name} · ${LIVE.time} · sample data`),
   el("p", { className: "lead" }, "Ski this next"),
   el("h1", { className: "next" }, pick.name),
