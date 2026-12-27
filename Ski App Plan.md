@@ -12,6 +12,9 @@ A social ski app that answers one question: **where should I ski next?** It trac
 
 ## Screens
 - [x] **Welcome**: first visit only. Red lift and name on plain light blue (#c3e2ec), nothing else. Tap anywhere to go in
+- [x] **Your name**: second onboarding step. One question, saved on this device only
+- [ ] **Home mountain**: third onboarding step
+- [ ] **Add friends**: fourth onboarding step
 - [x] **Homepage**: first version built with made-up data. One answer (which run to ski next), simple map, runs and friends behind a tap
 - [x] **1. Feed**: first version built with made-up data, awaiting my verdict
 - [ ] **2. Record**: big Start/Stop, live vertical, run count, lift or run

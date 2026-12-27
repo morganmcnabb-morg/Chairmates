@@ -133,3 +133,14 @@ nav a[aria-current] { background:none; font-weight:600; }
 .enter { position:fixed; inset:0; }
 .enter:focus-visible { outline-color:var(--ink); outline-offset:-8px; }
 @media (prefers-reduced-motion:reduce) { .cabin { animation:none; } }
+
+/* Onboarding questions: one per screen */
+[data-page=ask] { background:#c3e2ec; padding:0; }
+[data-page=ask] main { min-height:100vh; min-height:100svh; padding:16px 28px 28px; display:flex; flex-direction:column; }
+.back { align-self:flex-start; min-height:44px; display:flex; align-items:center; color:var(--ink); text-decoration:none; font-size:15px; font-weight:500; }
+[data-page=ask] form { flex:1; display:flex; flex-direction:column; gap:0; margin:12vh 0 0; }
+[data-page=ask] h1 { margin:0; font-size:36px; font-weight:600; letter-spacing:-.035em; }
+[data-page=ask] form p { margin:10px 0 0; color:#33505c; }
+[data-page=ask] input { flex:none; width:100%; height:60px; margin-top:32px; padding:0; border:0; border-bottom:2px solid var(--ink); border-radius:0; background:none; font-size:28px; font-weight:500; }
+[data-page=ask] input:focus { outline:none; border-color:var(--go); }
+[data-page=ask] form button { margin-top:auto; height:56px; border-radius:28px; background:var(--go); font-size:17px; }
