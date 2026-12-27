@@ -86,12 +86,12 @@ details[open] .hint::after { content:"\2212"; }
 .friends .who { padding:8px 0; }
 
 /* Welcome screen: just the logo. The whole screen is one link into the app. */
-[data-page=welcome] { background:#4497c0; color:#fff; padding:0; overflow:hidden; }
+[data-page=welcome] { background:#c3e2ec; color:var(--go); padding:0; overflow:hidden; }
 [data-page=welcome] main { max-width:none; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 24px 6vh; }
 .ride { width:min(46vw,28vh,200px); overflow:visible; fill:none; stroke:currentColor; stroke-width:32; stroke-linecap:round; stroke-linejoin:round; }
 .cabin { animation:ride 1.8s cubic-bezier(.16,.8,.3,1) both; }
 @keyframes ride { from { transform:translate(-1500px,146.7px); } }
 [data-page=welcome] h1 { margin:40px 0 0; font:700 clamp(26px,9vw,42px)/1 "Libre Caslon Text","Times New Roman",serif; letter-spacing:.06em; text-transform:uppercase; }
 .enter { position:fixed; inset:0; }
-.enter:focus-visible { outline-color:#fff; outline-offset:-8px; }
+.enter:focus-visible { outline-color:var(--ink); outline-offset:-8px; }
 @media (prefers-reduced-motion:reduce) { .cabin { animation:none; } }
