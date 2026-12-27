@@ -56,6 +56,6 @@ A social ski app that answers one question: **where should I ski next?** It trac
 ## Look (27 Dec 2026)
 
 - White pages, no cards, thin lines. Light blue only for the logo box, selected items and dividers.
-- Logo: red lift inside a red rounded square outline, on the welcome screen and every page.
+- Logo: red lift inside a glossy red-edged rounded square, with soft light and shadow, on the welcome screen and every page.
 - App icon: the same lift on light blue (#c3e2ec), no outline, because phones round the corners themselves.
 - Feed: runs and comments stay folded until tapped.

@@ -90,7 +90,7 @@ body { background:#fff; font-family:"Avenir Next",-apple-system,"Segoe UI",sans-
 b, h2, summary { font-weight:600; }
 header, main { padding-left:24px; padding-right:24px; }
 .brand, header .brand { font-size:18px; gap:9px; margin:0; }
-.brand img { width:44px; height:44px; }
+.brand img { width:52px; height:auto; margin:-2px -3px -4px; }
 .place, header .place { margin-top:10px; font-size:13px; }
 .lead { margin-top:36px; font-size:15px; }
 .next { font-weight:600; letter-spacing:-.04em; margin:6px 0 12px; }
@@ -126,7 +126,7 @@ nav a[aria-current] { background:none; font-weight:600; }
 /* Welcome screen: just the logo. The whole screen is one link into the app. */
 [data-page=welcome] { background:#c3e2ec; color:var(--go); padding:0; overflow:hidden; }
 [data-page=welcome] main { max-width:none; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 24px 6vh; }
-.ride { width:min(46vw,28vh,200px); overflow:visible; fill:none; stroke:currentColor; stroke-width:32; stroke-linecap:round; stroke-linejoin:round; }
+.ride { width:min(56vw,32vh,240px); overflow:visible; }
 .cabin { animation:ride 1.8s cubic-bezier(.16,.8,.3,1) both; }
 @keyframes ride { from { transform:translate(-900px,88px); } }
 [data-page=welcome] h1 { margin:40px 0 0; font:700 clamp(26px,9vw,42px)/1 "Libre Caslon Text","Times New Roman",serif; letter-spacing:.06em; text-transform:uppercase; }
