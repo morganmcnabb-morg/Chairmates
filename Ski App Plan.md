@@ -24,6 +24,13 @@ A social ski app that answers one question: **where should I ski next?** It trac
 - [ ] **5. Day summary**: shown on stop, can be posted to the feed
 - [ ] **6. Friends and privacy**: who sees my location, and for how long
 
+## Friends and groups (must-have, not built)
+The problem: finding friends and adding people to groups is hard in Slopes.
+- **One link for the whole group.** Drop it in a chat, or show it as a QR code. Joining connects you to everyone in the group.
+- **Connect your contacts.** See which contacts are already on Chairmates and tap to add them. Optional, never required.
+- Contacts need the iPhone app and accounts with verified phone numbers. The link can work on the web first.
+- Joining a group never shares location by itself.
+
 ## Decisions
 - Vertical skied down is the headline number. Lift vertical is off the feed cards because it nearly matches.
 - Prototype as a web page first. The iPhone app comes after Xcode is installed.
