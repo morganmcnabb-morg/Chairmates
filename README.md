@@ -9,7 +9,7 @@ Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install 
 - `shared.js`: the bottom bar and helpers used by both pages.
 - `app.js`: the feed. Turns that data into cards. Vertical is calculated from the runs, not typed in.
 - `style.css`: the look.
-- `icon/`: the app icon. `draw.py` draws `icon.svg`; the PNGs are exported from it.
+- `icon/`: the app icon. `icon.svg` is the app icon (PNGs are exported from it); `mark.svg` is the logo without a background.
 
 Likes and comments are saved only in your own browser. There are no accounts, no GPS recording
 and no sharing between people yet.
