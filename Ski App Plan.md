@@ -1,4 +1,4 @@
-# Ski App Plan
+# Ski App Plan: Chairmates
 
 Updated 2026-12-27.
 
@@ -25,6 +25,8 @@ A social ski app that answers one question: **where should I ski next?** It trac
 
 - Look: sleek and clean, lots of white space, few controls. It should not look like Slopes.
 - Run ratings older than 2 hours are ignored.
+- Working name: **Chairmates**. No App Store matches found in the US, UK or Switzerland. chairmates.com and .app are registered; .ski had no record (checked 2026-12-27).
+- Ruled out: Chairlift (existing social ski app), Onpiste (Rossignol's On Piste app), Last Chair (existing ski app), Groomers (ugly second meaning).
 
 ## Open questions
 - Should the homepage only suggest runs that suit my ability? Right now it picks the best rated, even if it's a black run.
@@ -38,6 +40,7 @@ A social ski app that answers one question: **where should I ski next?** It trac
 - [ ] Finish the macOS update, then install Xcode
 - [ ] Show the feed to a few skiing friends and ask which number they look at
 - [ ] Pick the test resort
+- [ ] Check Chairmates on Google Play and trademark registers before buying a domain
 - [ ] Try run ratings in a WhatsApp group for one ski day
 
 ## Sources

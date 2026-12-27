@@ -53,7 +53,10 @@ nav a[aria-current] { color:var(--ink); background:var(--snow); }
 .go.on { background:var(--ink); }
 [data-page=home] { background:#fff; }
 #home { padding:0 24px; }
-.place { margin:0; padding-top:28px; color:var(--soft); font-size:14px; }
+.brand, header .brand { margin:0; font-size:17px; font-weight:700; letter-spacing:-.02em; color:var(--ink); }
+#home .brand { padding-top:28px; }
+header .brand { margin-bottom:20px; }
+.place { margin:2px 0 0; color:var(--soft); font-size:14px; }
 .lead { margin:36px 0 0; font-size:17px; color:var(--soft); }
 .next { font-size:clamp(40px,13.5vw,54px); line-height:1; letter-spacing:-.045em; margin:4px 0 10px; }
 .why { margin:0; font-size:17px; }

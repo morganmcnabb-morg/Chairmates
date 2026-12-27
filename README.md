@@ -1,4 +1,6 @@
-# Ski app
+# Chairmates
+
+A social ski app. Chairmates is a working name.
 
 Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install needed.
 
