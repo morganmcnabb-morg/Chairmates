@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12284c">
+<title>Welcome to Chairmates</title>
+<link rel="icon" href="icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&text=CHAIRMATES&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="welcome">
+<main>
+  <svg class="ride" viewBox="180 110 664 780" aria-hidden="true">
+    <path d="M-4000 623 L5000 -257"/>
+    <g class="cabin">
+      <path d="M448 188 L576 176" stroke-width="74"/>
+      <path d="M512 190 V322 M408 398 L512 322 L616 398"/>
+      <path d="M334 398 H690 Q742 398 754 450 L782 604 Q790 648 780 692 L758 798 Q746 850 694 850 H330 Q278 850 266 798 L244 692 Q234 648 242 604 L270 450 Q282 398 334 398Z"/>
+      <path d="M512 398 V850"/><path d="M340 474 H436 V640 H314Z"/><path d="M684 474 H588 V640 H710Z"/>
+    </g>
+  </svg>
+  <h1>Chairmates</h1>
+  <a class="enter" href="index.html" aria-label="Enter Chairmates"></a>
+</main>
+<script>
+document.querySelector(".enter").onclick = () => { try { localStorage.setItem("chairmates-welcomed", "1"); } catch {} };
+</script>
+</body>
+</html>

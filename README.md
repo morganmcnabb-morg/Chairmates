@@ -5,6 +5,7 @@ A social ski app. Chairmates is a working name.
 Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install needed.
 
 - `data.js`: made-up resorts, people and ski days. Edit this to change the feed.
+- `welcome.html`: shown on the first visit only. Open it directly to see it again.
 - `home.js`: the homepage. Ratings older than 2 hours are ignored.
 - `shared.js`: the bottom bar and helpers used by both pages.
 - `app.js`: the feed. Turns that data into cards. Vertical is calculated from the runs, not typed in.
