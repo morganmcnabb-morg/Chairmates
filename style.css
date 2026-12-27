@@ -153,7 +153,7 @@ nav a[aria-current] { background:none; font-weight:600; }
 .title h1 { font-size:36px; font-weight:600; letter-spacing:-.035em; min-width:0; overflow-wrap:anywhere; }
 .title a { flex:none; padding:12px 0; color:var(--soft); font-size:15px; }
 [data-page=group] .title + .place { margin:2px 0 0; }
-.wide { width:100%; min-height:56px; margin-top:28px; border-radius:28px; background:var(--go); color:#fff; font-size:17px; font-weight:600; }
+.wide { display:block; width:min(100%,264px); min-height:48px; margin:24px auto 0; border-radius:24px; background:var(--go); color:#fff; font-size:16px; font-weight:600; }
 .said { min-height:20px; margin:10px 0 0; font-size:14px; color:var(--soft); text-align:center; }
 .quiet { display:flex; justify-content:center; align-items:center; width:100%; min-height:48px; color:var(--ink); font-size:15px; font-weight:600; text-decoration:none; }
 .sub { margin:20px 0 8px; padding-top:24px; border-top:1px solid var(--line); }
