@@ -86,7 +86,7 @@ details[open] .hint::after { content:"\2212"; }
 .friends .who { padding:8px 0; }
 
 /* Welcome screen: just the logo. The whole screen is one link into the app. */
-[data-page=welcome] { background:#12284c; color:#fff; padding:0; overflow:hidden; }
+[data-page=welcome] { background:#4497c0; color:#fff; padding:0; overflow:hidden; }
 [data-page=welcome] main { max-width:none; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 24px 6vh; }
 .ride { width:min(46vw,28vh,200px); overflow:visible; fill:none; stroke:currentColor; stroke-width:32; stroke-linecap:round; stroke-linejoin:round; }
 .cabin { animation:ride 1.8s cubic-bezier(.16,.8,.3,1) both; }
