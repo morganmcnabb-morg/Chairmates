@@ -19,6 +19,7 @@ const face = (name, i = 0, photo) => {
   return f;
 };
 const keepGroup = group => { try { group ? localStorage.setItem("chairmates-group", JSON.stringify(group)) : localStorage.removeItem("chairmates-group"); } catch {} };
+const skiing = () => { try { return !!Number(sessionStorage.getItem("ski-began")); } catch { return false; } };
 // Links to a friend's profile, and the round button that opens your own.
 const friendLink = name => el("a", { className: "friend", href: `profile.html?who=${encodeURIComponent(name)}` }, name);
 const meLink = () => {
@@ -51,6 +52,7 @@ const metres = n => n.toLocaleString("en-GB");
     began = began ? 0 : Date.now();
     try { sessionStorage.setItem("ski-began", began); } catch {}
     show();
+    dispatchEvent(new Event("ski-day")); // the homepage chairlift seats you
   };
   show();
   setInterval(() => began && show(), 1000);

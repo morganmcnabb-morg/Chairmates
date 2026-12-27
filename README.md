@@ -7,6 +7,7 @@ Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install 
 - `data.js`: made-up resorts, people and ski days. Edit this to change the feed.
 - `welcome.html`: shown on the first visit only. Open it directly to see it again.
 - `setup.html`, `setup.js`, `places.js` (mountains by country): sign-up. Name, username, birthday, home mountain and level, one per screen. The birthday stays on this device.
+- `lift.js`: draws the homepage chairlift, with your group on the chairs (sample friends until you have one).
 - `home.js`: the homepage. Ratings older than 2 hours are ignored.
 - `profile.html`, `profile.js`: your profile (with a photo, shrunk to 256 px and seen only by your groups), or a friend's with `?who=Noor`. Your own shows no ski days until recording exists.
 - `group-new.html`, `group.html`, `join.html`: real groups, stored in the database. Name one, share its link, friends join with their name.

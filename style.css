@@ -152,6 +152,34 @@ nav a[aria-current] { background:none; font-weight:600; }
 [data-page=profile] .said { min-height:0; margin:0; text-align:left; }
 [data-page=profile] .sums { margin-top:20px; }
 
+/* Homepage chairlift */
+.lift-box { position:relative; margin:18px -24px 0; height:min(115vw,450px); overflow:hidden; background:#cfe3ec; }
+.lift-title { position:absolute; top:22px; left:24px; z-index:1; max-width:62%; }
+.lift-title h1 { font-size:32px; font-weight:600; line-height:1.05; letter-spacing:-.035em; }
+.lift-title p { margin:8px 0 0; font-size:14px; color:#3d525c; overflow-wrap:anywhere; }
+.lift-scene { display:block; width:100%; height:100%; overflow:visible; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.metal { stroke:var(--go); stroke-width:4; }
+.metal.thin { stroke-width:3; }
+.metal[stroke-width="8"] { stroke-width:8; }
+.metal[stroke-width="2.5"] { stroke-width:2.5; }
+.skis { stroke:var(--ink); stroke-width:3; }
+.rider { fill:var(--ink); font-size:12.5px; font-weight:600; text-anchor:middle; }
+.initial { fill:#fff; font-size:16px; font-weight:600; text-anchor:middle; }
+.free { fill:#f8fbfc; stroke:var(--go); stroke-width:2; stroke-dasharray:3 5; }
+.plus { stroke:var(--go); stroke-width:2.5; }
+.lift-scene a:focus-visible { outline:3px solid var(--blue); border-radius:10px; }
+.sway { animation:sway 5s ease-in-out infinite alternate; }
+@keyframes sway { from { transform:rotate(-1.3deg); } to { transform:rotate(1.3deg); } }
+@media (prefers-reduced-motion:reduce) { .sway { animation:none; } }
+/* Homepage sections under the chairlift */
+.part { margin-top:36px; }
+.part-top { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:44px; margin-bottom:4px; }
+.part-top h2 { margin:0; font-size:22px; letter-spacing:-.025em; min-width:0; overflow-wrap:anywhere; }
+.part-top a { flex:none; padding:12px 0; color:var(--go); font-size:15px; font-weight:600; text-decoration:none; }
+.part-top span { flex:none; color:var(--soft); font-size:14px; }
+.part .pick { margin:0 -10px; width:calc(100% + 20px); }
+.part .how { margin-bottom:12px; }
+
 /* Groups */
 .row { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:56px; border-top:1px solid var(--line); color:var(--ink); text-decoration:none; font-weight:600; }
 .row span:first-child { min-width:0; overflow-wrap:anywhere; }

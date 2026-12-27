@@ -43,24 +43,49 @@ function select(r) {
 }
 select(pick);
 
-const friends = LIVE.friends.map(f => {
-  const face = el("div", { className: "face" }, f.who[0]);
-  face.style.background = f.tint;
-  face.setAttribute("aria-hidden", "true");
-  return el("li", { className: "who" }, face, el("div", {}, el("b", {}, friendLink(f.who)),
-    el("p", {}, f.mins === null ? f.where : `${f.where} · ${f.mins} min ago`)));
-});
+const part = (title, side, ...kids) => el("section", { className: "part" }, el("div", { className: "part-top" }, el("h2", {}, title), side), ...kids);
 
-const here = LIVE.friends.filter(f => f.at).length;
+// Your real group if you have one, otherwise the sample friends.
+const mine = myGroup();
+const groupPage = mine.id ? "group.html" : "group-new.html";
+let others = mine.id ? [] : LIVE.friends.map(f => ({ name: f.who, tint: f.tint, href: `profile.html?who=${encodeURIComponent(f.who)}`,
+  detail: f.mins === null ? f.where : `${f.where} · ${f.mins} min ago` }));
+let status = mine.id ? "" : "With sample mates for now";
+
+// The chairlift. Start day puts you in your seat.
+const box = el("div", { className: "lift-box" }), title = el("h1"), under = el("p");
+const people = el("ul", { className: "plain friends" });
+box.append(el("div", { className: "lift-title" }, title, under));
+function draw() {
+  const on = skiing();
+  title.textContent = on ? "Riding with you" : "Your seat's waiting";
+  under.textContent = status;
+  const you = on ? { name: "You", initial: me().name, label: "Your profile", href: "profile.html", photo: me().photo }
+    : { add: "Start", label: "Start day", href: "#", onclick: e => { e.preventDefault(); document.querySelector(".go").click(); } };
+  box.querySelector("svg")?.remove();
+  box.append(lift(you, others, groupPage));
+  const list = [{ name: `${me().name || "You"}${me().name ? " (you)" : ""}`, photo: me().photo, tint: "#2c5871", detail: on ? "Skiing today" : "Not skiing yet", href: "profile.html" }, ...others];
+  people.replaceChildren(...list.slice(0, 6).map((p, i) => {
+    const f = face(p.name, i, p.photo);
+    if (p.tint) f.style.background = p.tint;
+    return el("li", { className: "who" }, f, el("div", {}, el("b", {}, el("a", { className: "friend", href: p.href }, p.name)), el("p", {}, p.detail || "")));
+  }));
+}
+draw();
+addEventListener("ski-day", draw);
+if (mine.id) (async () => {
+  try {
+    const user = (await session())?.user.id;
+    const members = check(await cloud.from("members").select("person_id, people(name, username, photo)").eq("group_id", mine.id).order("joined_at"));
+    others = members.filter(m => m.person_id !== user).map(({ people: p }) => ({ name: p.name, photo: p.photo, href: "group.html", detail: p.username && `@${p.username}` }));
+    status = others.length ? mine.name : "Just you so far. Tap Add to invite your mates";
+  } catch { status = "Couldn't load your group"; }
+  draw();
+})();
 
 document.getElementById("home").append(
   el("p", { className: "brand" }, el("img", { src: "icon/logo.svg", alt: "" }), "Chairmates", meLink()),
-  el("p", { className: "place" }, `${resort.name} · ${LIVE.time} · sample data`),
-  el("p", { className: "lead" }, pick.word === "Good" ? "Ski this next" : "Best for your level"),
-  el("h1", { className: "next" }, pick.name),
-  el("p", { className: "why" }, evidence(pick)),
-  map, how,
-  el("div", { className: "folds" },
-    fold("All runs", `${runs.filter(r => r.word === "Good").length} good now`, el("ul", { className: "plain" }, ...rows.map(b => el("li", {}, b)))),
-    fold("Friends", `${here} on the mountain`, el("ul", { className: "plain friends" }, ...friends)),
-    el("a", { className: "row", href: myGroup().name ? "group.html" : "group-new.html" }, el("span", {}, myGroup().name || "Start a group"), el("span", { className: "arrow" }, myGroup().name ? "Your group" : "Invite everyone with one link"))));
+  box,
+  part(mine.name || "Your group", el("a", { href: groupPage }, mine.id ? "Add mates" : "Create group"), people),
+  part("Conditions", el("span", {}, `${resort.name} · sample`), el("p", { className: "why" }, `${pick.word === "Good" ? "Ski this next" : "Best for your level"}: ${pick.name}`), map, how,
+    el("ul", { className: "plain" }, ...rows.map(b => el("li", {}, b)))));
