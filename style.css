@@ -1,4 +1,4 @@
-:root { color-scheme: light; --ink:#14262e; --soft:#4d626c; --line:#d5dfe3; --snow:#edf3f5; --go:#c2410c;
+:root { color-scheme: light; --ink:#14262e; --soft:#4d626c; --line:#d5dfe3; --snow:#edf3f5; --go:#d9331f;
   --blue:#1766c2; --red:#cf2435; --black:#14181a; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--snow); color:var(--ink); font:16px/1.45 -apple-system,"Avenir Next","Segoe UI",sans-serif; }
@@ -53,11 +53,13 @@ nav a[aria-current] { color:var(--ink); background:var(--snow); }
 .go.on { background:var(--ink); }
 [data-page=home] { background:#fff; }
 #home { padding:0 24px; }
-.brand, header .brand { margin:0; font-size:17px; font-weight:700; letter-spacing:-.02em; color:var(--ink); }
+.brand, header .brand { display:flex; align-items:center; gap:10px; margin:0; color:var(--go);
+  font:400 25px/1 "Times New Roman",Times,serif; letter-spacing:.07em; text-transform:uppercase; }
+.brand img { height:46px; }
 #home .brand { padding-top:28px; }
 header .brand { margin-bottom:20px; }
-.place { margin:2px 0 0; color:var(--soft); font-size:14px; }
-.lead { margin:36px 0 0; font-size:17px; color:var(--soft); }
+.place { margin:14px 0 0; color:var(--soft); font-size:14px; }
+.lead { margin:26px 0 0; font-size:17px; color:var(--soft); }
 .next { font-size:clamp(40px,13.5vw,54px); line-height:1; letter-spacing:-.045em; margin:4px 0 10px; }
 .why { margin:0; font-size:17px; }
 #home .map { background:none; margin:20px 0 8px; overflow:visible; }

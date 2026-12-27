@@ -2,4 +2,3 @@
 .env*
 .vercel
 node_modules/
-icon-preview.html
