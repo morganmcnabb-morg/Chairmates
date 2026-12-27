@@ -25,7 +25,7 @@ A social ski app that answers one question: **where should I ski next?** It trac
 
 - Look: sleek and clean, lots of white space, few controls. It should not look like Slopes.
 - Run ratings older than 2 hours are ignored.
-- Logo: minimal red outline gondola with two windows, grip and slanted cable, not coloured in. Chosen and locked. Feel: clean, a bit Slim Aarons. Lettering: CHAIRMATES in Libre Caslon capitals (free, open licence), spaced out, with CHAIR in bold, inspired by the Kulm Hotel St. Moritz sign. Red #d9331f is the brand colour.
+- Logo: minimal red outline gondola with two windows, grip and slanted cable, not coloured in. Chosen and locked. Feel: clean, a bit Slim Aarons. Lettering: CHAIRMATES in Libre Caslon capitals (free, open licence), spaced out, all bold, inspired by the Kulm Hotel St. Moritz sign. Red #d9331f is the brand colour.
 - Working name: **Chairmates**. No App Store matches found in the US, UK or Switzerland. chairmates.com and .app are registered; .ski had no record (checked 2026-12-27).
 - Ruled out: Chairlift (existing social ski app), Onpiste (Rossignol's On Piste app), Last Chair (existing ski app), Groomers (ugly second meaning).
 
