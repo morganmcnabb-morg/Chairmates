@@ -7,6 +7,8 @@ function el(tag, props = {}, ...kids) {
 }
 // Your sign-up answers, saved on this device.
 const me = () => { try { return JSON.parse(localStorage.getItem("chairmates-profile")) || {}; } catch { return {}; } };
+const LEVELS = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" };
+const myGroup = () => { try { return JSON.parse(localStorage.getItem("chairmates-group")) || {}; } catch { return {}; } };
 // Links to a friend's profile, and the round button that opens your own.
 const friendLink = name => el("a", { className: "friend", href: `profile.html?who=${encodeURIComponent(name)}` }, name);
 const meLink = () => {

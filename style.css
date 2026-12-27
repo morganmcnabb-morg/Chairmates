@@ -144,6 +144,22 @@ nav a[aria-current] { background:none; font-weight:600; }
 [data-page=profile] .day + .day { border-top:8px solid var(--snow); margin-top:0; }
 [data-page=profile] .day .face, [data-page=profile] .day h2 { display:none; }
 
+/* Groups */
+.row { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:56px; border-top:1px solid var(--line); color:var(--ink); text-decoration:none; font-weight:600; }
+.row span:first-child { min-width:0; overflow-wrap:anywhere; }
+.arrow { flex:none; color:var(--soft); font-size:14px; font-weight:400; }
+.arrow::after { content:"\203A"; display:inline-block; width:14px; margin-left:10px; text-align:center; font-size:20px; line-height:1; }
+.title { display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-top:28px; }
+.title h1 { font-size:36px; font-weight:600; letter-spacing:-.035em; min-width:0; overflow-wrap:anywhere; }
+.title a { flex:none; padding:12px 0; color:var(--soft); font-size:15px; }
+[data-page=group] .title + .place { margin:2px 0 0; }
+.wide { width:100%; min-height:56px; margin-top:28px; border-radius:28px; background:var(--go); color:#fff; font-size:17px; font-weight:600; }
+.said { min-height:20px; margin:10px 0 0; font-size:14px; color:var(--soft); text-align:center; }
+.quiet { display:flex; justify-content:center; align-items:center; width:100%; min-height:48px; color:var(--ink); font-size:15px; font-weight:600; text-decoration:none; }
+.sub { margin:20px 0 8px; padding-top:24px; border-top:1px solid var(--line); }
+.faces { display:flex; margin:24px 0 0; padding-left:10px; }
+.faces .face { width:52px; height:52px; margin-left:-10px; font-size:19px; box-shadow:0 0 0 3px #2c5871; }
+
 /* Welcome screen: just the logo. The whole screen is one link into the app. */
 [data-page=welcome] { background:var(--alpine); color:var(--white); padding:0; overflow:hidden; }
 [data-page=welcome] main { max-width:none; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 24px 6vh; }

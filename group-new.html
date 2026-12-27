@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2c5871">
+<title>Name your group · Chairmates</title>
+<link rel="icon" href="icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="ask">
+<main>
+  <div class="top"><a class="back" href="index.html">Back</a></div>
+  <form novalidate>
+    <section>
+      <h1><label for="group">Name your group</label></h1>
+      <p>You'll get one link to send to everyone.</p>
+      <input id="group" type="text" maxlength="30" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Verbier crew">
+    </section>
+    <p id="error" role="alert"></p>
+    <button type="submit">Create group</button>
+  </form>
+</main>
+<script>
+// Mock-up: one group, saved on this device only.
+const input = document.getElementById("group");
+let group = {};
+try { group = JSON.parse(localStorage.getItem("chairmates-group")) || {}; } catch {}
+if (group.name) {
+  input.value = group.name;
+  document.querySelector("[type=submit]").textContent = "Save";
+  document.querySelector(".back").href = "group.html";
+}
+document.querySelector("form").onsubmit = e => {
+  e.preventDefault();
+  const name = input.value.trim();
+  if (!name) { document.getElementById("error").textContent = "Add a name to continue."; return input.focus(); }
+  try { localStorage.setItem("chairmates-group", JSON.stringify({ ...group, name })); } catch {}
+  location.href = "group.html";
+};
+</script>
+</body>
+</html>

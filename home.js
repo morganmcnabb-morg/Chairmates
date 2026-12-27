@@ -62,4 +62,5 @@ document.getElementById("home").append(
   map, how,
   el("div", { className: "folds" },
     fold("All runs", `${runs.filter(r => r.word === "Good").length} good now`, el("ul", { className: "plain" }, ...rows.map(b => el("li", {}, b)))),
-    fold("Friends", `${here} on the mountain`, el("ul", { className: "plain friends" }, ...friends))));
+    fold("Friends", `${here} on the mountain`, el("ul", { className: "plain friends" }, ...friends)),
+    el("a", { className: "row", href: myGroup().name ? "group.html" : "group-new.html" }, el("span", {}, myGroup().name || "Start a group"), el("span", { className: "arrow" }, myGroup().name ? "Your group" : "Invite everyone with one link"))));

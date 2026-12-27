@@ -1,6 +1,5 @@
 // profile.html is you. profile.html?who=Noor is a friend (sample people for now).
 (() => {
-  const LEVELS = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" };
   const who = new URLSearchParams(location.search).get("who");
   const mine = !who, person = mine ? me() : PEOPLE[who];
   const page = document.getElementById("profile");

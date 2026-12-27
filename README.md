@@ -9,6 +9,7 @@ Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install 
 - `setup.html`, `setup.js`, `places.js` (mountains by country): sign-up. Name, birthday, home mountain and level, one per screen, saved on this device.
 - `home.js`: the homepage. Ratings older than 2 hours are ignored.
 - `profile.html`, `profile.js`: your profile, or a friend's with `?who=Noor`. Your own shows no ski days until recording exists.
+- `group-new.html`, `group.html`, `join.html`: mock-up of groups. Name one, copy its link, and see what a friend sees. Nobody can really join yet.
 - `shared.js`: the bottom bar and helpers used by every page.
 - `app.js`: the feed. Turns that data into cards. Vertical is calculated from the runs, not typed in.
 - `style.css`: the look.
