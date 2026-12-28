@@ -52,6 +52,8 @@ Reddit blocks Claude, so this is 100 public App Store reviews from 10 countries,
 - Working name: **Chairmates**. No App Store matches found in the US, UK or Switzerland. chairmates.com and .app are registered; .ski had no record (checked 2026-12-27).
 - Ruled out: Chairlift (existing social ski app), Onpiste (Rossignol's On Piste app), Last Chair (existing ski app), Groomers (ugly second meaning).
 
+- The local preview shows the app in a phone frame and keeps my sign-up on this Mac. Real users still lose their account if they clear the browser: sign-in by email or phone is needed before inviting friends.
+
 ## Open questions
 - What does the homepage show when I'm not on a mountain?
 

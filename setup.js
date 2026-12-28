@@ -25,7 +25,7 @@ const STEPS = [
 ];
 let at = 0;
 // Opened from the profile to change one answer: save it and go straight back.
-const editing = new URLSearchParams(location.search).has("edit") && STEPS.every(s => profile[s.id] || s.id === "username"); // earlier sign-ups have no username
+const editing = new URLSearchParams(location.search).has("edit") && STEPS.every(s => profile[s.id] || ["username", "birthday"].includes(s.id)); // some sign-ups lack these
 
 function show() {
   const asked = STEPS.findIndex(s => s.id === location.hash.slice(1));

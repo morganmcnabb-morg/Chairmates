@@ -16,7 +16,7 @@ async function shrink(file) {
   const mine = !who, person = mine ? me() : PEOPLE[who];
   const page = document.getElementById("profile");
 
-  if (mine && !(person.name && person.birthday && person.mountain && person.level)) return location.replace("setup.html");
+  if (mine && !(person.name && person.mountain && person.level)) return location.replace("setup.html");
   if (!person || (who && !Object.hasOwn(PEOPLE, who))) {
     page.append(el("h1", {}, "We can't find that person"), el("p", { className: "place" }, el("a", { href: "feed.html" }, "Back to the feed")));
     return;
@@ -78,7 +78,7 @@ async function shrink(file) {
     el("div", { className: "sums" }, stat(days.length, days.length === 1 ? "ski day" : "ski days"), stat(runs, runs === 1 ? "run" : "runs"), stat(down, "m down")));
 
   if (mine) {
-    const born = new Date(`${person.birthday}T12:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    const born = person.birthday ? new Date(`${person.birthday}T12:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "Add";
     const row = (step, label, value) => el("li", {}, el("a", { href: `setup.html?edit#${step}` }, el("span", {}, label), el("span", {}, value)));
     page.append(el("div", { className: "folds" }, fold("Edit your details", "", el("ul", { className: "plain edit" },
       row("name", "Name", person.name), row("username", "Username", person.username ? `@${person.username}` : "Add one"), row("birthday", "Birthday, only you see this", born),

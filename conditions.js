@@ -167,7 +167,8 @@ async function fill(box, wait, id, mountain) {
       const all = L.featureGroup().addTo(map);
       lifts.forEach(lift => shapes.lifts[lift.id].forEach(p => L.polyline(p, { color: isOpen(lift) ? "#4d626c" : SHUT, weight: 1.5, dashArray: isOpen(lift) ? null : "2 5" })
         .bindTooltip(el("span", {}, `${lift.name}: ${(STATUS[lift.status] || "Unknown").toLowerCase()}`), { sticky: true }).addTo(all)));
-      runs.forEach(run => lines.set(run.id, shapes.runs[run.id].map(p => L.polyline(p, {}).bindTooltip(el("span", {}, run.name), { sticky: true })
+      // Open runs go on top, so a tap picks them first.
+      [...runs].sort((a, b) => isOpen(a) - isOpen(b)).forEach(run => lines.set(run.id, shapes.runs[run.id].map(p => L.polyline(p, {}).bindTooltip(el("span", {}, run.name), { sticky: true })
         .on("click", () => { const row = rows.get(run.id); row.closest(".group").open = true; row.open = true; row.scrollIntoView({ block: "center" }); }).addTo(all))));
       runs.forEach(paint);
       map.fitBounds(all.getBounds(), { padding: [8, 8] });
