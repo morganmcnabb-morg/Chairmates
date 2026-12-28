@@ -81,7 +81,7 @@ flowchart LR
 | Live track on the map | Recording. Me as a moving dot, my route behind me, mates around me |
 | Day summary | Recording |
 | Weekly leaderboard | Recording |
-| Buzz when a mate is close | On-screen alert can be built now. The buzz in a pocket needs the iPhone app |
+| Buzz when a mate is close | iPhone app |
 | Find contacts | iPhone app and verified phone numbers |
 | Search usernames | Nothing: can be built now |
 | Email or phone sign-in | Needed before inviting real friends |

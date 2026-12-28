@@ -46,7 +46,7 @@ Reddit blocks Claude, so this is 100 public App Store reviews from 10 countries,
 
 ## Decisions
 - Vertical skied down is the headline number. Lift vertical is off the feed cards because it nearly matches.
-- Prototype as a web page first. The iPhone app comes after Xcode is installed.
+- **Phone app only** (decided 28 Dec). The web prototype is the design to follow, not a product. No web-only versions of recording, live track or the nearby buzz: they go straight into the iPhone app once Xcode is installed.
 
 - Look: sleek and clean, lots of white space, few controls. It should not look like Slopes.
 - Conditions data: LiftRadar for lifts and snow (about three times a day, Europe only), Open-Meteo for weather. Liftie was ruled out because it blocks apps. Ask LiftRadar, the resorts and Open-Meteo about terms before charging money.
@@ -77,7 +77,7 @@ Payments left out on purpose.
 - **Our lift and run shapes**: match my track to a named lift or run.
 - **Background location (iPhone app)**: keeps recording with the phone in a pocket. Battery in the cold is the main risk.
 - **Bluetooth or ultra-wideband**: could point to a mate close by without signal. Short range, so later, if at all.
-- First step that needs no iPhone app: record in the web version with the screen on, to test the lift and run detection.
+- First iPhone build: Start day, record in my pocket, and tell lifts from runs. Test it on a real day before adding more.
 
 ## Not tested yet
 - Opening the app with no signal at all (needs Safari or a real phone)
