@@ -1,0 +1,87 @@
+# Chairmates: Feature Map
+
+Updated 2026-12-28. The app answers one question: **where should I ski next?** Details and decisions are in [[Ski App Plan]].
+
+**Key:** green = built (tested in the preview, not on a real mountain), amber = being built, white dashed = idea
+
+```mermaid
+flowchart LR
+  WELCOME([Welcome]) --> SIGNUP[Sign-up]
+  SIGNUP --> CREW[Create or join a group]
+  CREW --> HOME[Homepage chairlift]
+
+  HOME --> DAY[Start day timer]
+  HOME --> COND[Conditions]
+  HOME --> GROUP[Your group]
+  HOME --> FEED[Group feed]
+  HOME --> PROFILE[Profile]
+
+  GROUP --> LINK[One invite link]
+  GROUP --> LIVE[Live map of mates]
+  GROUP --> CHAT[Group chat]
+  CHAT --> OFFLINE[Send without signal]
+  DAY --> LIVE
+
+  COND --> MAP[Verbier and St. Anton maps]
+  MAP --> WORLD[Maps for every resort]
+  COND --> SHARED[Lift data fetched once for everyone]
+  MAP --> VOTES[Run votes, comments, photos]
+  VOTES --> NEXT[Ski this next]
+
+  FEED --> LIKES[Photos, likes, comments]
+  PROFILE --> WIPE[Delete my data]
+
+  DAY -.-> RECORD[Record vertical and runs]
+  RECORD -.-> SUMMARY[Day summary]
+  SUMMARY -.-> FEED
+  RECORD -.-> BOARD[Weekly leaderboard]
+  LINK -.-> CONTACTS[Find contacts]
+  LINK -.-> SEARCH[Search usernames]
+  PROFILE -.-> LOGIN[Email or phone sign-in]
+  VOTES -.-> REPORT[Report and block]
+
+  classDef built fill:#d9ead9,stroke:#4c7a4c,color:#14262e
+  classDef doing fill:#fbe6bf,stroke:#b8862b,color:#14262e
+  classDef idea fill:#ffffff,stroke:#8a9aa2,color:#14262e,stroke-dasharray:4 4
+  class WELCOME,SIGNUP,CREW,HOME,DAY,COND,GROUP,FEED,PROFILE,LINK,LIVE,MAP,VOTES,NEXT,LIKES,WIPE built
+  class CHAT,OFFLINE,WORLD,SHARED doing
+  class RECORD,SUMMARY,BOARD,CONTACTS,SEARCH,LOGIN,REPORT idea
+```
+
+## Built
+| Feature | What it does |
+|---|---|
+| Welcome and sign-up | Name, username, photo, birthday (private), home mountain and level |
+| Homepage chairlift | You in the first seat, your group beside you, a free seat to invite someone |
+| Groups | Create one, share one link, join, rename, leave or remove someone |
+| Live map of mates | Opt-in location for one group, only while your day runs. Tested with pretend GPS |
+| Conditions | Open lifts and runs, snow, avalanche risk and weather for 76 European mountains |
+| Resort maps | Runs and lifts drawn for Verbier and St. Anton |
+| Run votes, comments, photos | Votes last 8 hours, the rest 48 |
+| Ski this next | Suggests the best-voted open run for your level |
+| Group feed | Posts with photos, likes and comments |
+| Profile and Delete my data | Edit your details, or wipe everything |
+| Start day | A timer only. It doesn't record skiing yet |
+
+## Being built
+| Feature | What it does |
+|---|---|
+| Group chat | Members-only messages inside the group |
+| Send without signal | Messages wait on the phone and go once it's back online |
+| Maps for every resort | Lifts and runs drawn from open map data |
+| Lift data fetched once | Everyone shares one copy, so more users don't mean more requests to the source |
+
+## Ideas, and what each one needs
+| Feature | Needs |
+|---|---|
+| Record vertical and runs | iPhone app and testing on real snow |
+| Day summary | Recording |
+| Weekly leaderboard | Recording |
+| Find contacts | iPhone app and verified phone numbers |
+| Search usernames | Nothing: can be built now |
+| Email or phone sign-in | Needed before inviting real friends |
+| Report and block | Needed before going online |
+
+## Ruled out for now
+- Payments
+- QR codes for joining a group
