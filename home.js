@@ -13,7 +13,7 @@ const people = el("ul", { className: "plain friends" });
 box.append(el("div", { className: "lift-title" }, title, under));
 function draw() {
   const on = skiing();
-  title.textContent = on ? "Riding with you" : "Your seat's waiting";
+  title.textContent = on ? "Riding with you" : "Grab your seat";
   under.textContent = status;
   // Your own face is always in the first seat, so it's clear the seats are people.
   const you = { name: "You", initial: me().name || "You", label: "Your profile", href: "profile.html", photo: me().photo, ride: me().ride };
