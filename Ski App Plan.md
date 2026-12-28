@@ -62,7 +62,7 @@ Payments left out on purpose.
 - [x] No secrets or `service_role` key in the code or git history
 - [x] Limits enforced in the database, not only in the forms. Posts, run comments and photos have hourly limits
 - [x] No paid AI calls, no environment settings to get wrong
-- [ ] GitHub repository is public (since 27 Dec), and commits show my email. Decide whether to make it private
+- [x] GitHub repository stays public (decided 28 Dec). Never commit secrets or personal data. Commits show my email
 - [ ] Backups: the free Supabase plan has none. Turn on (paid plan) or export regularly, and test a restore, before real users
 - [ ] Error logging: the database keeps logs, but errors inside the app aren't reported anywhere
 - [ ] Before going online: bot check on sign-up, email or phone sign-in, reporting and blocking
