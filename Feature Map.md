@@ -43,8 +43,8 @@ flowchart LR
   classDef built fill:#d9ead9,stroke:#4c7a4c,color:#14262e
   classDef doing fill:#fbe6bf,stroke:#b8862b,color:#14262e
   classDef idea fill:#ffffff,stroke:#8a9aa2,color:#14262e,stroke-dasharray:4 4
-  class WELCOME,SIGNUP,CREW,HOME,DAY,COND,GROUP,FEED,PROFILE,LINK,LIVE,MAP,VOTES,NEXT,LIKES,WIPE built
-  class CHAT,OFFLINE,WORLD,SHARED doing
+  class WELCOME,SIGNUP,CREW,HOME,DAY,COND,GROUP,FEED,PROFILE,LINK,LIVE,MAP,VOTES,NEXT,LIKES,WIPE,CHAT built
+  class OFFLINE,WORLD,SHARED doing
   class RECORD,SUMMARY,BOARD,CONTACTS,SEARCH,LOGIN,REPORT idea
 ```
 
@@ -54,6 +54,7 @@ flowchart LR
 | Welcome and sign-up | Name, username, photo, birthday (private), home mountain and level |
 | Homepage chairlift | You in the first seat, your group beside you, a free seat to invite someone |
 | Groups | Create one, share one link, join, rename, leave or remove someone |
+| Group chat | Members-only messages inside the group |
 | Live map of mates | Opt-in location for one group, only while your day runs. Tested with pretend GPS |
 | Conditions | Open lifts and runs, snow, avalanche risk and weather for 76 European mountains |
 | Resort maps | Runs and lifts drawn for Verbier and St. Anton |
@@ -66,8 +67,7 @@ flowchart LR
 ## Being built
 | Feature | What it does |
 |---|---|
-| Group chat | Members-only messages inside the group |
-| Send without signal | Messages wait on the phone and go once it's back online |
+| Send without signal | Messages wait on the phone and go once it's back online. Works in tests; opening the app with no signal still needs a real phone |
 | Maps for every resort | Lifts and runs drawn from open map data |
 | Lift data fetched once | Everyone shares one copy, so more users don't mean more requests to the source |
 

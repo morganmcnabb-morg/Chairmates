@@ -58,3 +58,6 @@ const metres = n => n.toLocaleString("en-GB");
   setInterval(() => began && show(), 1000);
   document.body.append(el("nav", {}, tab("home", "index.html", "Home"), go, tab("feed", "feed.html", "Feed")));
 })();
+
+// Keeps the app's own files on the device, so it still opens without signal.
+navigator.serviceWorker?.register("sw.js").catch(() => {});

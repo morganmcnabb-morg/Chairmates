@@ -8,6 +8,8 @@
     if (me().name) await signIn(me()); // pass on any profile changes
     const user = (await session()).user.id;
     const groups = check(await cloud.from("groups").select("id, name, owner").order("created_at"));
+    store(CHATS, Object.fromEntries(Object.entries(stored(CHATS, {})).filter(([g]) => groups.some(x => x.id === g)))); // forget chats of groups you left
+    changeOutbox(all => all.filter(m => groups.some(x => x.id === m.g)));
     const group = groups.find(g => g.id === saved.id) || groups[0];
     if (!group) { keepGroup(null); return location.replace("crew.html"); }
     keepGroup({ id: group.id, name: group.name });
@@ -68,36 +70,62 @@
     };
     drawPeople();
     // Someone new appears without reloading the page.
-    setInterval(async () => {
-      if (document.hidden) return;
-      try {
-        const now = await getMembers();
-        if (!now.some(m => m.person_id === user)) return location.reload(); // removed from the group
-        if (now.map(m => m.person_id).join() === members.map(m => m.person_id).join()) return;
-        members.splice(0, members.length, ...now);
-        drawPeople();
-      } catch {} // offline: try again next time
-    }, 5e3);
+    const checkMembers = async () => {
+      const now = await getMembers();
+      if (!now.some(m => m.person_id === user)) return location.reload(); // removed from the group
+      if (now.map(m => m.person_id).join() === members.map(m => m.person_id).join()) return;
+      members.splice(0, members.length, ...now);
+      drawPeople();
+      await live.look();
+    };
     const others = groups.filter(g => g !== group).map(g => {
       const a = el("a", { className: "row", href: "group.html" }, el("span", {}, g.name), el("span", { className: "arrow" }, "Open"));
       a.onclick = () => keepGroup({ id: g.id, name: g.name });
       return a;
     });
+    const chat = chatRow(group);
     const live = liveMap(group, members, under, user);
     const title = el("div", { className: "title" }, el("h1", {}, group.name));
     if (mine) title.append(el("a", { href: `group-new.html?rename=${group.id}` }, "Rename"));
-    page.replaceChildren(title, circles, told,
+    page.replaceChildren(title, circles, told, chat.row,
       live.box, el("h2", { className: "sub" }, "People"), people,
       copy, said, el("a", { className: "quiet", href: link }, "See what friends see"),
       el("div", { className: "folds" }, ...others, el("a", { className: "row", href: "crew.html?more" }, el("span", {}, "Create or join another group"), el("span", { className: "arrow" }))));
     live.start();
+    listen(group.id, { members: checkMembers, spots: live.look, chat: chat.look, unsaid: chat.look });
+    chat.look().catch(() => {});
     if (!mine) {
       const go = el("button", { type: "button", className: "quiet" }, "Leave group");
       go.onclick = () => leave(user, `Leave ${group.name}?`);
       page.append(go);
     }
-  } catch (problem) { say(explain(problem)); }
+  } catch (problem) {
+    if (navigator.onLine || !saved.id) return say(explain(problem));
+    // Without signal you can still open the chat.
+    const chat = chatRow(saved);
+    page.replaceChildren(el("div", { className: "title" }, el("h1", {}, saved.name)), el("p", { className: "place" }, "No signal. The map and people come back when you're online."), chat.row);
+    addEventListener("online", () => location.reload());
+  }
 })();
+
+// The way into the group's chat, with the last message and how many you haven't read.
+function chatRow(group) {
+  const line = el("p"), unread = el("span", { className: "unread", hidden: true }), row = el("a", { className: "chat-row", href: "chat.html" });
+  row.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#bd3b2b" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.500h16a1.500 1.500 0 0 1 1.500 1.500v8.500A1.500 1.500 0 0 1 20 17h-8.500L7 20.800V17H4a1.500 1.500 0 0 1-1.500-1.500V7A1.500 1.500 0 0 1 4 5.500Z"/></svg>';
+  row.append(el("div", {}, el("b", {}, "Chat"), line), unread);
+  const show = (last, count) => {
+    const waiting = outbox().filter(m => m.g === group.id).at(-1);
+    line.textContent = waiting ? `Waiting to send: ${waiting.body}` : last ? `${last.mine ? "You" : last.who}: ${last.body}` : "Say hi to your group";
+    unread.hidden = !count;
+    unread.textContent = count > 99 ? "99+" : count;
+    unread.setAttribute("aria-label", `${count} unread`);
+  };
+  let last = keptChat(group.id).messages.at(-1), count = 0;
+  show(last, count);
+  const look = async () => { ({ last, unread: count } = check(await cloud.rpc("chat_peek", { g: group.id, seen: keptChat(group.id).seen }))); show(last, count); };
+  addEventListener("outbox", () => show(last, count));
+  return { row, look };
+}
 
 // The resort map with your mates on it. Without anyone sharing it's still a map you can move and tap.
 function liveMap(group, members, under, user) {
@@ -152,7 +180,6 @@ function liveMap(group, members, under, user) {
       }
     } catch { slot.append(el("p", { className: "why" }, "The map didn't load. Check your connection.")); }
     await look().catch(() => {});
-    setInterval(() => document.hidden || look().catch(() => {}), 5e3);
   }
-  return { box, start };
+  return { box, start, look };
 }

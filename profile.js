@@ -97,6 +97,8 @@ async function shrink(file) {
         }
         await window.forgetCopy?.(); // the local preview keeps a copy too
         for (const store of [localStorage, sessionStorage]) Object.keys(store).filter(k => /^(chairmates|ski-|sb-)/.test(k)).forEach(k => store.removeItem(k));
+        for (const reg of await navigator.serviceWorker?.getRegistrations().catch(() => []) || []) await reg.unregister().catch(() => {});
+        for (const name of await window.caches?.keys().catch(() => []) || []) if (name.startsWith("chairmates-")) await caches.delete(name).catch(() => {});
         location.replace("welcome.html");
       } catch { told.textContent = "Nothing was deleted on this device. Check your connection and try again."; wipe.disabled = false; }
     };

@@ -1,0 +1,29 @@
+/* Group chat: messages scroll, the box to write in stays at the bottom. */
+[data-page=chat] { height:100vh; height:100dvh; display:flex; flex-direction:column; padding:0 !important; overflow:hidden; }
+[data-page=chat] main { flex:1; min-height:0; width:100%; display:flex; flex-direction:column; }
+[data-page=chat] nav { position:static; flex:none; }
+.chat-top { flex:none; display:flex; align-items:center; gap:4px; min-height:64px; margin:0 -24px; padding:8px 24px; border-bottom:1px solid var(--line); }
+.chat-top h1 { min-width:0; margin:0; font-size:20px; font-weight:600; letter-spacing:-.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.chat-back { flex:none; width:44px; height:44px; margin-left:-16px; display:grid; place-items:center; color:var(--ink); font-size:32px; line-height:1; text-decoration:none; }
+.chat-scroll { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; margin:0 -24px; padding:12px 24px; }
+.talks { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+.chat-day { align-self:center; margin:12px 0 4px; color:var(--soft); font-size:13px; }
+.bubble-row { align-self:flex-start; max-width:82%; display:flex; flex-direction:column; align-items:flex-start; }
+.bubble-row.mine { align-self:flex-end; align-items:flex-end; }
+.bubble-row b { margin:8px 0 3px 14px; font-size:13px; color:var(--soft); }
+.bubble { max-width:100%; margin:0; padding:9px 14px; border-radius:20px 20px 20px 6px; background:var(--snow); font-size:16px; line-height:1.4; overflow-wrap:anywhere; white-space:pre-wrap; }
+.mine .bubble { border-radius:20px 20px 6px 20px; background:var(--alpine); color:var(--white); }
+.waiting .bubble { background:#fff; color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--alpine); }
+.bubble-row small { display:flex; align-items:center; gap:12px; min-height:22px; padding:0 14px; color:var(--soft); font-size:12px; }
+.bubble-row small button { min-height:32px; margin:-5px 0; padding:0; color:var(--soft); font-size:12px; text-decoration:underline; }
+.chat-note { margin:16px 0; text-align:center; color:var(--soft); font-size:14px; }
+.chat-note:empty { display:none; }
+.chat-form { flex:none; margin:0 0 10px; padding-top:10px; }
+/* The way in, on the group page */
+.chat-row { display:flex; align-items:center; gap:14px; min-height:68px; margin-top:18px; padding:10px 16px; border-radius:18px; background:var(--snow); color:var(--ink); text-decoration:none; }
+.chat-row svg { flex:none; width:26px; height:26px; }
+.chat-row div { flex:1; min-width:0; }
+.chat-row b { display:block; font-size:17px; }
+.chat-row p { margin:0; color:var(--soft); font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.unread { flex:none; min-width:26px; height:26px; padding:0 8px; border-radius:13px; display:grid; place-items:center; background:var(--go); color:#fff; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; }
+.group-map .resort { margin-top:20px; }

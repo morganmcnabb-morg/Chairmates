@@ -23,6 +23,7 @@ A social ski app that answers one question: **where should I ski next?** It trac
 - [ ] **3. Rate this run**: one tap on the lift (good, icy, crowded)
 - [x] **4. Live map**: on the group page. Mates' positions (and the lift they're on), tap a run for photos, conditions and votes. Tested with pretend GPS, not on a real mountain
 - [x] **Group feed**: post my day with a photo, likes and comments, seen by the group. Not built: following people outside a group, weekly vertical leaderboard (needs recording)
+- [x] **Group chat**: inside the group, members only, delete your own messages. Messages written without signal wait on the phone and send themselves once Chairmates is open with signal
 - [x] **Delete my data**: in the profile. Wipes the account, everything tied to it and this device's copy
 - [ ] **5. Day summary**: shown on stop, can be posted to the feed
 - [x] **6. Location privacy**: off by default, one group only, stops with my ski day. Works only while Chairmates is open; in-pocket tracking needs the iPhone app
@@ -67,6 +68,11 @@ Payments left out on purpose.
 - [ ] Backups: the free Supabase plan has none. Turn on (paid plan) or export regularly, and test a restore, before real users
 - [ ] Error logging: the database keeps logs, but errors inside the app aren't reported anywhere
 - [ ] Before going online: bot check on sign-up, email or phone sign-in, reporting and blocking
+
+## Not tested yet
+- Opening the app with no signal at all (needs Safari or a real phone)
+- Chat on a real phone: keyboard, and real loss of signal on a mountain
+- How many people can be connected at once on the free Supabase plan (it has a cap; check before inviting lots of people)
 
 ## Open questions
 - What does the homepage show when I'm not on a mountain?

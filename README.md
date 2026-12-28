@@ -12,6 +12,9 @@ Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install 
 - `conditions.js`: lifts, runs, snow, weather, map, votes and comments for your home mountain, built from `resort.js` (live data and the map), `talk.js` (votes, comments and photos on a run) and `photo.js` (shrinks a photo and strips its location).
 - `where.js`: live location. Off until you share, one group only, only while your ski day runs and Chairmates is open. Keeps your latest position only, gone after 15 minutes.
 - `feed.js`: your group's shared posts, photos, likes and comments.
+- `chat.html`, `chat.js`, `chat.css`: your group's chat, seen only by its members.
+- `live.js`: tells an open page when something in your group changes, so it doesn't keep asking. Also keeps unsent messages on the device and sends them once there's signal. The database's announcements never contain messages, places or names.
+- `sw.js`: keeps a copy of the app's own files so it can open without signal. Not yet tried on a phone.
 - Data sources: Lifts and snow come from LiftRadar (free with credit, CC BY 4.0, updated about three times a day), weather from Open-Meteo (free for non-commercial use only). Both are read at most once an hour.
 - `sources.js`: which LiftRadar report covers each mountain (76 in Europe), and which mountains have a drawn map (St. Anton and Verbier).
 - `maps/`: run and lift shapes from OpenStreetMap (ODbL, credit required).
