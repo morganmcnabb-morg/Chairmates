@@ -15,6 +15,7 @@ function draw() {
   const on = skiing();
   title.textContent = on ? "Riding with you" : "Grab your seat";
   under.textContent = status;
+  under.hidden = !status;
   // You always have the first seat. Until your day starts you're faded, and tapping your seat starts it.
   const you = { name: "You", initial: me().name || "You", photo: me().photo, ride: me().ride, ...(on ? { label: "Your profile", href: "profile.html" }
     : { start: "Start", label: "Start day", href: "#", onclick: e => { e.preventDefault(); document.querySelector(".go").click(); } }) };
@@ -37,7 +38,7 @@ if (mine.id) (async () => {
     const user = (await session())?.user.id;
     const members = check(await cloud.from("members").select("person_id, people(name, username, photo)").eq("group_id", mine.id).order("joined_at"));
     others = members.filter(m => m.person_id !== user).map(({ people: p }) => ({ name: p.name, photo: p.photo, href: "group.html", detail: p.username && `@${p.username}` }));
-    status = others.length ? mine.name : "Just you so far. Tap Add to invite your mates";
+    status = others.length ? mine.name : "";
   } catch { status = "Couldn't load your group"; }
   draw();
 })();
