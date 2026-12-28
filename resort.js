@@ -2,17 +2,17 @@
 // Lifts, runs and snow: LiftRadar, read from the resort three times a day. Weather: Open-Meteo.
 // Map lines: OpenSkiData / OpenSkiMap.org, © OpenStreetMap contributors (ODbL), Skimap.org, Who's On First, © Mapterhorn.
 const HOUR = 3600e3;
-const LIVE = "chairmates-resort-";
+const SAVED = "chairmates-resort-";
 const keepLive = (name, data) => {
   try {
     for (const key of Object.keys(localStorage)) if (key.startsWith("chairmates-live-")) localStorage.removeItem(key); // saved by an older version
-      else if (key.startsWith(LIVE) && key !== name) try { if (Date.now() - JSON.parse(localStorage.getItem(key)).at > 6 * HOUR) localStorage.removeItem(key); } catch { localStorage.removeItem(key); }
+      else if (key.startsWith(SAVED) && key !== name) try { if (Date.now() - JSON.parse(localStorage.getItem(key)).at > 6 * HOUR) localStorage.removeItem(key); } catch { localStorage.removeItem(key); }
     localStorage.setItem(name, JSON.stringify({ at: Date.now(), data }));
   } catch {}
 };
 // Both services ask not to be read more than about once an hour, so answers are kept on this device.
 async function hourly(key, get) {
-  const name = `${LIVE}${key}`;
+  const name = `${SAVED}${key}`;
   let kept;
   try { kept = JSON.parse(localStorage.getItem(name)); } catch {}
   if (kept?.data && Date.now() - kept.at < HOUR) return kept.data;

@@ -18,3 +18,6 @@ begin
   truncate net._http_response;
 end $$;
 select count(*) from private.resorts; -- should match the build: 5174
+
+-- Step 3: the download tool is only needed for this job.
+drop extension if exists pg_net;
