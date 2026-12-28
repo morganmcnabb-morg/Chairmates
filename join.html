@@ -69,7 +69,7 @@ document.querySelector("form").onsubmit = async e => {
     joined = true;
     $("invite").hidden = true;
     $("done").hidden = false;
-    $("joined").textContent = `You're connected with everyone in ${invite.group}. Nobody can see your location.`;
+    $("joined").textContent = `You're connected with everyone in ${invite.group}. Nobody sees your location unless you share it.`;
     document.querySelector(".back").hidden = true;
     button.textContent = "Open the group";
     $("in").focus();

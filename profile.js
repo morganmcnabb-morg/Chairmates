@@ -83,6 +83,24 @@ async function shrink(file) {
     page.append(el("div", { className: "folds" }, fold("Edit your details", "", el("ul", { className: "plain edit" },
       row("name", "Name", person.name), row("username", "Username", person.username ? `@${person.username}` : "Add one"), row("birthday", "Birthday, only you see this", born),
       row("mountain", "Home mountain", person.mountain), row("level", "Comfort level", LEVELS[person.level])))));
+    // Wipes the account from the database, then everything on this device.
+    const wipe = el("button", { type: "button", className: "quiet danger" }, "Delete my data"), told = el("p", { className: "oops", role: "alert" });
+    wipe.onclick = async () => {
+      if (!confirm("Delete your account and everything in it? Your profile, photos, posts, comments, votes and location are wiped. Groups you own pass to another member. This can't be undone.")) return;
+      wipe.disabled = true;
+      told.textContent = "";
+      try {
+        if (await session()) {
+          const { error } = await cloud.rpc("delete_me");
+          if (error && !(await cloud.auth.getUser()).error) throw error; // an account that is already gone counts as deleted
+          await cloud.auth.signOut({ scope: "local" }).catch(() => {});
+        }
+        await window.forgetCopy?.(); // the local preview keeps a copy too
+        for (const store of [localStorage, sessionStorage]) Object.keys(store).filter(k => /^(chairmates|ski-|sb-)/.test(k)).forEach(k => store.removeItem(k));
+        location.replace("welcome.html");
+      } catch { told.textContent = "Nothing was deleted on this device. Check your connection and try again."; wipe.disabled = false; }
+    };
+    page.append(wipe, told);
   }
   page.append(...(days.length ? days.map(card)
     : [el("p", { className: "empty" }, mine ? "Your first ski day will appear here." : `${name} hasn't shared a ski day yet.`)]));

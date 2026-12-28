@@ -1,6 +1,6 @@
 # Ski App Plan: Chairmates
 
-Updated 2026-12-27.
+Updated 2026-12-28.
 
 ## The idea
 A social ski app that answers one question: **where should I ski next?** It tracks vertical, shows where friends are, and shows which runs are good right now. Not a full Slopes replacement.
@@ -16,14 +16,16 @@ A social ski app that answers one question: **where should I ski next?** It trac
 - [x] **Level**: "Ski this next" only suggests runs that suit it (beginner blue, intermediate blue and red, advanced any)
 - [x] **Profile**: name, home mountain, level, totals, ski days. Birthday only shows in my own edit list. Friends have one too (sample data)
 - [x] **Create or join a group**: first thing after sign-up. Create a group, or join my mountain crew by pasting its link. Can be skipped
-- [x] **Homepage**: a chairlift with me and my group on the chairs, and a free seat to invite someone. Start day seats me. Then group and conditions; the feed stays on its own page. Mates' locations are sample data
+- [x] **Homepage**: a chairlift with me and my group on the chairs, and a free seat to invite someone. Start day seats me. Then group and conditions; the feed stays on its own page. Mates' locations on the chairlift are still sample data
 - [x] **1. Feed**: first version built with made-up data, awaiting my verdict
 - [ ] **2. Record**: big Start/Stop, live vertical, run count, lift or run
 - [x] **Conditions**: real open lifts and runs, snow, avalanche level and weather for my home mountain, on a real map. Vote runs or the mountain up or down, and comment. Votes last 8 hours, comments 48
 - [ ] **3. Rate this run**: one tap on the lift (good, icy, crowded)
-- [ ] **4. Live map**: friends, and runs that are good now
+- [x] **4. Live map**: on the group page. Mates' positions (and the lift they're on), tap a run for photos, conditions and votes. Tested with pretend GPS, not on a real mountain
+- [x] **Group feed**: post my day with a photo, likes and comments, seen by the group. Not built: following people outside a group, weekly vertical leaderboard (needs recording)
+- [x] **Delete my data**: in the profile. Wipes the account, everything tied to it and this device's copy
 - [ ] **5. Day summary**: shown on stop, can be posted to the feed
-- [ ] **6. Friends and privacy**: who sees my location, and for how long
+- [x] **6. Location privacy**: off by default, one group only, stops with my ski day. Works only while Chairmates is open; in-pocket tracking needs the iPhone app
 
 ## Friends and groups (must-have; group link connected to a database, not online yet; contacts not started)
 The problem: finding friends and adding people to groups is hard in Slopes.
@@ -53,6 +55,17 @@ Reddit blocks Claude, so this is 100 public App Store reviews from 10 countries,
 - Ruled out: Chairlift (existing social ski app), Onpiste (Rossignol's On Piste app), Last Chair (existing ski app), Groomers (ugly second meaning).
 
 - The local preview shows the app in a phone frame and keeps my sign-up on this Mac. Real users still lose their account if they clear the browser: sign-in by email or phone is needed before inviting friends.
+
+## Security check (2026-12-28)
+Payments left out on purpose.
+- [x] One user reading or changing another's data: tried as two strangers and signed out, all refused
+- [x] No secrets or `service_role` key in the code or git history
+- [x] Limits enforced in the database, not only in the forms. Posts, run comments and photos have hourly limits
+- [x] No paid AI calls, no environment settings to get wrong
+- [ ] GitHub repository is public (since 27 Dec), and commits show my email. Decide whether to make it private
+- [ ] Backups: the free Supabase plan has none. Turn on (paid plan) or export regularly, and test a restore, before real users
+- [ ] Error logging: the database keeps logs, but errors inside the app aren't reported anywhere
+- [ ] Before going online: bot check on sign-up, email or phone sign-in, reporting and blocking
 
 ## Open questions
 - What does the homepage show when I'm not on a mountain?

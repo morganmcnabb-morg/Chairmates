@@ -29,9 +29,12 @@
       try { check(await cloud.from("members").delete().eq("group_id", group.id).eq("person_id", id)); location.reload(); }
       catch (problem) { said.textContent = explain(problem); }
     };
+    // Under each name: where they are if they're sharing, otherwise who they are.
+    const under = new Map();
+    const lineFor = (id, usual) => { const p = el("p", {}, usual); under.set(id, { p, usual }); return p; };
     const people = members.map(({ person_id, people: p }, i) => {
       const row = el("li", { className: "who" }, face(p.name, i, p.photo), el("div", {}, el("b", {}, person_id === user ? `${p.name} (you)` : p.name),
-        el("p", {}, [p.username && `@${p.username}`, p.mountain, LEVELS[p.level]].filter(Boolean).join(" · "))));
+        lineFor(person_id, [p.username && `@${p.username}`, p.mountain, LEVELS[p.level]].filter(Boolean).join(" · "))));
       if (mine && person_id !== user) {
         const remove = el("button", { type: "button", className: "remove" }, "Remove");
         remove.setAttribute("aria-label", `Remove ${p.name}`);
@@ -45,13 +48,14 @@
       a.onclick = () => keepGroup({ id: g.id, name: g.name });
       return a;
     });
+    const live = liveMap(group, members, under, user);
     const title = el("div", { className: "title" }, el("h1", {}, group.name));
     if (mine) title.append(el("a", { href: `group-new.html?rename=${group.id}` }, "Rename"));
     page.replaceChildren(title, el("p", { className: "place" }, members.length === 1 ? "Just you so far" : `${members.length} people`),
+      live.box, el("h2", { className: "sub" }, "People"), el("ul", { className: "plain friends" }, ...people),
       copy, said, el("a", { className: "quiet", href: link }, "See what friends see"),
-      el("h2", { className: "sub" }, "People"), el("ul", { className: "plain friends" }, ...people),
-      el("p", { className: "place" }, "Being in a group doesn't share anyone's location."),
       el("div", { className: "folds" }, ...others, el("a", { className: "row", href: "crew.html?more" }, el("span", {}, "Create or join another group"), el("span", { className: "arrow" }))));
+    live.start();
     if (!mine) {
       const go = el("button", { type: "button", className: "quiet" }, "Leave group");
       go.onclick = () => leave(user, `Leave ${group.name}?`);
@@ -59,3 +63,61 @@
     }
   } catch (problem) { say(explain(problem)); }
 })();
+
+// The resort map with your mates on it. Without anyone sharing it's still a map you can move and tap.
+function liveMap(group, members, under, user) {
+  const share = el("button", { type: "button", className: "wide" }), note = el("p", { className: "said", role: "status" }), slot = el("div");
+  const box = el("section", { className: "group-map" }, slot, share, note);
+  const showShare = () => {
+    const on = sharing()?.id === group.id;
+    share.textContent = on ? "Stop sharing" : "Share my location";
+    share.classList.toggle("off", on);
+    note.textContent = on ? "Your group sees where you are until you stop, or stop your day." : "Off. Only this group would see you, while your day is running.";
+  };
+  share.onclick = async () => {
+    share.disabled = true;
+    try { await (sharing()?.id === group.id ? stopSharing() : startSharing({ id: group.id, name: group.name })); await look(); }
+    catch (problem) { showShare(); note.textContent = problem?.code === 1 ? "Location is blocked. Allow it for Chairmates in your browser settings, then try again." : "Couldn't find your location. Go outside or try again. The map still works."; }
+    share.disabled = false;
+  };
+  addEventListener("sharing", showShare);
+  showShare();
+  let view;
+  const pins = new Map();
+  const since = s => s < 45 ? "now" : `${Math.max(1, Math.round(s / 60))} min ago`;
+  async function look() {
+    const spots = check(await cloud.rpc("group_spots", { g: group.id })), found = new Map(spots.map(s => [s.id, s]));
+    members.forEach(({ person_id: id, people: p }, i) => {
+      const spot = found.get(id), row = under.get(id);
+      row.p.textContent = spot ? `${spot.place || "On the map"} · ${since(spot.age)}` : row.usual;
+      row.p.classList.toggle("open", !!spot);
+      if (!view) return;
+      if (!spot) { pins.get(id)?.remove(); pins.delete(id); return; }
+      if (!pins.has(id)) {
+        const pin = el("div", { className: "mate" }, face(p.name, i, p.photo), el("b", {}, id === user ? "You" : p.name.trim().split(" ")[0]));
+        pins.set(id, L.marker([spot.lat, spot.lon], { icon: L.divIcon({ html: pin, className: "", iconSize: [44, 44], iconAnchor: [22, 22] }), keyboard: false }).addTo(view.map));
+      }
+      const pin = pins.get(id).setLatLng([spot.lat, spot.lon]);
+      pin.setOpacity(spot.age > 120 ? .5 : 1);
+    });
+  }
+  async function start() {
+    const mountain = me().mountain;
+    try {
+      const resort = window.L && await loadResort(mountain);
+      if (!resort) slot.append(el("p", { className: "why" }, mountain ? `There's no map for ${mountain} yet.` : "Add your home mountain to see its map."));
+      else {
+        const talk = talkAbout(resort.id), { card, show } = runCard(resort, talk);
+        const choose = run => { view.choose(run, !!run); show(run); };
+        view = resortMap(resort, choose, card);
+        card.addEventListener("done", () => choose(null));
+        slot.append(view.box, el("p", { className: "why hint-tap" }, resort.shapes ? "Tap a run for photos, conditions and votes." : `Runs aren't drawn on the ${mountain} map yet.`));
+        view.start();
+        talk.load().catch(() => {});
+      }
+    } catch { slot.append(el("p", { className: "why" }, "The map didn't load. Check your connection.")); }
+    await look().catch(() => {});
+    setInterval(() => document.hidden || look().catch(() => {}), 5e3);
+  }
+  return { box, start };
+}

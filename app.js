@@ -89,5 +89,5 @@ function card(day) {
 }
 if (document.body.dataset.page === "feed") {
   document.querySelector(".brand").append(meLink());
-  document.getElementById("feed").append(...DAYS.map(card));
+  if (!myGroup().id) document.getElementById("feed").append(...DAYS.map(card)); // feed.js shows your real group
 }

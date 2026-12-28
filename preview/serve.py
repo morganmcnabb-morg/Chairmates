@@ -53,6 +53,11 @@ class Preview(http.server.SimpleHTTPRequestHandler):
         part.replace(SAVED)
         self.answer(200, b"{}")
 
+    def do_DELETE(self):
+        if self.path != "/preview/saved" or not self.headers.get("Origin") or not self.ours(): return self.answer(403)
+        SAVED.unlink(missing_ok=True)
+        self.answer(200, b"{}")
+
     def log_message(self, form, *args):
         if len(args) > 1 and str(args[1])[0] in "45": super().log_message(form, *args)
 

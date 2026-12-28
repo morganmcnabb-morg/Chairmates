@@ -9,20 +9,23 @@ Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install 
 - `setup.html`, `setup.js`, `places.js` (mountains by country): sign-up. Name, username, birthday, home mountain and level, one per screen. The birthday stays on this device.
 - `lift.js`: draws the homepage chairlift, with your group on the chairs (sample friends until you have one).
 - `home.js`: the homepage.
-- `conditions.js`: lifts, runs, snow, weather, map, votes and comments for your home mountain. Lifts and snow come from LiftRadar (free with credit, CC BY 4.0, updated about three times a day), weather from Open-Meteo (free for non-commercial use only). Both are read at most once an hour.
+- `conditions.js`: lifts, runs, snow, weather, map, votes and comments for your home mountain, built from `resort.js` (live data and the map), `talk.js` (votes, comments and photos on a run) and `photo.js` (shrinks a photo and strips its location).
+- `where.js`: live location. Off until you share, one group only, only while your ski day runs and Chairmates is open. Keeps your latest position only, gone after 15 minutes.
+- `feed.js`: your group's shared posts, photos, likes and comments.
+- Data sources: Lifts and snow come from LiftRadar (free with credit, CC BY 4.0, updated about three times a day), weather from Open-Meteo (free for non-commercial use only). Both are read at most once an hour.
 - `sources.js`: which LiftRadar report covers each mountain (76 in Europe), and which mountains have a drawn map (St. Anton).
 - `maps/`: run and lift shapes from OpenStreetMap (ODbL, credit required).
-- `profile.html`, `profile.js`: your profile (with a photo, shrunk to 256 px and seen only by your groups), or a friend's with `?who=Noor`. Your own shows no ski days until recording exists.
+- `profile.html`, `profile.js`: your profile (with a photo, shrunk to 256 px and seen only by your groups), or a friend's with `?who=Noor`. Your own shows no ski days until recording exists. **Delete my data** wipes the account and this device's copy.
 - `crew.html`: the first screen after sign-up. Create a group, or join one by pasting its link.
 - `group-new.html`, `group.html`, `join.html`: real groups, stored in the database. Name one, share its link, friends join with their name.
 - `cloud.js`: the Supabase database (guest sign-in, people, groups, invite links). Its key is public by design; the database rules protect the data.
 - `lib/`: Leaflet 1.9.4 (map) and Supabase 2.121.0 (database), kept here so the app does not depend on another site.
 - `shared.js`: the bottom bar and helpers used by every page.
-- `app.js`: the feed. Turns that data into cards. Vertical is calculated from the runs, not typed in.
+- `app.js`: the sample feed, shown until you're in a real group. Turns that data into cards. Vertical is calculated from the runs, not typed in.
 - `style.css`: the look.
 - `preview/`: the local preview. `python3 preview/serve.py` shows the app in a phone at http://localhost:4173, and keeps your sign-up in a private file on this Mac (`~/Library/Application Support/Chairmates Preview/`) so clearing the browser doesn't lose it. For this computer only; never put it online.
 - `icon/`: the app icon. `icon.svg` is the app icon (PNGs are exported from it); `logo.svg` is the logo in its square border, used on the pages; `mark.svg` is the logo without a background.
 
-Feed likes and comments are saved only in your own browser. Votes and comments on runs are in the database and seen by every signed-in skier. Accounts are guest-only (no password), and there is no GPS recording yet.
+Sample feed likes stay in your own browser; group posts are in the database, seen only by the group. Votes and comments and photos on runs are in the database and seen by every signed-in skier. Accounts are guest-only (no password), and no vertical is recorded yet.
 
 See `Ski App Plan.md` for the plan and next screens.

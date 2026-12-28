@@ -24,7 +24,7 @@ iframe { flex:1; width:100%; min-height:0; border:0; }
 <body>
 <div id="phone"><div id="screen">
   <div id="bar" aria-hidden="true"><span id="time"></span><svg viewBox="0 0 26 13" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="12" rx="3.5"/><rect x="2.5" y="2.5" width="18" height="8" rx="2" fill="currentColor" stroke="none"/><path d="M24.5 4.5v4" stroke-width="2" stroke-linecap="round"/></svg></div>
-  <iframe title="Chairmates" allow="clipboard-write"></iframe>
+  <iframe title="Chairmates" allow="clipboard-write; geolocation"></iframe>
   <div id="home" aria-hidden="true"></div>
 </div></div>
 <script>
@@ -37,7 +37,7 @@ setInterval(tick, 5000); tick();
 // Your sign-up is copied to a private file on this Mac, and put back if the browser forgets it.
 const OURS = /^(chairmates-(profile|group|welcomed|crew-later)|sb-.*)$/;
 const now = () => Object.fromEntries(Object.keys(localStorage).filter(k => OURS.test(k)).sort().map(k => [k, localStorage.getItem(k)]));
-let last = "";
+let last = "", forgetting = false;
 async function putBack() {
   if (localStorage.getItem("chairmates-profile")) return false;
   const saved = await (await fetch("/preview/saved")).json();
@@ -45,9 +45,14 @@ async function putBack() {
   for (const [k, v] of Object.entries(saved)) if (OURS.test(k)) localStorage.setItem(k, v);
   return true;
 }
+// "Delete my data" removes the copy on this Mac as well.
+async function forget() {
+  forgetting = true;
+  try { if (!(await fetch("/preview/saved", { method: "DELETE" })).ok) throw new Error("not deleted"); last = ""; } finally { setTimeout(() => { forgetting = false; }, 3000); }
+}
 async function keep() {
   try {
-    if (!localStorage.getItem("chairmates-profile")) { if (last && await putBack()) app.contentWindow.location.reload(); }
+    if (forgetting) ; else if (!localStorage.getItem("chairmates-profile")) { if (last && await putBack()) app.contentWindow.location.reload(); }
     else {
       const text = JSON.stringify(now());
       if (text !== last && (await fetch("/preview/saved", { method: "PUT", body: text })).ok) last = text;
