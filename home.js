@@ -7,7 +7,7 @@ let others = mine.id ? [] : LIVE.friends.map(f => ({ name: f.who, tint: f.tint, 
   detail: f.mins === null ? f.where : `${f.where} · ${f.mins} min ago` }));
 let status = mine.id ? "" : "With sample mates for now";
 
-// The chairlift. Start day puts you in your seat.
+// The chairlift: you first, then your group, then a free seat.
 const box = el("div", { className: "lift-box" }), title = el("h1"), under = el("p");
 const people = el("ul", { className: "plain friends" });
 box.append(el("div", { className: "lift-title" }, title, under));
@@ -15,8 +15,8 @@ function draw() {
   const on = skiing();
   title.textContent = on ? "Riding with you" : "Your seat's waiting";
   under.textContent = status;
-  const you = on ? { name: "You", initial: me().name, label: "Your profile", href: "profile.html", photo: me().photo }
-    : { add: "Start", label: "Start day", href: "#", onclick: e => { e.preventDefault(); document.querySelector(".go").click(); } };
+  // Your own face is always in the first seat, so it's clear the seats are people.
+  const you = { name: "You", initial: me().name || "You", label: "Your profile", href: "profile.html", photo: me().photo };
   box.querySelector("svg")?.remove();
   box.append(lift(you, others, groupPage));
   const list = [{ name: `${me().name || "You"}${me().name ? " (you)" : ""}`, photo: me().photo, tint: "#2c5871", detail: on ? "Skiing today" : "Not skiing yet", href: "profile.html" }, ...others];
