@@ -12,29 +12,34 @@ const lift = (() => {
   // One seat, drawn around x. rider: { name, href, tint, photo } or { add, href } or nothing.
   function seat(x, rider) {
     if (!rider) return s("g");
-    const label = s("text", { class: "rider", x, y: rider.add ? 138 : 163 }, rider.add || short(rider.name));
-    const a = s("a", { href: rider.href, "aria-label": rider.label || rider.name }, s("rect", { x: x - 25, y: 48, width: 50, height: 124, fill: "transparent" }));
+    const label = s("text", { class: "rider", x, y: rider.add ? 138 : 165 }, rider.add || short(rider.name));
+    const a = s("a", { href: rider.href, "aria-label": rider.label || rider.name }, s("rect", { x: x - 25, y: 42, width: 50, height: 130, fill: "transparent" }));
     if (rider.add) {
       if (rider.onclick) a.addEventListener("click", rider.onclick);
       a.append(s("circle", { class: "free", cx: x, cy: 76, r: 19 }), s("path", { class: "plus", d: `M${x - 7} 76h14M${x} 69v14` }), label);
       return a;
     }
+    // Sitting: slim body against the backrest, facing uphill, knees bent over the seat, skis hanging, a hand on the bar.
+    const limb = (d, width) => s("path", { d, fill: "none", stroke: rider.tint, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round" });
     a.append(
-      s("path", { d: `M${x - 7} 116v23M${x + 7} 116v23`, stroke: rider.tint, "stroke-width": 7 }),
-      s("path", { class: "skis", d: `M${x - 16} 146l12-3M${x + 2} 146l12-3` }),
-      s("rect", { x: x - 16, y: 88, width: 32, height: 32, rx: 11, fill: rider.tint }),
-      s("circle", { cx: x, cy: 76, r: 21, fill: "#f8fbfc" }), s("circle", { cx: x, cy: 76, r: 19, fill: rider.tint }));
-    a.append(rider.photo ? s("image", { href: rider.photo, x: x - 19, y: 57, width: 38, height: 38, "clip-path": "url(#round)", preserveAspectRatio: "xMidYMid slice" })
-      : s("text", { class: "initial", x, y: 82 }, [...(rider.initial || rider.name)][0].toUpperCase()), label);
+      s("path", { class: "skis", d: `M${x - 7} 143L${x + 19} 137q3-1 3.5-4M${x - 3} 148L${x + 23} 142q3-1 3.5-4` }),
+      s("g", { opacity: .75 }, limb(`M${x - 4} 111L${x + 8} 112L${x + 7} 137`, 6.5)),
+      limb(`M${x - 5} 113L${x + 12} 115L${x + 11} 141`, 7),
+      limb(`M${x - 4} 86L${x - 5} 111`, 11),
+      limb(`M${x - 2} 88L${x + 4} 99L${x + 13} 103`, 4.5),
+      s("circle", { cx: x, cy: 62, r: 19.5, fill: "#f8fbfc" }), s("circle", { cx: x, cy: 62, r: 18, fill: rider.tint }));
+    a.append(rider.photo ? s("image", { href: rider.photo, x: x - 18, y: 44, width: 36, height: 36, "clip-path": "url(#round)", preserveAspectRatio: "xMidYMid slice" })
+      : s("text", { class: "initial", x, y: 68 }, [...(rider.initial || rider.name)][0].toUpperCase()), label);
     return a;
   }
-  // A chair hanging from the cable at 0,0. The bar is drawn last, so it sits across the riders.
+  // A chair hanging from the cable at 0,0. Riders sit in front of the seat, behind the safety bar.
   const chair = (x, left, right, i) => s("g", { transform: `translate(${x} ${cable(x)})` }, s("g", { class: "sway", style: `animation-delay:${-i * 1.7}s` },
     s("path", { class: "metal", d: "M-9 2L9-3", "stroke-width": 8 }),
     s("path", { class: "metal", d: "M0 0V30M-53 118V48Q-53 30-35 30H35Q53 30 53 48V118" }),
     s("path", { class: "metal thin", d: "M-53 72H53" }),
+    s("path", { class: "metal", d: "M-53 118H53" }),
     seat(-26, left), seat(26, right),
-    s("path", { class: "metal", d: "M-53 118H53" })));
+    ...([left, right].some(r => r && !r.add) ? [s("path", { class: "metal thin", d: "M-53 104H53" })] : [])));
   const cable = x => 290 - x * .53;
 
   // you, others: riders. Before you start your day, your own seat is empty. invite: where the free seat goes.
