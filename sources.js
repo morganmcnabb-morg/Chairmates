@@ -78,4 +78,4 @@ const SOURCES = {
  "The Lecht": "gb/the-lecht"
 };
 // Mountains whose runs and lifts are drawn on the map. Shapes © OpenStreetMap contributors (ODbL).
-const MAPS = { "St. Anton": "maps/st-anton.json" };
+const MAPS = { "St. Anton": "maps/st-anton.json", "Verbier": "maps/verbier.json" };

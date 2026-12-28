@@ -13,7 +13,7 @@ Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install 
 - `where.js`: live location. Off until you share, one group only, only while your ski day runs and Chairmates is open. Keeps your latest position only, gone after 15 minutes.
 - `feed.js`: your group's shared posts, photos, likes and comments.
 - Data sources: Lifts and snow come from LiftRadar (free with credit, CC BY 4.0, updated about three times a day), weather from Open-Meteo (free for non-commercial use only). Both are read at most once an hour.
-- `sources.js`: which LiftRadar report covers each mountain (76 in Europe), and which mountains have a drawn map (St. Anton).
+- `sources.js`: which LiftRadar report covers each mountain (76 in Europe), and which mountains have a drawn map (St. Anton and Verbier).
 - `maps/`: run and lift shapes from OpenStreetMap (ODbL, credit required).
 - `profile.html`, `profile.js`: your profile (with a photo, shrunk to 256 px and seen only by your groups), or a friend's with `?who=Noor`. Your own shows no ski days until recording exists. **Delete my data** wipes the account and this device's copy.
 - `crew.html`: the first screen after sign-up. Create a group, or join one by pasting its link.

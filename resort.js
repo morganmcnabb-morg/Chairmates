@@ -32,8 +32,8 @@ async function loadResort(mountain) {
   const [details, shapes] = await Promise.all([
     report.details ? hourly(`${id}-lifts`, `https://liftradar.eu/${report.details}`).catch(() => null) : null,
     MAPS[mountain] ? fetch(MAPS[mountain]).then(r => r.ok ? r.json() : null).catch(() => null) : null]);
-  // A drawn map covers one side of a linked area, so the lists match the map.
-  const near = (list, drawn) => (list || []).filter(x => !drawn || x.id in drawn);
+  // St. Anton's report covers the whole linked area, so its lists match the map. A "whole" map keeps every lift and run, drawn or not.
+  const near = (list, drawn) => (list || []).filter(x => !drawn || shapes.whole || x.id in drawn);
   return { id, mountain, report, details, shapes, lifts: near(details?.lifts, shapes?.lifts), runs: near(details?.slopes, shapes?.runs) };
 }
 
@@ -67,15 +67,16 @@ function resortMap({ mountain, report, shapes, lifts, runs }, onRun, card) {
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
     if (!shapes) return map.setView([report.location.lat, report.location.lon], 13);
     const all = L.featureGroup().addTo(map);
-    lifts.forEach(lift => shapes.lifts[lift.id].forEach(p => L.polyline(p, { color: isOpen(lift) ? "#4d626c" : SHUT, weight: 1.5, dashArray: isOpen(lift) ? null : "2 5" })
+    lifts.forEach(lift => (shapes.lifts[lift.id] || []).forEach(p => L.polyline(p, { color: isOpen(lift) ? "#4d626c" : SHUT, weight: 1.5, dashArray: isOpen(lift) ? null : "2 5" })
       .bindTooltip(el("span", {}, `${lift.name}: ${(STATUS[lift.status] || "Unknown").toLowerCase()}`), { sticky: true }).addTo(all)));
     // Open runs go on top, so a tap picks them first.
-    [...runs].sort((a, b) => isOpen(a) - isOpen(b)).forEach(run => lines.set(run.id, shapes.runs[run.id].map(p => L.polyline(p, {}).bindTooltip(el("span", {}, run.name), { sticky: true })
+    [...runs].sort((a, b) => isOpen(a) - isOpen(b)).forEach(run => lines.set(run.id, (shapes.runs[run.id] || []).map(p => L.polyline(p, {}).bindTooltip(el("span", {}, run.name), { sticky: true })
       .on("click", () => onRun(run)).addTo(all))));
     runs.forEach(paint);
     map.fitBounds(all.getBounds(), { padding: [8, 8] });
   };
-  const key = shapes ? el("p", { className: "key" }, ...Object.values(GRADES).map(([c, word]) => el("span", {}, el("i", { className: `dot b-${c}` }), word)), el("span", {}, el("i", { className: "dot b-shut" }), "Closed"))
+  const key = shapes ? el("p", { className: "key" }, ...Object.values(GRADES).map(([c, word]) => el("span", {}, el("i", { className: `dot b-${c}` }), word)), el("span", {}, el("i", { className: "dot b-shut" }), "Closed"),
+    ...(runs.some(r => !shapes.runs[r.id]) ? [el("span", {}, "A few runs aren't drawn yet. They're all in the lists below.")] : []))
     : el("p", { className: "key" }, `Runs aren't drawn on the ${mountain} map yet.`);
   // Call start once the box is on the page.
   return { box, key, start, choose, get map() { return map; } };

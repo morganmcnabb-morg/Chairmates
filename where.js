@@ -19,11 +19,11 @@ function along(line, lat, lon) {
 function placeName(resort, trail) {
   if (!resort?.shapes) return null;
   const now = trail.at(-1), before = trail.findLast(p => now.at - p.at >= 15e3 && now.at - p.at <= 90e3);
-  if (before) for (const lift of resort.lifts) for (const line of resort.shapes.lifts[lift.id]) {
+  if (before) for (const lift of resort.lifts) for (const line of resort.shapes.lifts[lift.id] || []) {
     const a = along(line, before.lat, before.lon), b = along(line, now.lat, now.lon);
     if (a.off < 35 && b.off < 35 && b.done - a.done > 25) return `On ${lift.name}`;
   }
-  const near = resort.runs.flatMap(run => resort.shapes.runs[run.id].map(line => ({ run, off: along(line, now.lat, now.lon).off }))).sort((a, b) => a.off - b.off)[0];
+  const near = resort.runs.flatMap(run => (resort.shapes.runs[run.id] || []).map(line => ({ run, off: along(line, now.lat, now.lon).off }))).sort((a, b) => a.off - b.off)[0];
   return near?.off < 40 ? `On ${near.run.name.replace(/^\d+ /, "")}` : null;
 }
 

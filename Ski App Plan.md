@@ -48,7 +48,8 @@ Reddit blocks Claude, so this is 100 public App Store reviews from 10 countries,
 
 - Look: sleek and clean, lots of white space, few controls. It should not look like Slopes.
 - Conditions data: LiftRadar for lifts and snow (about three times a day, Europe only), Open-Meteo for weather. Liftie was ruled out because it blocks apps. Ask LiftRadar, the resorts and Open-Meteo about terms before charging money.
-- Real run lines are drawn for St. Anton only. Other mountains get lists and a plain map.
+- Real run lines are drawn for St. Anton and Verbier. Nine of Verbier's 28 runs, FIS included, are listed but not drawn. Other mountains get lists and a plain map.
+- Verbier's own interactive map runs on infosnow.ch, the same source LiftRadar reads. Téléverbier's site is copyrighted, so we draw our own map instead of copying theirs. Truly live status would need an agreement with Téléverbier or infosnow.
 - Comments on runs are public to all signed-in skiers. Reporting and blocking are needed before launch.
 - Logo: minimal red outline gondola with two windows, grip and slanted cable, not coloured in. Chosen and locked. Feel: clean, a bit Slim Aarons. Lettering: CHAIRMATES in Libre Caslon capitals (free, open licence), spaced out, all bold, inspired by the Kulm Hotel St. Moritz sign. Red #d9331f is the brand colour.
 - Working name: **Chairmates**. No App Store matches found in the US, UK or Switzerland. chairmates.com and .app are registered; .ski had no record (checked 2026-12-27).
