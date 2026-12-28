@@ -12,10 +12,10 @@ const lift = (() => {
   // One seat, drawn around x. rider: { name, href, tint, photo } or { add, href } or nothing.
   function seat(x, rider) {
     if (!rider) return s("g");
-    const label = s("text", { class: "rider", x, y: rider.add ? 138 : 167 }, rider.add || short(rider.name));
+    const label = s("text", { class: "rider", x, y: rider.add ? 138 : 167 }, rider.add || rider.start || short(rider.name));
     const a = s("a", { href: rider.href, "aria-label": rider.label || rider.name }, s("rect", { x: x - 25, y: 42, width: 50, height: 130, fill: "transparent" }));
+    if (rider.onclick) a.addEventListener("click", rider.onclick);
     if (rider.add) {
-      if (rider.onclick) a.addEventListener("click", rider.onclick);
       a.append(s("circle", { class: "free", cx: x, cy: 76, r: 19 }), s("path", { class: "plus", d: `M${x - 7} 76h14M${x} 69v14` }), label);
       return a;
     }
@@ -23,12 +23,15 @@ const lift = (() => {
     const line = (d, stroke, width) => s("path", { d, stroke, fill: "none", "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round" });
     const ride = rider.ride === "snowboard" ? [line(`M${x - 20} 135Q${x - 17} 139 ${x - 12} 139H${x + 12}Q${x + 17} 139 ${x + 20} 135`, "#14262e", 6)]
       : [[-3, 143], [5, 135]].map(([k, y]) => line(`M${x + k - 18} ${y + 3}L${x + k + 13} ${y - 3}Q${x + k + 17} ${y - 4} ${x + k + 18} ${y - 8}`, "#14262e", 3.8));
-    a.append(
+    // Faded until the ride starts.
+    const icon = s("g", { class: "icon", opacity: rider.start ? .4 : 1 });
+    a.append(icon, label);
+    icon.append(
       ...ride,
       s("path", { d: `M${x} 83C${x + 9} 84 ${x + 14} 90 ${x + 14} 98V116Q${x + 14} 121 ${x + 11.5} 123V132Q${x + 11.5} 136 ${x + 6.5} 136Q${x + 1.5} 136 ${x + 1.5} 132V125H${x - 1.5}V138Q${x - 1.5} 142 ${x - 6.5} 142Q${x - 11.5} 142 ${x - 11.5} 138V123Q${x - 14} 121 ${x - 14} 116V98C${x - 14} 90 ${x - 9} 84 ${x} 84Z`, fill: rider.tint }),
       s("circle", { cx: x, cy: 62, r: 20.5, fill: "#dbe8ef" }), s("circle", { cx: x, cy: 62, r: 18, fill: rider.tint }));
-    a.append(rider.photo ? s("image", { href: rider.photo, x: x - 18, y: 44, width: 36, height: 36, "clip-path": "url(#round)", preserveAspectRatio: "xMidYMid slice" })
-      : s("text", { class: "initial", x, y: 68 }, [...(rider.initial || rider.name)][0].toUpperCase()), label);
+    icon.append(rider.photo ? s("image", { href: rider.photo, x: x - 18, y: 44, width: 36, height: 36, "clip-path": "url(#round)", preserveAspectRatio: "xMidYMid slice" })
+      : s("text", { class: "initial", x, y: 68 }, [...(rider.initial || rider.name)][0].toUpperCase()));
     return a;
   }
   // A chair hanging from the cable at 0,0. Riders sit in front of the seat, behind the safety bar.

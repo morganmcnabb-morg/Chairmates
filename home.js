@@ -15,8 +15,9 @@ function draw() {
   const on = skiing();
   title.textContent = on ? "Riding with you" : "Grab your seat";
   under.textContent = status;
-  // Your own face is always in the first seat, so it's clear the seats are people.
-  const you = { name: "You", initial: me().name || "You", label: "Your profile", href: "profile.html", photo: me().photo, ride: me().ride };
+  // You always have the first seat. Until your day starts you're faded, and tapping your seat starts it.
+  const you = { name: "You", initial: me().name || "You", photo: me().photo, ride: me().ride, ...(on ? { label: "Your profile", href: "profile.html" }
+    : { start: "Start", label: "Start day", href: "#", onclick: e => { e.preventDefault(); document.querySelector(".go").click(); } }) };
   box.querySelector("svg")?.remove();
   box.append(lift(you, others, groupPage));
   const list = [{ name: `${me().name || "You"}${me().name ? " (you)" : ""}`, photo: me().photo, tint: "#2c5871", detail: on ? "Skiing today" : "Not skiing yet", href: "profile.html" }, ...others];
@@ -27,7 +28,10 @@ function draw() {
   }));
 }
 draw();
-addEventListener("ski-day", draw);
+addEventListener("ski-day", () => {
+  draw();
+  if (skiing() && !matchMedia("(prefers-reduced-motion: reduce)").matches) box.querySelector('[aria-label="Your profile"] .icon')?.animate([{ opacity: .4 }, { opacity: 1 }], 600);
+});
 if (mine.id) (async () => {
   try {
     const user = (await session())?.user.id;

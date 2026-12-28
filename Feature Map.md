@@ -10,7 +10,7 @@ flowchart LR
   SIGNUP --> CREW[Create or join a group]
   CREW --> HOME[Homepage chairlift]
 
-  HOME --> DAY[Start day timer]
+  HOME --> DAY[Start day and take your seat]
   HOME --> COND[Conditions]
   HOME --> GROUP[Your group]
   HOME --> FEED[Group feed]
@@ -32,6 +32,8 @@ flowchart LR
   PROFILE --> WIPE[Delete my data]
 
   DAY -.-> RECORD[Record vertical and runs]
+  RECORD -.-> TRACK[Live track on the map]
+  TRACK -.-> LIVE
   RECORD -.-> SUMMARY[Day summary]
   SUMMARY -.-> FEED
   RECORD -.-> BOARD[Weekly leaderboard]
@@ -45,7 +47,7 @@ flowchart LR
   classDef idea fill:#ffffff,stroke:#8a9aa2,color:#14262e,stroke-dasharray:4 4
   class WELCOME,SIGNUP,CREW,HOME,DAY,COND,GROUP,FEED,PROFILE,LINK,LIVE,MAP,VOTES,NEXT,LIKES,WIPE,CHAT built
   class OFFLINE,WORLD,SHARED doing
-  class RECORD,SUMMARY,BOARD,CONTACTS,SEARCH,LOGIN,REPORT idea
+  class RECORD,TRACK,SUMMARY,BOARD,CONTACTS,SEARCH,LOGIN,REPORT idea
 ```
 
 ## Built
@@ -62,7 +64,7 @@ flowchart LR
 | Ski this next | Suggests the best-voted open run for your level |
 | Group feed | Posts with photos, likes and comments |
 | Profile and Delete my data | Edit your details, or wipe everything |
-| Start day | A timer only. It doesn't record skiing yet |
+| Start day | Tap your faded seat or Start day to take your seat. Runs a timer only: it doesn't record skiing yet |
 
 ## Being built
 | Feature | What it does |
@@ -74,7 +76,8 @@ flowchart LR
 ## Ideas, and what each one needs
 | Feature | Needs |
 |---|---|
-| Record vertical and runs | iPhone app and testing on real snow |
+| Record vertical and runs | Starts with Start day, ends with Stop. Needs the iPhone app and testing on real snow |
+| Live track on the map | Recording. Me as a moving dot, my route behind me, mates around me |
 | Day summary | Recording |
 | Weekly leaderboard | Recording |
 | Find contacts | iPhone app and verified phone numbers |

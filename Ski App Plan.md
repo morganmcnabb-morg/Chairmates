@@ -18,7 +18,7 @@ A social ski app that answers one question: **where should I ski next?** It trac
 - [x] **Create or join a group**: first thing after sign-up. Create a group, or join my mountain crew by pasting its link. Can be skipped
 - [x] **Homepage**: a chairlift with me and my group on the chairs, and a free seat to invite someone. Start day seats me. Then group and conditions; the feed stays on its own page. Mates' locations on the chairlift are still sample data
 - [x] **1. Feed**: first version built with made-up data, awaiting my verdict
-- [ ] **2. Record**: big Start/Stop, live vertical, run count, lift or run
+- [ ] **2. Record**: starts by itself when I start my day. I tap my faded seat or Start day, take my seat, and recording begins; Stop ends it and shows the day summary. Shows live vertical, run count, lift or run. Today Start only runs a timer: recording with the phone in a pocket needs the iPhone app
 - [x] **Conditions**: real open lifts and runs, snow, avalanche level and weather for my home mountain, on a real map. Vote runs or the mountain up or down, and comment. Votes last 8 hours, comments 48
 - [ ] **3. Rate this run**: one tap on the lift (good, icy, crowded)
 - [x] **4. Live map**: on the group page. Mates' positions (and the lift they're on), tap a run for photos, conditions and votes. Tested with pretend GPS, not on a real mountain
@@ -68,6 +68,15 @@ Payments left out on purpose.
 - [ ] Backups: the free Supabase plan has none. Turn on (paid plan) or export regularly, and test a restore, before real users
 - [ ] Error logging: the database keeps logs, but errors inside the app aren't reported anywhere
 - [ ] Before going online: bot check on sign-up, email or phone sign-in, reporting and blocking
+
+## How recording could work (researched from memory 2026-12-28, check against Apple's current documentation before building)
+- **GPS**: route, speed and position on the map. Weakest in trees, gondolas and narrow valleys.
+- **Barometer in the phone**: the best source for vertical. GPS height alone is too jumpy.
+- **Motion sensors**: tell sitting on a lift from skiing or standing still.
+- **Our lift and run shapes**: match my track to a named lift or run.
+- **Background location (iPhone app)**: keeps recording with the phone in a pocket. Battery in the cold is the main risk.
+- **Bluetooth or ultra-wideband**: could point to a mate close by without signal. Short range, so later, if at all.
+- First step that needs no iPhone app: record in the web version with the screen on, to test the lift and run detection.
 
 ## Not tested yet
 - Opening the app with no signal at all (needs Safari or a real phone)
