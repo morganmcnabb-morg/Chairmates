@@ -300,9 +300,9 @@ button:disabled { opacity:.6; }
 .choices label { min-height:72px; font-size:15px; font-weight:400; }
 .choices :is(label, a) b { display:block; font-size:18px; }
 .choices a { display:flex; align-items:center; min-height:84px; padding:0 20px; margin-bottom:12px; border-radius:18px; background:var(--white); color:var(--ink); text-decoration:none; font-size:15px; }
-/* Raised cards: a solid lower edge, a thin rim and a soft shadow. They press down when tapped. */
-.choices a { margin-bottom:20px; border:2px solid #fff; box-shadow:inset 0 0 0 1.5px #cfe3ec, 0 7px 0 #a9c6d4, 0 16px 22px #0c243359; transition:transform .1s, box-shadow .1s; }
-.choices a:active { transform:translateY(5px); box-shadow:inset 0 0 0 1.5px #cfe3ec, 0 2px 0 #a9c6d4, 0 5px 10px #0c243359; }
+/* Raised cards: one crisp edge and layered soft shadows, so they float above the blue. */
+.choices a { margin-bottom:18px; box-shadow:0 1px 0 #b9d0dc, 0 3px 6px #0c24334d, 0 14px 28px #0c243373; transition:transform .15s, box-shadow .15s; }
+.choices a:active { transform:translateY(2px) scale(.985); box-shadow:0 1px 0 #b9d0dc, 0 2px 5px #0c24334d; }
 .choices a b { font-weight:600; margin-bottom:2px; }
 .choices a svg { flex:none; width:44px; height:44px; margin-right:14px; fill:none; stroke:var(--go); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .choices svg .fill { fill:var(--go); }
