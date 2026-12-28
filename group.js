@@ -83,17 +83,18 @@
       a.onclick = () => keepGroup({ id: g.id, name: g.name });
       return a;
     });
-    const chat = chatRow(group);
-    const live = liveMap(group, members, under, user);
+    const chat = chatRow(group), meet = meetUp(group);
+    const live = liveMap(group, members, under, user, meet);
     const title = el("div", { className: "title" }, el("h1", {}, group.name));
     if (mine) title.append(el("a", { href: `group-new.html?rename=${group.id}` }, "Rename"));
-    page.replaceChildren(title, circles, told, chat.row,
+    page.replaceChildren(title, circles, told, chat.row, meet.row, meet.form,
       live.box, el("h2", { className: "sub" }, "People"), people,
       copy, said, el("a", { className: "quiet", href: link }, "See what friends see"),
       el("div", { className: "folds" }, ...others, el("a", { className: "row", href: "crew.html?more" }, el("span", {}, "Create or join another group"), el("span", { className: "arrow" }))));
     live.start();
-    listen(group.id, { members: checkMembers, spots: live.look, chat: chat.look, unsaid: chat.look });
+    listen(group.id, { members: checkMembers, spots: live.look, chat: chat.look, unsaid: chat.look, meet: meet.look });
     chat.look().catch(() => {});
+    meet.look().catch(() => {});
     if (!mine) {
       const go = el("button", { type: "button", className: "quiet" }, "Leave group");
       go.onclick = () => leave(user, `Leave ${group.name}?`);
@@ -102,8 +103,9 @@
   } catch (problem) {
     if (navigator.onLine || !saved.id) return say(explain(problem));
     // Without signal you can still open the chat.
-    const chat = chatRow(saved);
-    page.replaceChildren(el("div", { className: "title" }, el("h1", {}, saved.name)), el("p", { className: "place" }, "No signal. The map and people come back when you're online."), chat.row);
+    const chat = chatRow(saved), meet = meetUp(saved);
+    meet.row.disabled = true; // the last one we saw, but it can't be changed without signal
+    page.replaceChildren(el("div", { className: "title" }, el("h1", {}, saved.name)), el("p", { className: "place" }, "No signal. The map and people come back when you're online."), chat.row, meet.row);
     addEventListener("online", () => location.reload());
   }
 })();
@@ -128,7 +130,7 @@ function chatRow(group) {
 }
 
 // The resort map with your mates on it. Without anyone sharing it's still a map you can move and tap.
-function liveMap(group, members, under, user) {
+function liveMap(group, members, under, user, meet) {
   const share = el("button", { type: "button", className: "wide" }), note = el("p", { className: "said", role: "status" }), slot = el("div");
   const box = el("section", { className: "group-map" }, slot, share, note);
   const showShare = () => {
@@ -171,11 +173,12 @@ function liveMap(group, members, under, user) {
       if (!resort) slot.append(el("p", { className: "why" }, mountain ? `There's no map for ${mountain} yet.` : "Add your home mountain to see its map."));
       else {
         const talk = talkAbout(resort.id), { card, show } = runCard(resort, talk);
-        const choose = run => { view.choose(run, !!run); show(run); };
+        const choose = run => { view.choose(run, !!run); show(run); if (run) card.querySelector(".vote").after(meet.here(run)); };
         view = resortMap(resort, choose, card);
         card.addEventListener("done", () => choose(null));
         slot.append(view.box, el("p", { className: "why hint-tap" }, resort.shapes ? "Tap a run for photos, conditions and votes." : `Runs aren't drawn on the ${mountain} map yet.`));
         view.start();
+        meet.ready(resort, view.map);
         talk.load().catch(() => {});
       }
     } catch { slot.append(el("p", { className: "why" }, "The map didn't load. Check your connection.")); }

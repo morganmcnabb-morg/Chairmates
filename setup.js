@@ -1,8 +1,9 @@
 // Sign-up: one question per screen. Your birthday stays on this device.
 const ELSEWHERE = "Somewhere else";
 const $ = id => document.getElementById(id);
-const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-  .replace(/[øłæœß]/g, c => ({ ø: "o", ł: "l", æ: "ae", œ: "oe", ß: "ss" })[c]).replace(/['’]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\bsaint\b/g, "st").trim(); // so "merib" finds "Méribel" and "st anton" finds "St. Anton"
+const flat = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/[øłæœß]/g, c => ({ ø: "o", ł: "l", æ: "ae", œ: "oe", ß: "ss" })[c]).replace(/['’]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim(); // so "merib" finds "Méribel"
+const plain = s => flat(s).replace(/\b(saint|sankt)\b/g, "st").replace(/\bmount\b/g, "mt").replace(/([aou])e/g, "$1"); // so "sankt anton" finds "St. Anton" and "kitzbuehel" finds "Kitzbühel"
 const now = new Date();
 const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, "0")).join("-");
 
@@ -74,20 +75,21 @@ function choose(name) {
   close();
 }
 function match(all) {
-  const typed = all ? "" : plain($("mountain").value);
+  const typed = all ? "" : plain($("mountain").value), begun = all ? "" : flat($("mountain").value); // begun: "sain" already finds "Saint-Lary"
+  const has = s => plain(s).includes(typed) || flat(s).includes(begun);
   // Names with a word starting with what was typed come first, then any other match.
-  const starts = ([n]) => plain(n).split(" ").some(w => w.startsWith(typed)) || plain(n).startsWith(typed);
-  const hits = inCountry.filter(([n, other]) => plain(n).includes(typed) || plain(other).includes(typed)).sort((a, b) => starts(b) - starts(a)), found = hits.slice(0, 40);
+  const starts = ([n]) => ` ${plain(n)}`.includes(` ${typed}`) || ` ${flat(n)}`.includes(` ${begun}`);
+  const hits = inCountry.filter(([n, other]) => has(n) || has(other)).sort((a, b) => starts(b) - starts(a)), found = hits.slice(0, 40);
   close();
   // Honest about names we don't know: they work, but there's nothing to show for them.
-  $("unlisted").textContent = typed.length > 2 && listed && !hits.length ? "Not in our list. You can still use it, but there's no map, snow or weather for it yet." : "";
+  $("unlisted").textContent = begun.length > 2 && listed && !hits.length ? "Not in our list. You can still use it, but there's no map, snow or weather for it yet." : "";
   $("matches").replaceChildren(...found.map(([name, other], i) => {
     const li = document.createElement("li");
     li.id = `match-${i}`;
     li.role = "option";
     li.setAttribute("aria-selected", "false");
     li.textContent = name;
-    if (typed && other && !plain(name).includes(typed)) { const also = document.createElement("small"); also.textContent = other; li.append(also); }
+    if (typed && other && !has(name)) { const also = document.createElement("small"); also.textContent = other; li.append(also); }
     li.onmousedown = e => e.preventDefault(); // keep the field focused until the tap lands
     li.onclick = () => choose(name);
     return li;

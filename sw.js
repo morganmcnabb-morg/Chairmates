@@ -1,8 +1,8 @@
 // Lets the app open without signal. Always tries the network first, so an update is never hidden by an old copy.
 // Only this app's own files are kept: never the database, maps from other sites, or the local preview's private files.
 const SHELL = "chairmates-shell-1";
-const FIRST = ["index.html", "group.html", "chat.html", "feed.html", "profile.html", "style.css", "chat.css", "data.js", "shared.js", "app.js", "cloud.js", "lift.js", "sources.js", "resort.js", "where.js", "photo.js", "talk.js",
-  "conditions.js", "home.js", "live.js", "group.js", "chat.js", "feed.js", "profile.js", "lib/supabase.js", "lib/leaflet.js", "lib/leaflet.css", "icon/logo.svg", "icon/icon.svg"];
+const FIRST = ["index.html", "mountain.html", "group.html", "chat.html", "feed.html", "profile.html", "style.css", "chat.css", "data.js", "shared.js", "app.js", "cloud.js", "lift.js", "sources.js", "resort.js", "where.js", "photo.js", "talk.js",
+  "runs.js", "conditions.js", "home.js", "live.js", "meet.js", "group.js", "chat.js", "feed.js", "profile.js", "lib/supabase.js", "lib/leaflet.js", "lib/leaflet.css", "icon/logo.svg", "icon/icon.svg"];
 const root = new URL(self.registration.scope);
 const plain = url => { const u = new URL(url); u.search = u.hash = ""; if (u.pathname.endsWith("/")) u.pathname += "index.html"; return u.href; };
 const ours = url => url.origin === root.origin && url.pathname.startsWith(root.pathname) && !url.pathname.startsWith(`${root.pathname}preview/`);

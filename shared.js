@@ -56,7 +56,7 @@ const metres = n => n.toLocaleString("en-GB");
   };
   show();
   setInterval(() => began && show(), 1000);
-  document.body.append(el("nav", {}, tab("home", "index.html", "Home"), go, tab("feed", "feed.html", "Feed")));
+  document.body.append(el("nav", {}, tab("home", "index.html", "Home"), tab("mountain", "mountain.html", "Mountain"), tab("feed", "feed.html", "Feed"), go));
 })();
 
 // Keeps the app's own files on the device, so it still opens without signal.

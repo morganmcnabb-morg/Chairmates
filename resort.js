@@ -62,7 +62,7 @@ const statusOf = x => STATUS[x.status] || "Status unknown";
 const dotOf = run => el("span", { className: `dot b-${isShut(run) ? "shut" : gradeOf(run)[0]}` });
 const SNOW = { fresh: "Fresh", powder: "Powder", packed: "Packed", hard: "Hard", wet: "Wet", spring: "Spring snow", artificial: "Artificial", variable: "Variable", crust: "Crusty", windblown: "Windblown", no_snow: "No snow" };
 const sky = c => c === 0 ? "Clear" : c < 3 ? "Some cloud" : c === 3 ? "Cloudy" : c < 50 ? "Fog" : c < 70 ? (c > 55 && c < 58 || c > 65 ? "Freezing rain" : "Rain") : c < 80 ? "Snow" : c < 85 ? "Showers" : c < 90 ? "Snow showers" : "Thunderstorm";
-const ago = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60e3)); return m < 1 ? "now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago` : "yesterday"; };
+const ago = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60e3)); return m < 1 ? "now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago` : m < 2880 ? "yesterday" : `${Math.floor(m / 1440)} days ago`; };
 const link = (href, text) => el("a", { href, target: "_blank", rel: "noopener" }, text);
 
 // Unpacks a map line: Google's encoded polyline, five decimals.
@@ -156,8 +156,8 @@ async function loadOnce(mountain, country) {
     return doc?.high && doc?.low && doc.high > doc.low + 100 ? [{ ...here, elevation_m: doc.high }, { ...here, elevation_m: doc.low }] : [here];
   };
   const { report, details, weather } = await hourly(place.id, async () => await fromServer(place.id).catch(() => null) || direct(place, spots))
-    .catch(problem => { if (doc) return {}; throw problem; }); // the map still works without live data
-  if (!doc && !report) return null;
+    .catch(async problem => { if (doc) return { weather: await fetched(weatherAt(spots())).catch(() => null) }; throw problem; }); // the map and weather still work without live data
+  if (!doc && !report) { if (place.map) throw new Error(`${place.map}: map didn't load`); return null; }
   return { id: place.id, mountain, report: report || null, missed: !!place.report && !report, details, weather, spots: spots(report, details), at: doc?.at || [report.location.lat, report.location.lon], live: !!report && report.status !== "no_report", ...combine(doc, report, details) };
 }
 
@@ -179,6 +179,12 @@ function resortMap({ mountain, at, shapes, lifts, runs, live }, onRun, card) {
     runs.forEach(paint);
     if (run && move && lines.get(run.id)?.length) map.fitBounds(L.featureGroup(lines.get(run.id)).getBounds(), { padding: [50, 50], maxZoom: 15 });
   };
+  // A finger covers several lines, and the map reports the top one. Pick the closest line instead; on a tie, the open run.
+  const nearest = (tap, run) => {
+    let gap = Infinity;
+    lines.forEach((parts, id) => parts.forEach(l => { const d = l.closestLayerPoint(tap)?.distance; if (d <= gap) { gap = d; run = runs.find(r => r.id === id); } }));
+    return run;
+  };
   grow.onclick = () => {
     const full = box.classList.toggle("full");
     grow.textContent = full ? "Close" : "Full screen";
@@ -198,9 +204,9 @@ function resortMap({ mountain, at, shapes, lifts, runs, live }, onRun, card) {
     shapes.plainRuns.forEach(([dot, p]) => L.polyline(p, { ...plain, color: LOOKS[dot] }).addTo(all));
     lifts.forEach(lift => (shapes.lifts[lift.id] || []).forEach(p => L.polyline(p, { color: isShut(lift) ? SHUT : "#4d626c", weight: 1.5, dashArray: isShut(lift) ? "2 5" : null })
       .bindTooltip(el("span", {}, `${lift.name}: ${statusOf(lift).toLowerCase()}`), { sticky: true }).addTo(all)));
-    // Open runs go on top, so a tap picks them first.
+    // Open runs go on top, so they stay visible where runs share a line.
     [...runs].sort((a, b) => isOpen(a) - isOpen(b)).forEach(run => lines.set(run.id, (shapes.runs[run.id] || []).map(p => L.polyline(p, {}).bindTooltip(el("span", {}, run.name), { sticky: true })
-      .on("click", () => onRun(run)).addTo(all))));
+      .on("click", e => { e.target.closeTooltip(); onRun(nearest(e.layerPoint, run)); }).addTo(all))));
     runs.forEach(paint);
     map.fitBounds(all.getBounds(), { padding: [8, 8] });
   };

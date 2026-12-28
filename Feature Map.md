@@ -11,7 +11,7 @@ flowchart LR
   CREW --> HOME[Homepage chairlift]
 
   HOME --> DAY[Start day and take your seat]
-  HOME --> COND[Conditions]
+  HOME --> COND[Mountain tab]
   HOME --> GROUP[Your group]
   HOME --> FEED[Group feed]
   HOME --> PROFILE[Profile]
@@ -19,6 +19,8 @@ flowchart LR
   GROUP --> LINK[One invite link]
   GROUP --> LIVE[Live map of mates]
   GROUP --> CHAT[Group chat]
+  GROUP --> MEET[Meeting point]
+  MEET -.-> ALERT[Meeting point alert]
   CHAT --> OFFLINE[Send without signal]
   DAY --> LIVE
 
@@ -26,7 +28,7 @@ flowchart LR
   MAP --> WORLD[Maps for every resort]
   COND --> SHARED[Lift data shared by everyone]
   MAP --> VOTES[Run votes, comments, photos]
-  VOTES --> NEXT[Ski this next]
+  VOTES --> NEXT[Run cards: ski this next]
 
   FEED --> LIKES[Photos, likes, comments]
   PROFILE --> WIPE[Delete my data]
@@ -46,9 +48,9 @@ flowchart LR
   classDef built fill:#d9ead9,stroke:#4c7a4c,color:#14262e
   classDef doing fill:#fbe6bf,stroke:#b8862b,color:#14262e
   classDef idea fill:#ffffff,stroke:#8a9aa2,color:#14262e,stroke-dasharray:4 4
-  class WELCOME,SIGNUP,CREW,HOME,DAY,COND,GROUP,FEED,PROFILE,LINK,LIVE,MAP,VOTES,NEXT,LIKES,WIPE,CHAT,SHARED built
-  class OFFLINE,WORLD doing
-  class NEARBY,RECORD,TRACK,SUMMARY,BOARD,CONTACTS,SEARCH,LOGIN,REPORT idea
+  class WELCOME,SIGNUP,CREW,HOME,DAY,COND,GROUP,FEED,PROFILE,LINK,LIVE,MAP,VOTES,NEXT,LIKES,WIPE,CHAT,SHARED,MEET,WORLD built
+  class OFFLINE doing
+  class ALERT,NEARBY,RECORD,TRACK,SUMMARY,BOARD,CONTACTS,SEARCH,LOGIN,REPORT idea
 ```
 
 ## Built
@@ -58,12 +60,13 @@ flowchart LR
 | Homepage chairlift | You in the first seat, your group beside you, a free seat to invite someone |
 | Groups | Create one, share one link, join, rename, leave or remove someone |
 | Group chat | Members-only messages inside the group |
+| Meeting point | One lift, run or place and a time, shown to the whole group and as a flag on the map. Gone 30 minutes after |
 | Live map of mates | Opt-in location for one group, only while your day runs. Tested with pretend GPS |
 | Conditions | Open lifts and runs, snow, avalanche risk for European resorts that report it. Weather everywhere |
 | Shared lift data | Each resort is read once an hour for everyone, so more users don't mean more requests |
-| Resort maps | Runs and lifts drawn for Verbier and St. Anton |
+| Resort maps | 4,145 maps in 70 countries. Open or closed status is Europe only |
 | Run votes, comments, photos | Thumbs up or down, no counts. Votes last 8 hours, the rest 48 |
-| Ski this next | Suggests the best-voted open run for your level |
+| Run cards | Swipe open runs, each drawn in its colour or with a skier's photo, with big thumbs. Best voted for your level comes first |
 | Group feed | Posts with photos, likes and comments |
 | Profile and Delete my data | Edit your details, or wipe everything |
 | Start day | Tap your faded seat or Start day to take your seat. Runs a timer only: it doesn't record skiing yet |
@@ -72,7 +75,6 @@ flowchart LR
 | Feature | What it does |
 |---|---|
 | Send without signal | Messages wait on the phone and go once it's back online. Works in tests; opening the app with no signal still needs a real phone |
-| Maps for every resort | 4,145 maps in 70 countries. Built, being tested. Open or closed status is Europe only |
 
 ## Ideas, and what each one needs
 | Feature | Needs |
@@ -82,6 +84,7 @@ flowchart LR
 | Day summary | Recording |
 | Weekly leaderboard | Recording |
 | Buzz when a mate is close | iPhone app |
+| Meeting point alert | iPhone app |
 | Find contacts | iPhone app and verified phone numbers |
 | Search usernames | Nothing: can be built now |
 | Email or phone sign-in | Needed before inviting real friends |

@@ -8,8 +8,10 @@ Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install 
 - `welcome.html`: shown on the first visit only. Open it directly to see it again.
 - `setup.html`, `setup.js`, `places.js` (mountains by country): sign-up. Name, username, birthday, home mountain and level, one per screen. The birthday stays on this device.
 - `lift.js`: draws the homepage chairlift, with your group on the chairs (sample friends until you have one).
-- `home.js`: the homepage.
-- `conditions.js`: lifts, runs, snow, weather, map, votes and comments for your home mountain, built from `resort.js` (live data and the map), `talk.js` (votes, comments and photos on a run) and `photo.js` (shrinks a photo and strips its location).
+- `home.js`: the Home tab: the chairlift and your group.
+- `mountain.html`: the Mountain tab, built by `conditions.js` and `runs.js` (the run cards you swipe).
+- `meet.js`: your group's meeting point. One at a time, seen only by the group, gone 30 minutes after the time.
+- `conditions.js`: lifts, runs, snow, weather, map, votes and comments for your home mountain (the Mountain tab), built from `resort.js` (live data and the map), `talk.js` (votes, comments and photos on a run) and `photo.js` (shrinks a photo and strips its location).
 - `where.js`: live location. Off until you share, one group only, only while your ski day runs and Chairmates is open. Keeps your latest position only, gone after 15 minutes.
 - `feed.js`: your group's shared posts, photos, likes and comments.
 - `chat.html`, `chat.js`, `chat.css`: your group's chat, seen only by its members.

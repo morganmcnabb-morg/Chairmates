@@ -51,7 +51,9 @@ Reddit blocks Claude, so this is 100 public App Store reviews from 10 countries,
 - Conditions data: LiftRadar for lifts and snow (about three times a day, Europe only), Open-Meteo for weather. Liftie was ruled out because it blocks apps. Ask LiftRadar, the resorts and Open-Meteo about terms before charging money.
 - 4,145 resorts have a drawn map, from open map data. Verbier and St. Anton are hand-drawn; nine of Verbier's 28 runs are listed but not drawn. Elsewhere about 57% of reported runs match a line on the map; the rest are listed. Bormio and The Lecht match badly, and small hills have few named runs.
 - A run with no live report says "Status unknown", never open or closed.
-- Votes are a thumbs up or down with no counts. Run lists show a thumb for which way skiers lean.
+- Tabs: Home (chairlift and group), Mountain (run cards, map, snow, weather) and Feed.
+- One link for a whole group isn't unique: Slopes Trips does it too. The difference to aim for is quick run votes from everyone at the resort, plus the group and its meeting point.
+- Votes are a thumbs up or down with no counts, from everyone at the resort. Run lists show a thumb for which way skiers lean.
 - Verbier's own interactive map runs on infosnow.ch, the same source LiftRadar reads. Téléverbier's site is copyrighted, so we draw our own map instead of copying theirs. Truly live status would need an agreement with Téléverbier or infosnow.
 - Comments on runs are public to all signed-in skiers. Reporting and blocking are needed before launch.
 - Logo: minimal red outline gondola with two windows, grip and slanted cable, not coloured in. Chosen and locked. Feel: clean, a bit Slim Aarons. Lettering: CHAIRMATES in Libre Caslon capitals (free, open licence), spaced out, all bold, inspired by the Kulm Hotel St. Moritz sign. Red #d9331f is the brand colour.
@@ -86,6 +88,7 @@ Payments left out on purpose.
 - How many people can be connected at once on the free Supabase plan (it has a cap; check before inviting lots of people)
 
 ## Open questions
+- Votes follow your home mountain. How does someone visiting another resort see and add votes there?
 - What does the homepage show when I'm not on a mountain?
 
 ## Biggest risks
@@ -99,6 +102,8 @@ Payments left out on purpose.
 - [ ] Pick the test resort
 - [ ] Check Chairmates on Google Play and trademark registers before buying a domain
 - [ ] Try run ratings in a WhatsApp group for one ski day
+- [ ] Before testing with friends, write down what success looks like
+- [ ] Try a Slopes Trip with two friends and note what's annoying
 
 ## Sources
 - [Slopes App Store reviews](https://apps.apple.com/us/app/slopes-ski-snowboard/id643351983?see-all=reviews)

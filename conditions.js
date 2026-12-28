@@ -1,8 +1,8 @@
-// Conditions at your home mountain, on the homepage: open lifts and runs, weather, snow, and what skiers say.
+// The Mountain tab, for your home mountain: open lifts and runs, weather, snow, and what skiers say.
 // Lifts, runs and snow: LiftRadar, read from the resort three times a day. Weather: Open-Meteo.
 function conditions() {
   const { mountain } = me();
-  const box = el("section", { className: "part" }, el("div", { className: "part-top" }, el("h2", {}, "Conditions"), el("span", {}, mountain || "")));
+  const box = el("section", { className: "part" }, el("div", { className: "title" }, el("h1", {}, mountain || "Your mountain"), meLink()));
   const change = word => el("a", { className: "row", href: "setup.html?edit#mountain" }, word);
   if (!mountain) { box.append(el("p", { className: "why" }, "Add your home mountain to see its lifts, snow and weather."), change("Choose a mountain")); return box; }
   const wait = el("p", { className: "why" }, "Loading conditions…");
@@ -22,9 +22,18 @@ async function fill(box, wait, resort) {
   const { id, mountain, report, live, missed, weather, spots, lifts, runs } = resort;
   wait.remove();
 
+  // Where next: cards to swipe, then the real map. Tapping a run in either shows it in both.
+  const talk = talkAbout(id), { card, show } = runCard(resort, talk);
+  const pick = run => { view.choose(run, !!run); show(run); if (!run) return next.box.append(talk.oops); next.show(run); if (!view.box.classList.contains("full")) view.box.scrollIntoView({ block: "center", behavior: "smooth" }); };
+  const view = resortMap(resort, pick, card), next = runStrip(resort, talk, pick);
+  card.addEventListener("done", () => pick(null));
+  if (!live) box.append(el("p", { className: "why" }, missed ? "Live lift and run status didn't load. Try again later." : report ? "The resort isn't reporting its lifts and runs right now." : "No live open or closed status here yet. Check the resort's own site."));
+  next.box.append(talk.oops);
+  box.append(next.box, view.box, view.key);
+  view.start();
+
   const now = el("dl", { className: "now" });
   const fact = (title, value, note) => now.append(el("div", {}, el("dt", {}, title), el("dd", {}, value, el("small", {}, note))));
-  if (!live) box.append(el("p", { className: "why" }, missed ? "Live lift and run status didn't load. Try again later." : report ? "The resort isn't reporting its lifts and runs right now." : "No live open or closed status here yet. Check the resort's own site."));
   box.append(now);
   // Counted from what the resort reports, never from lines on the map that it doesn't mention.
   const told = list => list.filter(x => !x.extra), openLifts = told(lifts).filter(isOpen).length;
@@ -46,71 +55,30 @@ async function fill(box, wait, resort) {
     fact("Snow forecast", `${today} cm`, `Today · ${next} cm tomorrow · gusts ${Math.round(a.current.wind_gusts_10m)} km/h`);
   } else box.append(el("p", { className: "oops" }, "Weather didn't load."));
 
-  const talk = talkAbout(id);
-  const pick = el("p", { className: "why" });
   const whole = el("details", { className: "talk plainly" }, el("summary", {}, el("span", {}, "Comments on the mountain"), el("span", { className: "score" })),
     el("div", { className: "inside" }, ...talk.talker("mountain", mountain)));
   talk.onChange(() => { whole.querySelector(".score").textContent = talk.comments("mountain").length || "Add one"; });
-  box.append(el("div", { className: "mountain" }, talk.voter("mountain", "How is it today?"), whole, pick, talk.oops));
+  box.append(el("div", { className: "mountain" }, talk.voter("mountain", "How is it today?"), whole));
 
-  // The real map
-  const rows = new Map();
-  let chosen;
-  const view = resortMap(resort, run => { const row = rows.get(run.id); if (!row) return; row.closest(".group").open = true; row.open = true; if (view.box.classList.contains("full")) view.box.querySelector(".grow").click(); row.scrollIntoView({ block: "center" }); });
-  const choose = (run, move) => { chosen = run?.id; view.choose(run, move); };
-  box.append(view.box, view.key);
-  view.start();
-
-  // Lifts and runs, folded away
-  const group = (title, hint, list) => { const d = fold(title, hint, list); d.classList.add("group"); return d; };
-  const folds = el("div", { className: "folds" });
-  const closedLast = (a, b) => isOpen(b) - isOpen(a);
-  const told2 = told(lifts), liftRow = l => el("li", {}, el("span", {}, l.name), el("span", { className: isOpen(l) ? "open" : isShut(l) ? "shut" : "unsure" }, statusOf(l)));
-  const some = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-  if (told2.length) folds.append(group("Lifts", live ? `${openLifts} open` : some(told2.length, "lift"), el("ul", { className: "plain lifts" }, ...[...told2].sort(closedLast).map(liftRow))));
-  else if (lifts.length) folds.append(group("Lifts", some(lifts.length, "lift"), el("ul", { className: "plain lifts" }, ...lifts.map(l => el("li", {}, el("span", {}, l.name))))));
-  const runList = (title, these) => {
-    if (!these.length) return;
-    const known = these.filter(r => STATUS[r.status]).length;
-    folds.append(group(title, known ? `${these.filter(isOpen).length} of ${these.length} open` : some(these.length, "run"), el("ul", { className: "plain" }, ...these.sort(closedLast).map(run => {
-      const score = el("span", { className: "score" });
-      const row = el("details", { className: "talk" }, el("summary", {}, dotOf(run), el("span", {}, run.name), score));
-      // Vote buttons and comments are built the first time a run is opened.
-      row.ontoggle = () => {
-        if (!row.open) { if (chosen === run.id) choose(null); return; }
-        rows.forEach(other => { if (other !== row) other.open = false; });
-        if (row.children.length < 2) {
-          row.append(talk.build(() => el("div", { className: "inside" }, talk.voter(run.id, isShut(run) ? `${statusOf(run)} today` : isOpen(run) ? "How is it?" : live ? "Status unknown. How is it?" : "How is it?"), ...talk.talker(run.id, run.name))));
-        }
-        choose(run, true);
-      };
-      talk.onChange(() => {
-        const v = talk.votes(run.id), said = talk.comments(run.id).length;
-        const lean = Math.sign(v.up - v.down); // which way skiers lean, without counting
-        score.replaceChildren(...(lean ? [thumb(lean > 0), el("span", { className: "unseen" }, lean > 0 ? "Mostly good. " : "Mostly bad. ")] : []), [said && `${said} ${said === 1 ? "comment" : "comments"}`].filter(Boolean).join(" · ") || (lean ? "" : isOpen(run) || !live ? "" : statusOf(run)));
-      });
-      rows.set(run.id, row);
-      return el("li", {}, row);
-    }))));
-  };
-  ORDER.forEach(grade => {
-    const these = told(runs).filter(r => r.difficulty === grade);
-    if (these.length) runList({ ski_route: "Ski routes", freeride: "Off-piste" }[grade] || `${gradeOf(these[0])[1]} runs`, these);
+  // Everything else, including closed lifts and runs, behind one row.
+  const all = el("div", { className: "inside" });
+  const closedLast = (a, b) => isOpen(b) - isOpen(a), state = x => el("span", { className: isOpen(x) ? "open" : isShut(x) ? "shut" : "unsure" }, statusOf(x));
+  const list = (title, items) => items.length && all.append(el("h3", {}, title), el("ul", { className: "plain lifts" }, ...items));
+  list("Lifts", [...(told(lifts).length ? told(lifts) : lifts)].sort(closedLast).map(l => el("li", {}, el("span", {}, l.name), state(l))));
+  const runRows = these => [...these].sort(closedLast).map(run => {
+    const b = el("button", { type: "button" }, dotOf(run), el("span", {}, run.name), state(run));
+    b.onclick = () => pick(run);
+    return el("li", {}, b);
   });
-  runList("Also on the map", runs.filter(r => r.extra));
-  box.append(folds);
+  ORDER.forEach(grade => { const these = told(runs).filter(r => r.difficulty === grade); list({ ski_route: "Ski routes", freeride: "Off-piste" }[grade] || (these[0] && `${gradeOf(these[0])[1]} runs`), runRows(these)); });
+  list("Also on the map", runRows(runs.filter(r => r.extra)));
+  if (all.children.length) box.append(el("div", { className: "folds" }, fold("All lifts and runs", "", all)));
 
-  // Suggest only runs reported open that suit your level and that skiers like. Never ski routes or off-piste: those can carry avalanche risk.
-  const SUITS = { beginner: ["novice", "easy"], intermediate: ["novice", "easy", "intermediate"] }, suits = SUITS[me().level] || ["novice", "easy", "intermediate", "difficult"];
-  talk.onChange(() => {
-    const best = runs.filter(r => isOpen(r) && suits.includes(r.difficulty)).map(r => ({ r, lead: talk.votes(r.id).up - talk.votes(r.id).down })).sort((a, b) => b.lead - a.lead)[0];
-    pick.textContent = best?.lead > 0 ? `Ski this next: ${best.r.name}` : "No runs voted up yet. Open a run below to be the first.";
-    pick.hidden = !live || !runs.some(isOpen);
-  });
   talk.redraw();
 
   const credits = (report?.source_details?.conditions || []).filter(s => s.attribution_required !== false).flatMap(s => [", ", link(s.url, new URL(s.url).hostname.replace("www.", ""))]);
-  box.append(el("p", { className: "fine" }, live ? "Lift and run status is updated about three times a day, so check the resort's own signs. " : "", "Votes last 8 hours, comments 48. Data: ", ...(report ? [link("https://liftradar.eu", "LiftRadar (liftradar.eu)"), ...credits, "; "] : []), "weather ", link("https://open-meteo.com", "Open-Meteo"),
+  if (live) box.append(el("p", { className: "fine" }, "Status updates about three times a day. Check the resort's own signs."));
+  box.append(el("p", { className: "fine" }, "Data: ", ...(report ? [link("https://liftradar.eu", "LiftRadar (liftradar.eu)"), ...credits, "; "] : []), "weather ", link("https://open-meteo.com", "Open-Meteo"),
     "; map ", link("https://openskidata.org", "OpenSkiData"), " / ", link("https://openskimap.org", "OpenSkiMap.org"), ", ", link("https://www.openstreetmap.org/copyright", "© OpenStreetMap contributors (ODbL)"), ", ", link("https://skimap.org", "Skimap.org"), ", ", link("https://whosonfirst.org/docs/licenses/", "Who's On First"), ", ", link("https://mapterhorn.com/attribution", "© Mapterhorn"), "."));
-  await talk.load().catch(() => { talk.oops.textContent = "Votes and comments didn't load."; });
+  await talk.load().then(next.draw).catch(() => { talk.oops.textContent = "Votes and comments didn't load."; });
 }

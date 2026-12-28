@@ -46,5 +46,4 @@ if (mine.id) (async () => {
 document.getElementById("home").append(
   el("p", { className: "brand" }, el("img", { src: "icon/logo.svg", alt: "" }), "Chairmates", meLink()),
   box,
-  part(mine.name || "Your group", el("a", { href: groupPage }, mine.id ? "Add mates" : "Create or join"), people),
-  conditions());
+  part(mine.name || "Your group", el("a", { href: groupPage }, mine.id ? "Add mates" : "Create or join"), people));

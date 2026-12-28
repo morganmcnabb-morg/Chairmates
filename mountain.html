@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mountain · Chairmates</title>
+<link rel="icon" href="icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&text=CHAIRMATES&display=swap">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="mountain">
+<main id="mountain"></main>
+<script src="shared.js"></script>
+<script src="lib/supabase.js"></script>
+<script src="cloud.js"></script>
+<script src="live.js"></script>
+<script src="lib/leaflet.js"></script>
+<script src="sources.js"></script>
+<script src="resort.js"></script>
+<script src="where.js"></script>
+<script src="photo.js"></script>
+<script src="talk.js"></script>
+<script src="runs.js"></script>
+<script src="conditions.js"></script>
+<script>document.getElementById("mountain").append(conditions());</script>
+</body>
+</html>
