@@ -11,19 +11,21 @@
     const group = groups.find(g => g.id === saved.id) || groups[0];
     if (!group) { keepGroup(null); return location.replace("crew.html"); }
     keepGroup({ id: group.id, name: group.name });
-    const members = check(await cloud.from("members").select("person_id, people(name, username, mountain, level, photo)").eq("group_id", group.id).order("joined_at"));
+    const getMembers = async () => check(await cloud.from("members").select("person_id, people(name, username, mountain, level, photo)").eq("group_id", group.id).order("joined_at"));
+    const members = await getMembers();
     const link = new URL(`join.html#${check(await cloud.rpc("group_link", { g: group.id }))}`, location.href).href;
     const mine = group.owner === user;
 
     const said = el("p", { className: "said" });
     said.setAttribute("role", "status");
     const copy = el("button", { type: "button", className: "wide" }, "Copy group link");
-    copy.onclick = async () => {
+    const copyLink = async told => {
       try {
         await navigator.clipboard.writeText(link);
-        said.textContent = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "Link copied. It only opens on this computer until Chairmates is online." : "Link copied. It works for at least a week.";
-      } catch { said.textContent = "Couldn't copy the link. Try again."; }
+        told.textContent = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "Link copied. It only opens on this computer until Chairmates is online." : "Link copied. It works for at least a week.";
+      } catch { told.textContent = "Couldn't copy the link. Try again."; }
     };
+    copy.onclick = () => copyLink(said);
     const leave = async (id, question) => {
       if (!confirm(question)) return;
       try { check(await cloud.from("members").delete().eq("group_id", group.id).eq("person_id", id)); location.reload(); }
@@ -32,7 +34,7 @@
     // Under each name: where they are if they're sharing, otherwise who they are.
     const under = new Map();
     const lineFor = (id, usual) => { const p = el("p", {}, usual); under.set(id, { p, usual }); return p; };
-    const people = members.map(({ person_id, people: p }, i) => {
+    const personRow = ({ person_id, people: p }, i) => {
       const row = el("li", { className: "who" }, face(p.name, i, p.photo), el("div", {}, el("b", {}, person_id === user ? `${p.name} (you)` : p.name),
         lineFor(person_id, [p.username && `@${p.username}`, p.mountain, LEVELS[p.level]].filter(Boolean).join(" · "))));
       if (mine && person_id !== user) {
@@ -42,7 +44,40 @@
         row.append(remove);
       }
       return row;
-    });
+    };
+    // Everyone in the group, in small circles under its name. The + copies the link to invite someone.
+    const circles = el("div", { className: "circles" }), count = el("p", { className: "total" }), told = el("p", { className: "place", role: "status" }), people = el("ul", { className: "plain friends" });
+    const invite = el("button", { type: "button", className: "invite", onclick: () => copyLink(told) }, "+");
+    invite.setAttribute("aria-label", "Copy the group link to invite someone");
+    const initials = name => { const words = name.trim().split(/\s+/); return [words[0], ...(words.length > 1 ? [words.at(-1)] : [])].map(w => [...w][0]).join("").toUpperCase(); };
+    const shown = new Set();
+    const drawPeople = () => {
+      const fit = members.length > 4 ? 3 : 4;
+      circles.replaceChildren(...members.slice(0, fit).map(({ person_id: id, people: p }, i) => {
+        const f = face(p.name, i, p.photo);
+        f.title = p.name;
+        if (!p.photo) f.textContent = initials(p.name);
+        if (shown.size && !shown.has(id)) f.classList.add("new");
+        return f;
+      }), ...(members.length > fit ? [el("span", { className: "face rest" }, `+${members.length - fit}`)] : []), invite, count);
+      members.forEach(m => shown.add(m.person_id));
+      count.textContent = members.length === 1 ? "1 person" : `${members.length} people`;
+      told.textContent = members.length === 1 ? "Tap + to copy your link and invite someone." : "";
+      under.clear();
+      people.replaceChildren(...members.map(personRow));
+    };
+    drawPeople();
+    // Someone new appears without reloading the page.
+    setInterval(async () => {
+      if (document.hidden) return;
+      try {
+        const now = await getMembers();
+        if (!now.some(m => m.person_id === user)) return location.reload(); // removed from the group
+        if (now.map(m => m.person_id).join() === members.map(m => m.person_id).join()) return;
+        members.splice(0, members.length, ...now);
+        drawPeople();
+      } catch {} // offline: try again next time
+    }, 5e3);
     const others = groups.filter(g => g !== group).map(g => {
       const a = el("a", { className: "row", href: "group.html" }, el("span", {}, g.name), el("span", { className: "arrow" }, "Open"));
       a.onclick = () => keepGroup({ id: g.id, name: g.name });
@@ -51,8 +86,8 @@
     const live = liveMap(group, members, under, user);
     const title = el("div", { className: "title" }, el("h1", {}, group.name));
     if (mine) title.append(el("a", { href: `group-new.html?rename=${group.id}` }, "Rename"));
-    page.replaceChildren(title, el("p", { className: "place" }, members.length === 1 ? "Just you so far" : `${members.length} people`),
-      live.box, el("h2", { className: "sub" }, "People"), el("ul", { className: "plain friends" }, ...people),
+    page.replaceChildren(title, circles, told,
+      live.box, el("h2", { className: "sub" }, "People"), people,
       copy, said, el("a", { className: "quiet", href: link }, "See what friends see"),
       el("div", { className: "folds" }, ...others, el("a", { className: "row", href: "crew.html?more" }, el("span", {}, "Create or join another group"), el("span", { className: "arrow" }))));
     live.start();
