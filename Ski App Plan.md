@@ -25,6 +25,7 @@ A social ski app that answers one question: **where should I ski next?** It trac
 - [x] **Group feed**: post my day with a photo, likes and comments, seen by the group. Not built: following people outside a group, weekly vertical leaderboard (needs recording)
 - [x] **Group chat**: inside the group, members only, delete your own messages. Messages written without signal wait on the phone and send themselves once Chairmates is open with signal
 - [x] **Delete my data**: in the profile. Wipes the account, everything tied to it and this device's copy
+- [ ] **Buzz when a mate is close**: my phone buzzes the first time each mate gets close that day, then stays quiet about them. Only mates in my group who are sharing, never strangers. Not while I'm skiing fast. GPS first, Bluetooth later for no signal. Skiing past at speed can be missed
 - [ ] **5. Day summary**: shown on stop, can be posted to the feed
 - [x] **6. Location privacy**: off by default, one group only, stops with my ski day. Works only while Chairmates is open; in-pocket tracking needs the iPhone app
 

@@ -37,6 +37,7 @@ flowchart LR
   RECORD -.-> SUMMARY[Day summary]
   SUMMARY -.-> FEED
   RECORD -.-> BOARD[Weekly leaderboard]
+  LIVE -.-> NEARBY[Buzz when a mate is close]
   LINK -.-> CONTACTS[Find contacts]
   LINK -.-> SEARCH[Search usernames]
   PROFILE -.-> LOGIN[Email or phone sign-in]
@@ -47,7 +48,7 @@ flowchart LR
   classDef idea fill:#ffffff,stroke:#8a9aa2,color:#14262e,stroke-dasharray:4 4
   class WELCOME,SIGNUP,CREW,HOME,DAY,COND,GROUP,FEED,PROFILE,LINK,LIVE,MAP,VOTES,NEXT,LIKES,WIPE,CHAT built
   class OFFLINE,WORLD,SHARED doing
-  class RECORD,TRACK,SUMMARY,BOARD,CONTACTS,SEARCH,LOGIN,REPORT idea
+  class NEARBY,RECORD,TRACK,SUMMARY,BOARD,CONTACTS,SEARCH,LOGIN,REPORT idea
 ```
 
 ## Built
@@ -80,6 +81,7 @@ flowchart LR
 | Live track on the map | Recording. Me as a moving dot, my route behind me, mates around me |
 | Day summary | Recording |
 | Weekly leaderboard | Recording |
+| Buzz when a mate is close | On-screen alert can be built now. The buzz in a pocket needs the iPhone app |
 | Find contacts | iPhone app and verified phone numbers |
 | Search usernames | Nothing: can be built now |
 | Email or phone sign-in | Needed before inviting real friends |
