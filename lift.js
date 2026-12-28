@@ -12,21 +12,23 @@ const lift = (() => {
   // One seat, drawn around x. rider: { name, href, tint, photo } or { add, href } or nothing.
   function seat(x, rider) {
     if (!rider) return s("g");
-    const label = s("text", { class: "rider", x, y: rider.add ? 138 : 165 }, rider.add || short(rider.name));
+    const label = s("text", { class: "rider", x, y: rider.add ? 138 : 167 }, rider.add || short(rider.name));
     const a = s("a", { href: rider.href, "aria-label": rider.label || rider.name }, s("rect", { x: x - 25, y: 42, width: 50, height: 130, fill: "transparent" }));
     if (rider.add) {
       if (rider.onclick) a.addEventListener("click", rider.onclick);
       a.append(s("circle", { class: "free", cx: x, cy: 76, r: 19 }), s("path", { class: "plus", d: `M${x - 7} 76h14M${x} 69v14` }), label);
       return a;
     }
-    // Sitting: slim body against the backrest, facing uphill, knees bent over the seat, skis hanging, a hand on the bar.
-    const limb = (d, width) => s("path", { d, fill: "none", stroke: rider.tint, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    // A simple icon of someone sitting and facing you: jacket, lap over the seat edge, legs hanging, boots fixed to skis or a board.
+    const dark = "#14262e", line = (d, stroke, width, more = {}) => s("path", { d, stroke, fill: "none", "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...more });
+    const ride = rider.ride === "snowboard"
+      ? [line(`M${x - 19} 142Q${x - 16} 145 ${x - 11} 144.5L${x + 11} 141.5Q${x + 16} 141 ${x + 19} 137`, "#bd3b2b", 6)]
+      : [[-6, 5], [6, 0]].map(([k, y]) => line(`M${x + k - 13} ${143 + y}L${x + k + 9} ${139 + y}Q${x + k + 12} ${138 + y} ${x + k + 13} ${135 + y}`, "#bd3b2b", 3.6));
     a.append(
-      s("path", { class: "skis", d: `M${x - 7} 143L${x + 19} 137q3-1 3.5-4M${x - 3} 148L${x + 23} 142q3-1 3.5-4` }),
-      s("g", { opacity: .75 }, limb(`M${x - 4} 111L${x + 8} 112L${x + 7} 137`, 6.5)),
-      limb(`M${x - 5} 113L${x + 12} 115L${x + 11} 141`, 7),
-      limb(`M${x - 4} 86L${x - 5} 111`, 11),
-      limb(`M${x - 2} 88L${x + 4} 99L${x + 13} 103`, 4.5),
+      ...ride,
+      line(`M${x - 6} 117V${rider.ride === "snowboard" ? 136 : 139}M${x + 6} 117V134`, dark, 8.5),
+      s("rect", { x: x - 12, y: 103, width: 24, height: 18, rx: 8, fill: dark }),
+      s("path", { d: `M${x - 13} 94Q${x - 13} 77 ${x} 77Q${x + 13} 77 ${x + 13} 94V106Q${x + 13} 111 ${x + 8} 111H${x - 8}Q${x - 13} 111 ${x - 13} 106Z`, fill: rider.tint }),
       s("circle", { cx: x, cy: 62, r: 19.5, fill: "#f8fbfc" }), s("circle", { cx: x, cy: 62, r: 18, fill: rider.tint }));
     a.append(rider.photo ? s("image", { href: rider.photo, x: x - 18, y: 44, width: 36, height: 36, "clip-path": "url(#round)", preserveAspectRatio: "xMidYMid slice" })
       : s("text", { class: "initial", x, y: 68 }, [...(rider.initial || rider.name)][0].toUpperCase()), label);
@@ -39,7 +41,8 @@ const lift = (() => {
     s("path", { class: "metal thin", d: "M-53 72H53" }),
     s("path", { class: "metal", d: "M-53 118H53" }),
     seat(-26, left), seat(26, right),
-    ...([left, right].some(r => r && !r.add) ? [s("path", { class: "metal thin", d: "M-53 104H53" })] : [])));
+    ...([left, right].some(r => r && !r.add) ? [s("path", { class: "metal thin", d: "M-53 104H53" }),
+      ...[[-26, left], [26, right]].filter(([, r]) => r && !r.add).flatMap(([x]) => [x - 10, x + 10].map(cx => s("circle", { cx, cy: 103.5, r: 4, fill: "#14262e" })))] : [])));
   const cable = x => 290 - x * .53;
 
   // you, others: riders. Before you start your day, your own seat is empty. invite: where the free seat goes.

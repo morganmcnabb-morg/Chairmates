@@ -16,7 +16,7 @@ function draw() {
   title.textContent = on ? "Riding with you" : "Your seat's waiting";
   under.textContent = status;
   // Your own face is always in the first seat, so it's clear the seats are people.
-  const you = { name: "You", initial: me().name || "You", label: "Your profile", href: "profile.html", photo: me().photo };
+  const you = { name: "You", initial: me().name || "You", label: "Your profile", href: "profile.html", photo: me().photo, ride: me().ride };
   box.querySelector("svg")?.remove();
   box.append(lift(you, others, groupPage));
   const list = [{ name: `${me().name || "You"}${me().name ? " (you)" : ""}`, photo: me().photo, tint: "#2c5871", detail: on ? "Skiing today" : "Not skiing yet", href: "profile.html" }, ...others];
