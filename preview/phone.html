@@ -35,7 +35,7 @@ const tick = () => { document.getElementById("time").textContent = new Date().to
 setInterval(tick, 5000); tick();
 
 // Your sign-up is copied to a private file on this Mac, and put back if the browser forgets it.
-const OURS = /^(chairmates-(profile|group|welcomed)|sb-.*)$/;
+const OURS = /^(chairmates-(profile|group|welcomed|crew-later)|sb-.*)$/;
 const now = () => Object.fromEntries(Object.keys(localStorage).filter(k => OURS.test(k)).sort().map(k => [k, localStorage.getItem(k)]));
 let last = "";
 async function putBack() {

@@ -15,7 +15,7 @@ A social ski app that answers one question: **where should I ski next?** It trac
 - [x] **Sign-up**: name, birthday (private), home mountain (country, then type to search), level. One per screen, saved on this device only
 - [x] **Level**: "Ski this next" only suggests runs that suit it (beginner blue, intermediate blue and red, advanced any)
 - [x] **Profile**: name, home mountain, level, totals, ski days. Birthday only shows in my own edit list. Friends have one too (sample data)
-- [ ] **Add friends**: last onboarding step, needs accounts
+- [x] **Create or join a group**: first thing after sign-up. Create a group, or join my mountain crew by pasting its link. Can be skipped
 - [x] **Homepage**: a chairlift with me and my group on the chairs, and a free seat to invite someone. Start day seats me. Then group and conditions; the feed stays on its own page. Mates' locations are sample data
 - [x] **1. Feed**: first version built with made-up data, awaiting my verdict
 - [ ] **2. Record**: big Start/Stop, live vertical, run count, lift or run

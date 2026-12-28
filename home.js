@@ -2,7 +2,7 @@ const part = (title, side, ...kids) => el("section", { className: "part" }, el("
 
 // Your real group if you have one, otherwise the sample friends.
 const mine = myGroup();
-const groupPage = mine.id ? "group.html" : "group-new.html";
+const groupPage = mine.id ? "group.html" : "crew.html";
 let others = mine.id ? [] : LIVE.friends.map(f => ({ name: f.who, tint: f.tint, href: `profile.html?who=${encodeURIComponent(f.who)}`,
   detail: f.mins === null ? f.where : `${f.where} · ${f.mins} min ago` }));
 let status = mine.id ? "" : "With sample mates for now";
@@ -41,5 +41,5 @@ if (mine.id) (async () => {
 document.getElementById("home").append(
   el("p", { className: "brand" }, el("img", { src: "icon/logo.svg", alt: "" }), "Chairmates", meLink()),
   box,
-  part(mine.name || "Your group", el("a", { href: groupPage }, mine.id ? "Add mates" : "Create group"), people),
+  part(mine.name || "Your group", el("a", { href: groupPage }, mine.id ? "Add mates" : "Create or join"), people),
   conditions());

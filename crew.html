@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2c5871">
+<title>Who do you ski with? · Chairmates</title>
+<link rel="icon" href="icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="ask">
+<main>
+  <div class="top"><a class="back" href="crew.html" hidden>Back</a><span></span><a class="back" id="later" href="index.html">Not now</a></div>
+  <form novalidate>
+    <section id="choose">
+      <h1>Who do you ski with?</h1>
+      <div class="choices">
+        <a href="group-new.html"><span><b>Create a group</b>Name it, then share one link</span></a>
+        <a href="#join"><span><b>Join your mountain crew</b>Use the link a mate sent you</span></a>
+      </div>
+    </section>
+    <section id="join" hidden>
+      <h1>Join your mountain crew</h1>
+      <p><label for="link">Paste the group link a mate sent you.</label></p>
+      <input id="link" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Group link">
+    </section>
+    <p id="error" role="alert"></p>
+    <button type="submit" hidden>Find my crew</button>
+  </form>
+</main>
+<script src="lib/supabase.js"></script>
+<script src="shared.js"></script>
+<script src="cloud.js"></script>
+<script>
+// The first thing after sign-up: create a group, or join one. ?more is for people who already have a group.
+const $ = id => document.getElementById(id);
+const more = new URLSearchParams(location.search).has("more"), button = document.querySelector("[type=submit]"), back = document.querySelector(".back");
+back.href = location.pathname + location.search;
+if (more) { $("later").textContent = "Cancel"; $("later").href = "group.html"; }
+else $("later").onclick = () => { try { localStorage.setItem("chairmates-crew-later", "1"); } catch {} };
+
+function show() {
+  const joining = location.hash === "#join";
+  $("choose").hidden = joining;
+  $("join").hidden = button.hidden = back.hidden = !joining;
+  $("error").textContent = "";
+  if (joining) $("link").focus();
+}
+addEventListener("hashchange", show);
+back.onclick = e => { e.preventDefault(); history.replaceState(null, "", back.href); show(); };
+show();
+
+// Already in a group, but this device forgot which: go straight to it.
+if (!more && !myGroup().id) (async () => {
+  try {
+    if (!(await session())) return;
+    const [group] = check(await cloud.from("groups").select("id, name").order("created_at").limit(1));
+    if (group) { keepGroup(group); location.replace("index.html"); }
+  } catch {} // offline: the choices still work once you're back
+})();
+
+document.querySelector("form").onsubmit = async e => {
+  e.preventDefault();
+  if (button.hidden || button.disabled) return;
+  // Accept the link on its own or inside a whole pasted message.
+  const typed = $("link").value.trim(), token = (typed.match(/join(?:\.html)?#([\w-]+)/) || typed.match(/^([\w-]{16,})$/))?.[1];
+  if (!token) { $("error").textContent = typed ? "That isn't a group link. Ask your mate to tap Copy group link." : "Paste the link to continue."; return $("link").focus(); }
+  $("error").textContent = "";
+  button.disabled = true;
+  try {
+    if (!check(await cloud.rpc("see_invite", { t: token }))) throw new Error("link expired");
+    location.href = `join.html#${token}`;
+  } catch (problem) { $("error").textContent = explain(problem); }
+  button.disabled = false;
+};
+</script>
+</body>
+</html>

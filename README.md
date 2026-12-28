@@ -13,6 +13,7 @@ Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install 
 - `sources.js`: which LiftRadar report covers each mountain (76 in Europe), and which mountains have a drawn map (St. Anton).
 - `maps/`: run and lift shapes from OpenStreetMap (ODbL, credit required).
 - `profile.html`, `profile.js`: your profile (with a photo, shrunk to 256 px and seen only by your groups), or a friend's with `?who=Noor`. Your own shows no ski days until recording exists.
+- `crew.html`: the first screen after sign-up. Create a group, or join one by pasting its link.
 - `group-new.html`, `group.html`, `join.html`: real groups, stored in the database. Name one, share its link, friends join with their name.
 - `cloud.js`: the Supabase database (guest sign-in, people, groups, invite links). Its key is public by design; the database rules protect the data.
 - `lib/`: Leaflet 1.9.4 (map) and Supabase 2.121.0 (database), kept here so the app does not depend on another site.

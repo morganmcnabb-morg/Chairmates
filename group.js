@@ -4,12 +4,12 @@
   const page = document.getElementById("group"), say = text => page.replaceChildren(el("p", { className: "empty", role: "status" }, text));
   const saved = myGroup();
   try {
-    if (!(await session())) return location.replace("group-new.html");
+    if (!(await session())) return location.replace("crew.html");
     if (me().name) await signIn(me()); // pass on any profile changes
     const user = (await session()).user.id;
     const groups = check(await cloud.from("groups").select("id, name, owner").order("created_at"));
     const group = groups.find(g => g.id === saved.id) || groups[0];
-    if (!group) { keepGroup(null); return location.replace("group-new.html"); }
+    if (!group) { keepGroup(null); return location.replace("crew.html"); }
     keepGroup({ id: group.id, name: group.name });
     const members = check(await cloud.from("members").select("person_id, people(name, username, mountain, level, photo)").eq("group_id", group.id).order("joined_at"));
     const link = new URL(`join.html#${check(await cloud.rpc("group_link", { g: group.id }))}`, location.href).href;
@@ -51,7 +51,7 @@
       copy, said, el("a", { className: "quiet", href: link }, "See what friends see"),
       el("h2", { className: "sub" }, "People"), el("ul", { className: "plain friends" }, ...people),
       el("p", { className: "place" }, "Being in a group doesn't share anyone's location."),
-      el("div", { className: "folds" }, ...others, el("a", { className: "row", href: "group-new.html" }, el("span", {}, "Start another group"), el("span", { className: "arrow" }))));
+      el("div", { className: "folds" }, ...others, el("a", { className: "row", href: "crew.html?more" }, el("span", {}, "Create or join another group"), el("span", { className: "arrow" }))));
     if (!mine) {
       const go = el("button", { type: "button", className: "quiet" }, "Leave group");
       go.onclick = () => leave(user, `Leave ${group.name}?`);

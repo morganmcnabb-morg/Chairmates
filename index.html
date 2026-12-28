@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chairmates</title>
 <script>
-// First visit goes to the welcome screen. If storage is blocked, stay here instead of looping.
-try { if (!localStorage.getItem("chairmates-welcomed")) location.replace("welcome.html"); } catch {}
+// First visit goes to the welcome screen, then to create or join a group. If storage is blocked, stay here instead of looping.
+try {
+  const kept = key => JSON.parse(localStorage.getItem(`chairmates-${key}`)) || {};
+  if (!localStorage.getItem("chairmates-welcomed")) location.replace("welcome.html");
+  else if (kept("profile").name && !kept("group").id && !localStorage.getItem("chairmates-crew-later")) location.replace("crew.html");
+} catch {}
 </script>
 <link rel="icon" href="icon/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon/icon-180.png">

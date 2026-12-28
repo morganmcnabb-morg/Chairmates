@@ -11,7 +11,7 @@
 </head>
 <body data-page="ask">
 <main>
-  <div class="top"><a class="back" href="index.html">Back</a></div>
+  <div class="top"><a class="back" href="crew.html">Back</a></div>
   <form novalidate>
     <section>
       <h1>Find your mates</h1>
@@ -35,7 +35,8 @@ if (renaming) {
   button.textContent = "Save";
   document.querySelector(".back").href = "group.html";
   if (saved.id === renaming) input.value = saved.name;
-} else if (saved.name && !saved.id) input.value = saved.name; // named in the mock-up, never created
+} else if (saved.id) document.querySelector(".back").href = "crew.html?more";
+else if (saved.name) input.value = saved.name; // named in the mock-up, never created
 document.querySelector("form").onsubmit = async e => {
   e.preventDefault();
   const name = input.value.trim();
