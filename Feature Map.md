@@ -22,9 +22,9 @@ flowchart LR
   CHAT --> OFFLINE[Send without signal]
   DAY --> LIVE
 
-  COND --> MAP[Verbier and St. Anton maps]
+  COND --> MAP[Resort map]
   MAP --> WORLD[Maps for every resort]
-  COND --> SHARED[Lift data fetched once for everyone]
+  COND --> SHARED[Lift data shared by everyone]
   MAP --> VOTES[Run votes, comments, photos]
   VOTES --> NEXT[Ski this next]
 
@@ -46,8 +46,8 @@ flowchart LR
   classDef built fill:#d9ead9,stroke:#4c7a4c,color:#14262e
   classDef doing fill:#fbe6bf,stroke:#b8862b,color:#14262e
   classDef idea fill:#ffffff,stroke:#8a9aa2,color:#14262e,stroke-dasharray:4 4
-  class WELCOME,SIGNUP,CREW,HOME,DAY,COND,GROUP,FEED,PROFILE,LINK,LIVE,MAP,VOTES,NEXT,LIKES,WIPE,CHAT built
-  class OFFLINE,WORLD,SHARED doing
+  class WELCOME,SIGNUP,CREW,HOME,DAY,COND,GROUP,FEED,PROFILE,LINK,LIVE,MAP,VOTES,NEXT,LIKES,WIPE,CHAT,SHARED built
+  class OFFLINE,WORLD doing
   class NEARBY,RECORD,TRACK,SUMMARY,BOARD,CONTACTS,SEARCH,LOGIN,REPORT idea
 ```
 
@@ -59,9 +59,10 @@ flowchart LR
 | Groups | Create one, share one link, join, rename, leave or remove someone |
 | Group chat | Members-only messages inside the group |
 | Live map of mates | Opt-in location for one group, only while your day runs. Tested with pretend GPS |
-| Conditions | Open lifts and runs, snow, avalanche risk and weather for 76 European mountains |
+| Conditions | Open lifts and runs, snow, avalanche risk for European resorts that report it. Weather everywhere |
+| Shared lift data | Each resort is read once an hour for everyone, so more users don't mean more requests |
 | Resort maps | Runs and lifts drawn for Verbier and St. Anton |
-| Run votes, comments, photos | Votes last 8 hours, the rest 48 |
+| Run votes, comments, photos | Thumbs up or down, no counts. Votes last 8 hours, the rest 48 |
 | Ski this next | Suggests the best-voted open run for your level |
 | Group feed | Posts with photos, likes and comments |
 | Profile and Delete my data | Edit your details, or wipe everything |
@@ -71,8 +72,7 @@ flowchart LR
 | Feature | What it does |
 |---|---|
 | Send without signal | Messages wait on the phone and go once it's back online. Works in tests; opening the app with no signal still needs a real phone |
-| Maps for every resort | Lifts and runs drawn from open map data |
-| Lift data fetched once | Everyone shares one copy, so more users don't mean more requests to the source |
+| Maps for every resort | 4,145 maps in 70 countries. Built, being tested. Open or closed status is Europe only |
 
 ## Ideas, and what each one needs
 | Feature | Needs |

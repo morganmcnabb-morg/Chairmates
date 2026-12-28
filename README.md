@@ -15,9 +15,11 @@ Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install 
 - `chat.html`, `chat.js`, `chat.css`: your group's chat, seen only by its members.
 - `live.js`: tells an open page when something in your group changes, so it doesn't keep asking. Also keeps unsent messages on the device and sends them once there's signal. The database's announcements never contain messages, places or names.
 - `sw.js`: keeps a copy of the app's own files so it can open without signal. Not yet tried on a phone.
-- Data sources: Lifts and snow come from LiftRadar (free with credit, CC BY 4.0, updated about three times a day), weather from Open-Meteo (free for non-commercial use only). Both are read at most once an hour.
-- `sources.js`: which LiftRadar report covers each mountain (76 in Europe), and which mountains have a drawn map (St. Anton and Verbier).
-- `maps/`: run and lift shapes from OpenStreetMap (ODbL, credit required).
+- Data sources: Lifts and snow come from LiftRadar (free with credit, CC BY 4.0, updated about three times a day), weather from Open-Meteo (free for non-commercial use only). Our server reads each resort at most once an hour and shares the answer with everyone. If it can't answer, the phone asks the sources itself.
+- `sources.js`: finds a mountain's map and live report from its name and country. 1,035 names have a live report, all in Europe.
+- `maps/`: 4,145 resort maps in 70 countries, from OpenSkiData / OpenSkiMap.org and OpenStreetMap (ODbL, credit required, see `maps/README.md`). Verbier and St. Anton were drawn by hand.
+- `tools/`: `maps.py` rebuilds the maps. `names.py` checks that two scripts on one page don't use the same name, which leaves the page blank: run it before every push.
+- `server/`: the shared copy of each resort's lifts and weather, as set up in Supabase. After rebuilding the maps, push, then run `load-resorts.sql`.
 - `profile.html`, `profile.js`: your profile (with a photo, shrunk to 256 px and seen only by your groups), or a friend's with `?who=Noor`. Your own shows no ski days until recording exists. **Delete my data** wipes the account and this device's copy.
 - `crew.html`: the first screen after sign-up. Create a group, or join one by pasting its link.
 - `group-new.html`, `group.html`, `join.html`: real groups, stored in the database. Name one, share its link, friends join with their name.

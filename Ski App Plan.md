@@ -47,10 +47,11 @@ Reddit blocks Claude, so this is 100 public App Store reviews from 10 countries,
 ## Decisions
 - Vertical skied down is the headline number. Lift vertical is off the feed cards because it nearly matches.
 - **Phone app only** (decided 28 Dec). The web prototype is the design to follow, not a product. No web-only versions of recording, live track or the nearby buzz: they go straight into the iPhone app once Xcode is installed.
-
 - Look: sleek and clean, lots of white space, few controls. It should not look like Slopes.
 - Conditions data: LiftRadar for lifts and snow (about three times a day, Europe only), Open-Meteo for weather. Liftie was ruled out because it blocks apps. Ask LiftRadar, the resorts and Open-Meteo about terms before charging money.
-- Real run lines are drawn for St. Anton and Verbier. Nine of Verbier's 28 runs, FIS included, are listed but not drawn. Other mountains get lists and a plain map.
+- 4,145 resorts have a drawn map, from open map data. Verbier and St. Anton are hand-drawn; nine of Verbier's 28 runs are listed but not drawn. Elsewhere about 57% of reported runs match a line on the map; the rest are listed. Bormio and The Lecht match badly, and small hills have few named runs.
+- A run with no live report says "Status unknown", never open or closed.
+- Votes are a thumbs up or down with no counts. Run lists show a thumb for which way skiers lean.
 - Verbier's own interactive map runs on infosnow.ch, the same source LiftRadar reads. Téléverbier's site is copyrighted, so we draw our own map instead of copying theirs. Truly live status would need an agreement with Téléverbier or infosnow.
 - Comments on runs are public to all signed-in skiers. Reporting and blocking are needed before launch.
 - Logo: minimal red outline gondola with two windows, grip and slanted cable, not coloured in. Chosen and locked. Feel: clean, a bit Slim Aarons. Lettering: CHAIRMATES in Libre Caslon capitals (free, open licence), spaced out, all bold, inspired by the Kulm Hotel St. Moritz sign. Red #d9331f is the brand colour.
@@ -92,7 +93,8 @@ Payments left out on purpose.
 - **Recording:** lift detection, GPS accuracy and battery life need testing on real snow.
 
 ## Still to do
-- [ ] Finish the macOS update, then install Xcode
+- [ ] Update to macOS 27.3.1 (Xcode 27.3 needs 26.6 or later), then install Xcode
+- [ ] Before launch: a paid map background (OpenStreetMap's free one forbids offline use and can be blocked) and a commercial weather plan
 - [ ] Show the feed to a few skiing friends and ask which number they look at
 - [ ] Pick the test resort
 - [ ] Check Chairmates on Google Play and trademark registers before buying a domain
