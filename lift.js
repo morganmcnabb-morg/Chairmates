@@ -51,7 +51,7 @@ const lift = (() => {
     if (others.length > 4) seats[3] = { add: `${more} more`, label: `See ${more} more people`, href: "group.html" };
     const add = { add: "Add", label: "Invite someone", href: invite };
     const at = i => seats[i] || (i === seats.length ? add : null);
-    return s("svg", { class: "lift-scene", viewBox: "0 0 375 430" },
+    return s("svg", { class: "lift-scene", viewBox: "0 60 375 370" },
       s("clipPath", { id: "round", clipPathUnits: "objectBoundingBox" }, s("circle", { cx: .5, cy: .5, r: .5 })),
       s("path", { fill: "#e3eff4", d: "M-700 440V330L-420 200L-160 350L40 235L190 345L330 250L560 380L800 210L1100 440Z" }),
       s("path", { fill: "#f8fbfc", d: "M-700 440V400L-300 330L-60 400L110 335L260 400L430 320L700 410L1100 350V440Z" }),

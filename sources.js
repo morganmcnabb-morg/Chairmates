@@ -1,81 +1,14 @@
-// Which LiftRadar report covers each mountain (Europe only). Mountains missing here have no live conditions yet.
-const SOURCES = {
- "Grandvalira": "ad/grandvalira",
- "Pal Arinsal": "ad/pal-arinsal",
- "Bad Gastein": "at/bad-gastein-bad-hofgastein",
- "Ischgl": "at/ischgl-silvretta-arena",
- "Kitzbühel": "at/kitzbuehel",
- "Lech": "at/ski-arlberg",
- "Mayrhofen": "at/mayrhofen",
- "Obergurgl": "at/obergurgl-hochgurgl",
- "Obertauern": "at/obertauern",
- "Saalbach": "at/skicircus-saalbach",
- "Schladming": "at/schladming",
- "Sölden": "at/soelden",
- "St. Anton": "at/ski-arlberg",
- "Stubai": "at/stubaier-gletscher",
- "Zell am See": "at/schmittenhoehe",
- "Alpe d'Huez": "fr/alpe-d-huez",
- "Avoriaz": "fr/avoriaz",
- "Chamonix": "fr/chamonix",
- "Courchevel": "fr/courchevel",
- "Flaine": "fr/flaine",
- "La Clusaz": "fr/la-clusaz",
- "La Plagne": "fr/la-plagne",
- "Les Arcs": "fr/les-arcs",
- "Les Deux Alpes": "fr/les-2-alpes",
- "Megève": "fr/megeve",
- "Méribel": "fr/meribel",
- "Morzine": "fr/morzine",
- "Serre Chevalier": "fr/serre-chevalier",
- "Tignes": "fr/tignes",
- "Val d'Isère": "fr/val-d-isere",
- "Val Thorens": "fr/val-thorens",
- "Garmisch-Partenkirchen": "de/garmisch-classic",
- "Oberstdorf": "de/nebelhorn",
- "Alta Badia": "it/alta-badia",
- "Bormio": "it/bormio",
- "Cervinia": "it/breuil-cervinia",
- "Cortina d'Ampezzo": "it/cortina-d-ampezzo",
- "Courmayeur": "it/courmayeur",
- "Livigno": "it/livigno",
- "Madonna di Campiglio": "it/madonna-di-campiglio",
- "Sestriere": "it/sestriere",
- "Val Gardena": "it/val-gardena",
- "Geilo": "no/geilo",
- "Hemsedal": "no/hemsedal",
- "Trysil": "no/trysil",
- "Baqueira-Beret": "es/baqueira-beret",
- "Formigal": "es/formigal-panticosa",
- "Sierra Nevada": "es/sierra-nevada",
- "Åre": "se/are",
- "Riksgränsen": "se/riksgransen",
- "Sälen": "se/lindvallen-hogfjallet",
- "Adelboden": "ch/adelboden",
- "Andermatt": "ch/andermatt-sedrun-disentis",
- "Arosa": "ch/arosa",
- "Crans-Montana": "ch/crans-montana",
- "Davos": "ch/parsenn",
- "Engelberg": "ch/engelberg-titlis",
- "Flims": "ch/laax",
- "Grindelwald": "ch/grindelwald-wengen",
- "Gstaad": "ch/gstaad",
- "Klosters": "ch/parsenn",
- "Laax": "ch/laax",
- "Lenzerheide": "ch/lenzerheide",
- "Mürren": "ch/muerren-schilthorn",
- "Nendaz": "ch/nendaz",
- "Saas-Fee": "ch/saas-fee",
- "St. Moritz": "ch/st-moritz-corviglia",
- "Verbier": "ch/verbier",
- "Villars": "ch/villars",
- "Wengen": "ch/grindelwald-wengen",
- "Zermatt": "ch/zermatt",
- "Cairngorm": "gb/cairngorm-mountain",
- "Glencoe": "gb/glencoe-mountain",
- "Glenshee": "gb/glenshee",
- "Nevis Range": "gb/nevis-range",
- "The Lecht": "gb/the-lecht"
-};
-// Mountains whose runs and lifts are drawn on the map. Shapes © OpenStreetMap contributors (ODbL).
-const MAPS = { "St. Anton": "maps/st-anton.json", "Verbier": "maps/verbier.json" };
+// Finds a mountain by country and name. Each country has its own small file, so nothing loads the whole world list.
+// A place is { name, map, report }: map is its file in maps/resorts, report is its id at LiftRadar. Either can be missing.
+const COUNTRY_FILES = {};
+const countryPlaces = country => COUNTRY_FILES[country] ??= fetch(`maps/places/${country.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]+/g, "-")}.json`)
+  .then(r => r.ok ? r.json() : r.status === 404 ? {} : Promise.reject(new Error(`places: ${r.status}`)))
+  .catch(problem => { delete COUNTRY_FILES[country]; throw problem; });
+async function findPlace(name, country) {
+  if (!name || !country || country === "Somewhere else") return null;
+  const places = await countryPlaces(country);
+  if (!Object.hasOwn(places, name)) return null;
+  const [map, report] = places[name];
+  // Votes and shared data need one steady id. "xm" is a code no country uses, so it can't clash with a report's id.
+  return { name, map: map || null, report: report || null, id: report || `xm/${map}` };
+}

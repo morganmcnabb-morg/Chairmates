@@ -1,7 +1,8 @@
 // Sign-up: one question per screen. Your birthday stays on this device.
 const ELSEWHERE = "Somewhere else";
 const $ = id => document.getElementById(id);
-const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); // so "merib" finds "Méribel"
+const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/[øłæœß]/g, c => ({ ø: "o", ł: "l", æ: "ae", œ: "oe", ß: "ss" })[c]).replace(/['’]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\bsaint\b/g, "st").trim(); // so "merib" finds "Méribel" and "st anton" finds "St. Anton"
 const now = new Date();
 const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, "0")).join("-");
 
@@ -19,7 +20,7 @@ const STEPS = [
   { id: "birthday", read: () => $("birthday").validity.valid ? $("birthday").value : "", error: "Add a real date in the past to continue." },
   { id: "mountain", read: () => {
     const typed = $("mountain").value.trim();
-    return $("country").value && (inCountry().find(n => plain(n) === plain(typed)) || typed);
+    return $("country").value && (inCountry.find(([n]) => plain(n) === plain(typed))?.[0] || typed);
   }, error: "Choose a country and a mountain to continue." },
   { id: "level", read: () => level()?.value, error: "Choose a level to continue." },
 ];
@@ -41,7 +42,21 @@ function show() {
 }
 
 // Home mountain: choose a country, then type to narrow its mountains.
-const inCountry = () => PLACES[$("country").value] || [];
+// inCountry holds [name, other names] for the chosen country, read when you choose it.
+let inCountry = [], listed = "";
+async function readCountry() {
+  const country = $("country").value;
+  inCountry = [];
+  listed = "";
+  if (!Object.hasOwn(PLACES, country)) return;
+  try {
+    const answer = await fetch(`maps/places/${PLACES[country]}.json`), places = await answer.json();
+    if ($("country").value !== country) return; // changed while it was loading
+    inCountry = Object.entries(places).map(([name, [, , other]]) => [name, other || ""]);
+    listed = country;
+  } catch {} // offline: you can still type any name
+  if (document.activeElement === $("mountain")) match();
+}
 const finder = document.querySelector(".finder");
 let active = -1;
 $("country").append(...[...Object.keys(PLACES), ELSEWHERE].map(n => new Option(n, n)));
@@ -54,21 +69,25 @@ function close() {
 }
 function choose(name) {
   $("mountain").value = name;
+  $("unlisted").textContent = "";
   $("error").textContent = "";
   close();
 }
 function match(all) {
-  const typed = all ? "" : plain($("mountain").value.trim());
+  const typed = all ? "" : plain($("mountain").value);
   // Names with a word starting with what was typed come first, then any other match.
-  const starts = n => plain(n).split(/[\s'-]+/).some(w => w.startsWith(typed)) || plain(n).startsWith(typed);
-  const found = inCountry().filter(n => plain(n).includes(typed)).sort((a, b) => starts(b) - starts(a));
+  const starts = ([n]) => plain(n).split(" ").some(w => w.startsWith(typed)) || plain(n).startsWith(typed);
+  const hits = inCountry.filter(([n, other]) => plain(n).includes(typed) || plain(other).includes(typed)).sort((a, b) => starts(b) - starts(a)), found = hits.slice(0, 40);
   close();
-  $("matches").replaceChildren(...found.map((name, i) => {
+  // Honest about names we don't know: they work, but there's nothing to show for them.
+  $("unlisted").textContent = typed.length > 2 && listed && !hits.length ? "Not in our list. You can still use it, but there's no map, snow or weather for it yet." : "";
+  $("matches").replaceChildren(...found.map(([name, other], i) => {
     const li = document.createElement("li");
     li.id = `match-${i}`;
     li.role = "option";
     li.setAttribute("aria-selected", "false");
     li.textContent = name;
+    if (typed && other && !plain(name).includes(typed)) { const also = document.createElement("small"); also.textContent = other; li.append(also); }
     li.onmousedown = e => e.preventDefault(); // keep the field focused until the tap lands
     li.onclick = () => choose(name);
     return li;
@@ -85,15 +104,16 @@ function move(step) {
   $("mountain").setAttribute("aria-activedescendant", items[active].id);
 }
 $("mountain").oninput = () => { $("error").textContent = ""; match(); };
-$("mountain").onfocus = () => { match(inCountry().includes($("mountain").value)); finder.scrollIntoView({ block: "start" }); };
+$("mountain").onfocus = () => { match(inCountry.some(([n]) => n === $("mountain").value)); finder.scrollIntoView({ block: "start" }); };
 $("mountain").onblur = close;
 $("mountain").onkeydown = e => {
   if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); move(e.key === "ArrowDown" ? 1 : -1); }
   else if (e.key === "Escape") close();
-  else if (e.key === "Enter" && active >= 0) { e.preventDefault(); choose($("matches").children[active].textContent); }
+  else if (e.key === "Enter" && active >= 0) { e.preventDefault(); choose($("matches").children[active].firstChild.textContent); }
 };
 $("country").onchange = () => {
-  $("mountain").value = "";
+  readCountry();
+  $("mountain").value = $("unlisted").textContent = "";
   $("error").textContent = "";
   finder.hidden = !$("country").value;
   if (!finder.hidden) $("mountain").focus();
@@ -103,8 +123,9 @@ $("birthday").max = today;
 for (const id of ["name", "username", "birthday"]) $(id).value = profile[id] || "";
 if (profile.mountain) {
   $("mountain").value = profile.mountain;
-  $("country").value = profile.country || Object.keys(PLACES).find(c => PLACES[c].includes(profile.mountain)) || ELSEWHERE;
-  finder.hidden = false;
+  $("country").value = profile.country || "";
+  finder.hidden = !$("country").value;
+  readCountry();
 }
 const chosen = document.querySelector(`[name=level][value="${["beginner", "intermediate", "advanced"].includes(profile.level) ? profile.level : ""}"]`);
 if (chosen) chosen.checked = true;

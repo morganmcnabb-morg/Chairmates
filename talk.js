@@ -1,4 +1,10 @@
 // Votes, comments and photos on runs, shared by everyone at the mountain.
+// Thumbs up or down, drawn in the text's own colour.
+const thumb = up => {
+  const t = el("span", { className: "thumb", "aria-hidden": "true" });
+  t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"${up ? "" : ' transform="scale(1 -1)"'}><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>`;
+  return t;
+};
 function talkAbout(id) {
   let talk = { votes: {}, comments: [] }, signedIn = false;
   const oops = el("p", { className: "oops", role: "alert" });
@@ -25,18 +31,13 @@ function talkAbout(id) {
   };
   const votes = target => talk.votes[target] || { up: 0, down: 0, mine: 0 };
   const voter = (target, label) => {
-    const button = (v, sign, word) => {
-      const b = el("button", { type: "button" });
+    const button = (v, word) => {
+      const b = el("button", { type: "button", "aria-label": word }, thumb(v > 0));
       b.onclick = async () => { b.disabled = true; await send("vote_run", { r: id, t: target, v: votes(target).mine === v ? 0 : v }); b.disabled = false; };
-      painters.push(() => {
-        const n = votes(target)[v > 0 ? "up" : "down"];
-        b.textContent = `${sign} ${n}`;
-        b.setAttribute("aria-label", `${word}, ${n} ${n === 1 ? "vote" : "votes"}`);
-        b.setAttribute("aria-pressed", String(votes(target).mine === v));
-      });
+      painters.push(() => b.setAttribute("aria-pressed", String(votes(target).mine === v)));
       return b;
     };
-    return el("div", { className: "vote" }, el("p", {}, label), button(1, "↑", "Good"), button(-1, "↓", "Bad"));
+    return el("div", { className: "vote" }, el("p", {}, label), button(1, "Good"), button(-1, "Bad"));
   };
   const photos = {}, asked = {};
   const talker = (target, name) => {
@@ -72,9 +73,9 @@ function runCard(resort, talk) {
     card.hidden = !run;
     if (!run) return;
     if (!made.has(run.id)) made.set(run.id, talk.build(() => el("div", {},
-      el("div", { className: "card-top" }, el("span", { className: `dot b-${isOpen(run) ? gradeOf(run)[0] : "shut"}` }), el("h2", {}, run.name),
+      el("div", { className: "card-top" }, dotOf(run), el("h2", {}, run.name),
         el("button", { type: "button", "aria-label": "Close", onclick: () => card.dispatchEvent(new Event("done")) }, "×")),
-      talk.voter(run.id, isOpen(run) ? `Open · ${gradeOf(run)[1]}` : STATUS[run.status] || "Unknown"), ...talk.talker(run.id, run.name))));
+      talk.voter(run.id, `${statusOf(run)} · ${gradeOf(run)[1]}`), ...talk.talker(run.id, run.name))));
     card.replaceChildren(made.get(run.id), talk.oops);
     card.scrollTop = 0;
   };

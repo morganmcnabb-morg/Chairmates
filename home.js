@@ -13,7 +13,7 @@ const people = el("ul", { className: "plain friends" });
 box.append(el("div", { className: "lift-title" }, title, under));
 function draw() {
   const on = skiing();
-  title.textContent = on ? "Riding with you" : "Grab your seat";
+  title.textContent = on ? "Riding with you" : "Who's on the lift?";
   under.textContent = status;
   under.hidden = !status;
   // You always have the first seat. Until your day starts you're faded, and tapping your seat starts it.

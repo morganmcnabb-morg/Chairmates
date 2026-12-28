@@ -1,0 +1,612 @@
+{
+ "join": {
+  "aspen": [
+   "united-states-aspen-mountain",
+   "united-states-aspen-highlands",
+   "united-states-buttermilk"
+  ],
+  "palisades-tahoe": [
+   "united-states-palisades-tahoe-olympic-valley",
+   "united-states-palisades-tahoe-alpine-meadows"
+  ],
+  "sun-valley": [
+   "united-states-sun-valley-bald-mountain",
+   "united-states-sun-valley-dollar-mountain"
+  ],
+  "shiga-kogen": [
+   "japan-shiga-kogen-giant-ski-area",
+   "japan-shiga-kogen-hasuike-ski-area",
+   "japan-shiga-kogen-higashidateyama-ski-area",
+   "japan-shiga-kogen-hoppo-bunadaira-ski-area",
+   "japan-shiga-kogen-ichinose-diamond-ski-area",
+   "japan-shiga-kogen-ichinose-family-ski-area",
+   "japan-shiga-kogen-ichinose-yamanokami-ski-area",
+   "japan-shiga-kogen-kumanoyu-ski-area",
+   "japan-shiga-kogen-maruike-ski-area",
+   "japan-shiga-kogen-nishidateyama-ski-area",
+   "japan-shiga-kogen-okushiga-kogen-ski-area",
+   "japan-shiga-kogen-shibutoge-ski-area",
+   "japan-shiga-kogen-sun-valley-ski-area",
+   "japan-shiga-kogen-takamagahara-mammoth-ski-area",
+   "japan-shiga-kogen-tannenomori-okojo-ski-area",
+   "japan-shiga-kogen-terakoya-ski-area",
+   "japan-shiga-kogen-yakebitaiyama-ski-area",
+   "japan-shiga-kogen-yokoteyama-ski-area"
+  ],
+  "myoko": [
+   "japan-akakura-kanko-ski-resort",
+   "japan-myoko-suginohara-ski-resort",
+   "japan-akakura-onsen-ski-area"
+  ],
+  "gstaad": [
+   "switzerland-gstaad-saanen-rougemont",
+   "switzerland-schonried-saanenmoser-zweisimmen-st-stephan",
+   "switzerland-wispile-gstaad",
+   "switzerland-gstaad-wasserngrat"
+  ],
+  "chamonix": [
+   "france-brevent-flegere-chamonix",
+   "france-les-grands-montets",
+   "france-les-planards-chamonix",
+   "france-balme-vallorcine"
+  ],
+  "andermatt": [
+   "switzerland-skiarena-andermatt-sedrun",
+   "switzerland-gemsstock-andermatt",
+   "switzerland-bergbahnen-disentis"
+  ]
+ },
+ "offered": {
+  "Andorra": {
+   "Grandvalira": [
+    "andorra-grandvalira",
+    "ad/grandvalira"
+   ],
+   "Pal Arinsal": [
+    "andorra-pal-arinsal",
+    "ad/pal-arinsal"
+   ]
+  },
+  "Argentina": {
+   "Bariloche": [
+    "argentina-cerro-catedral",
+    null
+   ],
+   "Las Leñas": [
+    "argentina-las-lenas",
+    null
+   ]
+  },
+  "Australia": {
+   "Falls Creek": [
+    "australia-falls-creek",
+    null
+   ],
+   "Mount Buller": [
+    "australia-mount-buller",
+    null
+   ],
+   "Perisher": [
+    "australia-perisher",
+    null
+   ],
+   "Thredbo": [
+    "australia-thredbo-resort",
+    null
+   ]
+  },
+  "Austria": {
+   "Bad Gastein": [
+    "austria-ski-gastein-schlossalm-angertal-stubnerkogel",
+    "at/bad-gastein-bad-hofgastein"
+   ],
+   "Ischgl": [
+    "austria-silvretta-arena-ischgl-samnaun",
+    "at/ischgl-silvretta-arena"
+   ],
+   "Kitzbühel": [
+    "austria-kitzski",
+    "at/kitzbuehel"
+   ],
+   "Lech": [
+    "austria-ski-arlberg",
+    "at/ski-arlberg"
+   ],
+   "Mayrhofen": [
+    "austria-mayrhofen-hippach",
+    "at/mayrhofen"
+   ],
+   "Obergurgl": [
+    "austria-obergurgl-hochgurgl",
+    "at/obergurgl-hochgurgl"
+   ],
+   "Obertauern": [
+    "austria-obertauern",
+    "at/obertauern"
+   ],
+   "Saalbach": [
+    "austria-skicircus-saalbach-hinterglemm-leogang-fieberbrunn",
+    "at/skicircus-saalbach"
+   ],
+   "Schladming": [
+    "austria-4-berge-skischaukel-schladming-4-mountain-ski-area-schladming",
+    "at/schladming"
+   ],
+   "Sölden": [
+    "austria-solden",
+    "at/soelden"
+   ],
+   "St. Anton": [
+    "st-anton",
+    "at/ski-arlberg"
+   ],
+   "Stubai": [
+    "austria-stubaier-gletscher",
+    "at/stubaier-gletscher"
+   ],
+   "Zell am See": [
+    "austria-schmittenhohe-zell-am-see",
+    "at/schmittenhoehe"
+   ]
+  },
+  "Canada": {
+   "Banff": [
+    "canada-banff-sunshine-village",
+    null
+   ],
+   "Big White": [
+    "canada-big-white-ski-resort",
+    null
+   ],
+   "Fernie": [
+    "canada-fernie-alpine-resort",
+    null
+   ],
+   "Jasper": [
+    "canada-marmot-basin",
+    null
+   ],
+   "Kicking Horse": [
+    "canada-kicking-horse-resort",
+    null
+   ],
+   "Lake Louise": [
+    "canada-lake-louise-ski-area",
+    null
+   ],
+   "Mont-Tremblant": [
+    "canada-mont-tremblant-resort-station-mont-tremblant",
+    null
+   ],
+   "Revelstoke": [
+    "canada-revelstoke-mountain-resort",
+    null
+   ],
+   "Sun Peaks": [
+    "canada-sun-peaks-resort",
+    null
+   ],
+   "Whistler": [
+    "canada-whistler-blackcomb",
+    null
+   ]
+  },
+  "Chile": {
+   "Portillo": [
+    "chile-portillo",
+    null
+   ],
+   "Valle Nevado": [
+    "chile-valle-nevado",
+    null
+   ]
+  },
+  "France": {
+   "Alpe d'Huez": [
+    "france-alpe-d-huez-grand-domaine",
+    "fr/alpe-d-huez"
+   ],
+   "Avoriaz": [
+    "switzerland-avoriaz",
+    "fr/avoriaz"
+   ],
+   "Chamonix": [
+    "chamonix",
+    "fr/chamonix"
+   ],
+   "Courchevel": [
+    "france-courchevel",
+    "fr/courchevel"
+   ],
+   "Flaine": [
+    "france-le-grand-massif",
+    "fr/flaine"
+   ],
+   "La Clusaz": [
+    "france-la-clusaz",
+    "fr/la-clusaz"
+   ],
+   "La Plagne": [
+    "france-la-plagne",
+    "fr/la-plagne"
+   ],
+   "Les Arcs": [
+    "france-les-arcs",
+    "fr/les-arcs"
+   ],
+   "Les Deux Alpes": [
+    "france-les-deux-alpes",
+    "fr/les-2-alpes"
+   ],
+   "Megève": [
+    "france-megeve",
+    "fr/megeve"
+   ],
+   "Méribel": [
+    "france-meribel",
+    "fr/meribel"
+   ],
+   "Morzine": [
+    "france-morzine",
+    "fr/morzine"
+   ],
+   "Serre Chevalier": [
+    "france-serre-chevalier",
+    "fr/serre-chevalier"
+   ],
+   "Tignes": [
+    "france-tignes-val-d-isere",
+    "fr/tignes"
+   ],
+   "Val d'Isère": [
+    "france-tignes-val-d-isere",
+    "fr/val-d-isere"
+   ],
+   "Val Thorens": [
+    "france-val-thorens",
+    "fr/val-thorens"
+   ]
+  },
+  "Germany": {
+   "Garmisch-Partenkirchen": [
+    "germany-skigebiet-garmisch-classic",
+    "de/garmisch-classic"
+   ],
+   "Oberstdorf": [
+    "germany-skigebiet-nebelhorn",
+    "de/nebelhorn"
+   ]
+  },
+  "Italy": {
+   "Alta Badia": [
+    "italy-alta-badia",
+    "it/alta-badia"
+   ],
+   "Bormio": [
+    "italy-bormio-ski",
+    "it/bormio"
+   ],
+   "Cervinia": [
+    "switzerland-zermatt-breuil-cervinia-breuil-cervinia-ski-paradise",
+    "it/breuil-cervinia"
+   ],
+   "Cortina d'Ampezzo": [
+    "italy-cortina-d-ampezzo",
+    "it/cortina-d-ampezzo"
+   ],
+   "Courmayeur": [
+    "italy-courmayeur",
+    "it/courmayeur"
+   ],
+   "Livigno": [
+    "italy-livigno",
+    "it/livigno"
+   ],
+   "Madonna di Campiglio": [
+    "italy-campiglio-dolomiti-di-brenta",
+    "it/madonna-di-campiglio"
+   ],
+   "Sestriere": [
+    "italy-sestriere",
+    "it/sestriere"
+   ],
+   "Val Gardena": [
+    "italy-val-gardena-groden-gherdeina",
+    "it/val-gardena"
+   ]
+  },
+  "Japan": {
+   "Furano": [
+    "japan-furano-ski-resort",
+    null
+   ],
+   "Hakuba": [
+    "japan-hakuba-happo-one",
+    null
+   ],
+   "Myoko": [
+    "myoko",
+    null
+   ],
+   "Niseko": [
+    "japan-niseko-united",
+    null
+   ],
+   "Nozawa Onsen": [
+    "japan-nozawa-onsen",
+    null
+   ],
+   "Rusutsu": [
+    "japan-rusutsu-resort-ski-area",
+    null
+   ],
+   "Shiga Kogen": [
+    "shiga-kogen",
+    null
+   ]
+  },
+  "New Zealand": {
+   "Cardrona": [
+    "new-zealand-cardrona-alpine-resort",
+    null
+   ],
+   "Coronet Peak": [
+    "new-zealand-coronet-peak",
+    null
+   ],
+   "The Remarkables": [
+    "new-zealand-the-remarkables-ski-area",
+    null
+   ],
+   "Treble Cone": [
+    "new-zealand-treble-cone-ski-area",
+    null
+   ]
+  },
+  "Norway": {
+   "Geilo": [
+    "norway-ski-geilo",
+    "no/geilo"
+   ],
+   "Hemsedal": [
+    "norway-hemsedal-skisenter",
+    "no/hemsedal"
+   ],
+   "Trysil": [
+    "norway-trysil",
+    "no/trysil"
+   ]
+  },
+  "South Korea": {
+   "High1": [
+    "south-korea-hione-ski",
+    null
+   ],
+   "Yongpyong": [
+    "south-korea-yongpyong-resort",
+    null
+   ]
+  },
+  "Spain": {
+   "Baqueira-Beret": [
+    "spain-estacio-d-esqui-baqueira-beret",
+    "es/baqueira-beret"
+   ],
+   "Formigal": [
+    "spain-formigal",
+    "es/formigal-panticosa"
+   ],
+   "Sierra Nevada": [
+    "spain-estacion-de-esqui-y-montana-de-sierra-nevada",
+    "es/sierra-nevada"
+   ]
+  },
+  "Sweden": {
+   "Åre": [
+    "sweden-are",
+    "se/are"
+   ],
+   "Riksgränsen": [
+    "norway-riksgransen",
+    "se/riksgransen"
+   ],
+   "Sälen": [
+    "sweden-salen",
+    "se/lindvallen-hogfjallet"
+   ]
+  },
+  "Switzerland": {
+   "Adelboden": [
+    "switzerland-adelboden-lenk",
+    "ch/adelboden"
+   ],
+   "Andermatt": [
+    "andermatt",
+    "ch/andermatt-sedrun-disentis"
+   ],
+   "Arosa": [
+    "switzerland-arosa-lenzerheide",
+    "ch/arosa"
+   ],
+   "Crans-Montana": [
+    "switzerland-crans-montana",
+    "ch/crans-montana"
+   ],
+   "Davos": [
+    "switzerland-parsenn",
+    "ch/parsenn"
+   ],
+   "Engelberg": [
+    "switzerland-engelberg-titlis",
+    "ch/engelberg-titlis"
+   ],
+   "Flims": [
+    "switzerland-laax",
+    "ch/laax"
+   ],
+   "Grindelwald": [
+    "switzerland-grindelwald-wengen-kleine-scheidegg-mannlichen",
+    "ch/grindelwald-wengen"
+   ],
+   "Gstaad": [
+    "gstaad",
+    "ch/gstaad"
+   ],
+   "Klosters": [
+    "switzerland-parsenn",
+    "ch/parsenn"
+   ],
+   "Laax": [
+    "switzerland-laax",
+    "ch/laax"
+   ],
+   "Lenzerheide": [
+    "switzerland-arosa-lenzerheide",
+    "ch/lenzerheide"
+   ],
+   "Mürren": [
+    "switzerland-murren-schilthorn",
+    "ch/muerren-schilthorn"
+   ],
+   "Nendaz": [
+    "switzerland-4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon",
+    "ch/nendaz"
+   ],
+   "Saas-Fee": [
+    "switzerland-saas-fee",
+    "ch/saas-fee"
+   ],
+   "St. Moritz": [
+    "switzerland-corviglia",
+    "ch/st-moritz-corviglia"
+   ],
+   "Verbier": [
+    "verbier",
+    "ch/verbier"
+   ],
+   "Villars": [
+    "switzerland-villars-gryon-les-diablerets",
+    "ch/villars"
+   ],
+   "Wengen": [
+    "switzerland-grindelwald-wengen-kleine-scheidegg-mannlichen",
+    "ch/grindelwald-wengen"
+   ],
+   "Zermatt": [
+    "switzerland-zermatt-breuil-cervinia-breuil-cervinia-ski-paradise",
+    "ch/zermatt"
+   ]
+  },
+  "United Kingdom": {
+   "Cairngorm": [
+    "united-kingdom-cairngorm-mountain",
+    "gb/cairngorm-mountain"
+   ],
+   "Glencoe": [
+    "united-kingdom-glencoe-mountain-resort",
+    "gb/glencoe-mountain"
+   ],
+   "Glenshee": [
+    "united-kingdom-glenshee-ski-center",
+    "gb/glenshee"
+   ],
+   "Nevis Range": [
+    "united-kingdom-nevis-range",
+    "gb/nevis-range"
+   ],
+   "The Lecht": [
+    "united-kingdom-lecht-2090",
+    "gb/the-lecht"
+   ]
+  },
+  "United States": {
+   "Alta": [
+    "united-states-alta-ski-area",
+    null
+   ],
+   "Aspen": [
+    "aspen",
+    null
+   ],
+   "Beaver Creek": [
+    "united-states-beaver-creek-resort-arrowhead-mountain",
+    null
+   ],
+   "Big Sky": [
+    "united-states-big-sky-resort",
+    null
+   ],
+   "Breckenridge": [
+    "united-states-breckenridge-ski-resort",
+    null
+   ],
+   "Copper Mountain": [
+    "united-states-copper-mountain",
+    null
+   ],
+   "Deer Valley": [
+    "united-states-deer-valley-resort",
+    null
+   ],
+   "Heavenly": [
+    "united-states-heavenly-mountain-resort",
+    null
+   ],
+   "Jackson Hole": [
+    "united-states-jackson-hole-mountain-resort",
+    null
+   ],
+   "Killington": [
+    "united-states-killington-resort",
+    null
+   ],
+   "Mammoth": [
+    "united-states-mammoth-mountain",
+    null
+   ],
+   "Northstar": [
+    "united-states-northstar-at-tahoe-resort",
+    null
+   ],
+   "Palisades Tahoe": [
+    "palisades-tahoe",
+    null
+   ],
+   "Park City": [
+    "united-states-park-city-mountain-resort",
+    null
+   ],
+   "Snowbird": [
+    "united-states-snowbird",
+    null
+   ],
+   "Steamboat": [
+    "united-states-steamboat-ski-resort",
+    null
+   ],
+   "Stowe": [
+    "united-states-stowe-mountain-resort",
+    null
+   ],
+   "Sun Valley": [
+    "sun-valley",
+    null
+   ],
+   "Telluride": [
+    "united-states-telluride-ski-area",
+    null
+   ],
+   "Vail": [
+    "united-states-vail",
+    null
+   ],
+   "Winter Park": [
+    "united-states-winter-park-resort",
+    null
+   ]
+  }
+ },
+ "hide": [
+  "austria-st-anton-st-christoph-stuben"
+ ]
+}

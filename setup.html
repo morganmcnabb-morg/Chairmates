@@ -36,14 +36,15 @@
         <input id="mountain" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" placeholder="Type a mountain"
           role="combobox" aria-expanded="false" aria-controls="matches" aria-autocomplete="list">
         <ul id="matches" role="listbox" aria-label="Mountains" hidden></ul>
+        <p id="unlisted" role="status"></p>
       </div>
     </section>
     <section data-step="level" hidden>
       <h1 id="level-title" tabindex="-1">Pick your comfort level</h1>
       <p>We'll suggest runs that suit you.</p>
       <div class="choices" role="radiogroup" aria-labelledby="level-title">
-        <label><input type="radio" name="level" value="beginner"><span><b>Beginner</b>Blue runs</span></label>
-        <label><input type="radio" name="level" value="intermediate"><span><b>Intermediate</b>Blue and red runs</span></label>
+        <label><input type="radio" name="level" value="beginner"><span><b>Beginner</b>Easy runs</span></label>
+        <label><input type="radio" name="level" value="intermediate"><span><b>Intermediate</b>Easy and medium runs</span></label>
         <label><input type="radio" name="level" value="advanced"><span><b>Advanced</b>Blacks and off-piste</span></label>
       </div>
     </section>
