@@ -87,8 +87,8 @@
     const live = liveMap(group, members, under, user, meet);
     const title = el("div", { className: "title" }, el("h1", {}, group.name));
     if (mine) title.append(el("a", { href: `group-new.html?rename=${group.id}` }, "Rename"));
-    page.replaceChildren(title, circles, told, chat.row, meet.row, meet.form,
-      live.box, el("h2", { className: "sub" }, "People"), people,
+    page.replaceChildren(title, circles, told, live.box, chat.row, meet.row, meet.form,
+      el("h2", { className: "sub" }, "People"), people,
       copy, said, el("a", { className: "quiet", href: link }, "See what friends see"),
       el("div", { className: "folds" }, ...others, el("a", { className: "row", href: "crew.html?more" }, el("span", {}, "Create or join another group"), el("span", { className: "arrow" }))));
     live.start();

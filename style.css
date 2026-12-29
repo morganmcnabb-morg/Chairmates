@@ -397,3 +397,4 @@ button:disabled { opacity:.6; }
 .group-map .wide[hidden] { display:none; }
 @media (max-width:374px) { nav { padding-left:8px; padding-right:8px; } nav a { padding:0 7px; font-size:14px; } .go { width:112px; margin-left:4px; font-size:15px; } }
 .found button { border-radius:14px; } .found button[aria-pressed=true] { background:#cfe3ec; font-weight:600; }
+.map-slot:empty { height:320px; margin:20px -24px 0; background:var(--snow); } /* keeps the page still while the map loads */

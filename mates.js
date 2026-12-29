@@ -1,7 +1,7 @@
 // Used on the homepage while your day runs, and on the group page.
 // The resort map with your mates on it. Without anyone sharing it's still a map you can move and tap.
 function liveMap(group, members, under, user, meet, changed = () => {}) {
-  const share = el("button", { type: "button", className: "wide" }), note = el("p", { className: "said", role: "status" }), slot = el("div");
+  const share = el("button", { type: "button", className: "wide" }), note = el("p", { className: "said", role: "status" }), slot = el("div", { className: "map-slot" });
   const box = el("section", { className: "group-map" }, slot, share, note);
   const showShare = () => {
     const on = sharing()?.id === group.id;
