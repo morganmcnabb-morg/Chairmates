@@ -19,8 +19,13 @@ if (myGroup().id) (async () => {
     let c = cards.get(post.id);
     if (!c) {
       const like = el("button", { type: "button", className: "like" }), liked = el("p", { className: "why" }), said = el("ul", { className: "comments" });
-      const top = el("div", { className: "who" }, face(post.who, i, post.face), el("div", {}, el("h2", {}, post.mine ? `${post.who} (you)` : post.who), el("p", {}, `${post.mountain ? `${post.mountain} · ` : ""}${ago(post.at)}`)), like);
+      const top = el("div", { className: "who" }, face(post.who, i, post.face), el("div", {}, el("h2", {}, el("a", { className: "friend", href: post.mine ? "profile.html" : `profile.html?id=${post.person}` }, post.mine ? `${post.who} (you)` : post.who)), el("p", {}, `${post.mountain ? `${post.mountain} · ` : ""}${ago(post.at)}`)), like);
       const box = el("article", { className: "day" }, top, ...(post.body ? [el("p", { className: "note" }, post.body)] : []));
+      if (post.day) {
+        const { id, down, runs, mins, route } = post.day, stat = (n, word) => el("p", {}, el("b", {}, n), word);
+        box.append(el("div", { className: "sums" }, stat(metres(down), "m down"), stat(runs, runs === 1 ? "run" : "runs"), stat(lasted(mins * 60e3), "out")));
+        if (route) box.append(el("a", { className: "photo", href: `${post.mine ? "profile.html" : `profile.html?id=${post.person}`}#d-${id}` }, "See the route"));
+      }
       if (post.photo) { const p = el("div", { className: "frame" }); p.dataset.id = post.id; box.append(p); seen.observe(p); }
       box.append(liked, said, composer({ label: `Comment on ${post.who}'s post`, placeholder: "Add a comment", max: 200, photos: false, send: ({ body }) => act("reply_post", { p: post.id, b: body }) }));
       if (post.mine) box.append(el("button", { type: "button", className: "photo", onclick: () => confirm("Delete this post?") && act("delete_post", { p: post.id }) }, "Delete post"));

@@ -22,7 +22,7 @@ A social ski app that answers one question: **where should I ski next?** It trac
 - [x] **Conditions**: real open lifts and runs, snow, avalanche level and weather for my home mountain, on a real map. Vote runs or the mountain up or down, and comment. Votes last 8 hours, comments 48
 - [ ] **3. Rate this run**: one tap on the lift (good, icy, crowded)
 - [x] **4. Live map**: on the group page. Mates' positions (and the lift they're on), tap a run for photos, conditions and votes. Tested with pretend GPS, not on a real mountain
-- [x] **Group feed**: post my day with a photo, likes and comments, seen by the group. Not built: following people outside a group, weekly vertical leaderboard (needs recording)
+- [x] **Group feed**: post my day with a photo, likes and comments, seen by the group. Not built: following people outside a group
 - [x] **Group chat**: inside the group, members only, delete your own messages. Messages written without signal wait on the phone and send themselves once Chairmates is open with signal
 - [x] **Delete my data**: in the profile. Wipes the account, everything tied to it and this device's copy
 - [ ] **Buzz when a mate is close**: my phone buzzes the first time each mate gets close that day, then stays quiet about them. Only mates in my group who are sharing, never strangers. Not while I'm skiing fast. GPS first, Bluetooth later for no signal. Skiing past at speed can be missed
@@ -46,6 +46,8 @@ Reddit blocks Claude, so this is 100 public App Store reviews from 10 countries,
 
 ## Decisions
 - Vertical skied down is the headline number. Lift vertical is off the feed cards because it nearly matches.
+- Leaderboard counts skiing only: no lifts, no way home. Routes are private until I share that day. Posting to the Feed is always my choice.
+- The prototype records while it's open on screen, to settle the rules and the look. Real recording is still the iPhone app's job.
 - **Phone app only** (decided 28 Dec). The web prototype is the design to follow, not a product. No web-only versions of recording, live track or the nearby buzz: they go straight into the iPhone app once Xcode is installed.
 - Look: sleek and clean, lots of white space, few controls. It should not look like Slopes.
 - Conditions data: LiftRadar for lifts and snow (about three times a day, Europe only), Open-Meteo for weather. Liftie was ruled out because it blocks apps. Ask LiftRadar, the resorts and Open-Meteo about terms before charging money.

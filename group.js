@@ -37,7 +37,7 @@
     const under = new Map();
     const lineFor = (id, usual) => { const p = el("p", {}, usual); under.set(id, { p, usual }); return p; };
     const personRow = ({ person_id, people: p }, i) => {
-      const row = el("li", { className: "who" }, face(p.name, i, p.photo), el("div", {}, el("b", {}, person_id === user ? `${p.name} (you)` : p.name),
+      const row = el("li", { className: "who" }, face(p.name, i, p.photo), el("div", {}, el("b", {}, el("a", { className: "friend", href: person_id === user ? "profile.html" : `profile.html?id=${person_id}` }, person_id === user ? `${p.name} (you)` : p.name)),
         lineFor(person_id, [p.username && `@${p.username}`, p.mountain, LEVELS[p.level]].filter(Boolean).join(" · "))));
       if (mine && person_id !== user) {
         const remove = el("button", { type: "button", className: "remove" }, "Remove");
@@ -82,18 +82,19 @@
       a.onclick = () => keepGroup({ id: g.id, name: g.name });
       return a;
     });
-    const chat = chatRow(group), meet = meetUp(group);
+    const chat = chatRow(group), meet = meetUp(group), board = leaderboard(group);
     const live = liveMap(group, members, under, user, meet);
     const title = el("div", { className: "title" }, el("h1", {}, group.name));
     if (mine) title.append(el("a", { href: `group-new.html?rename=${group.id}` }, "Rename"));
-    page.replaceChildren(title, circles, told, live.box, chat.row, meet.row, meet.form,
+    page.replaceChildren(title, circles, told, live.box, chat.row, meet.row, meet.form, board.box,
       el("h2", { className: "sub" }, "People"), people,
       copy, said, el("a", { className: "quiet", href: link }, "See what friends see"),
       el("div", { className: "folds" }, ...others, el("a", { className: "row", href: "crew.html?more" }, el("span", {}, "Create or join another group"), el("span", { className: "arrow" }))));
     live.start();
     live.again();
     addEventListener("told-day", () => { live.look().catch(() => {}); live.again(); });
-    listen(group.id, { members: checkMembers, spots: live.look, chat: chat.look, unsaid: chat.look, meet: meet.look, riding: live.look });
+    listen(group.id, { members: checkMembers, spots: live.look, chat: chat.look, unsaid: chat.look, meet: meet.look, riding: live.look, board: board.look });
+    board.look().catch(() => {});
     chat.look().catch(() => {});
     meet.look().catch(() => {});
     if (!mine) {

@@ -33,7 +33,7 @@ const meLink = () => {
 const fold = (title, hint, list) => el("details", {}, el("summary", {}, el("span", {}, title), el("span", { className: "hint" }, hint)), list);
 const metres = n => n.toLocaleString("en-GB");
 
-// Bottom bar used by every screen. Start only runs a timer for now: there is no GPS yet.
+// Bottom bar used by every screen. Start records your day (day.js).
 (() => {
   const page = document.body.dataset.page;
   if (page === "ask") return; // one-question screens have no bar

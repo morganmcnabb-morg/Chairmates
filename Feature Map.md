@@ -33,12 +33,12 @@ flowchart LR
   FEED --> LIKES[Photos, likes, comments]
   PROFILE --> WIPE[Delete my data]
 
-  DAY -.-> RECORD[Record vertical and runs]
+  DAY -.-> RECORD[Record in my pocket]
   RECORD -.-> TRACK[Live track on the map]
   TRACK -.-> LIVE
-  RECORD -.-> SUMMARY[Day summary]
+  DAY --> SUMMARY[Day summary]
   SUMMARY -.-> FEED
-  RECORD -.-> BOARD[Weekly leaderboard]
+  SUMMARY --> BOARD[Vertical leaderboard]
   LIVE -.-> NEARBY[Buzz when a mate is close]
   LINK -.-> CONTACTS[Find contacts]
   LINK -.-> SEARCH[Search usernames]
@@ -50,7 +50,7 @@ flowchart LR
   classDef idea fill:#ffffff,stroke:#8a9aa2,color:#14262e,stroke-dasharray:4 4
   class WELCOME,SIGNUP,CREW,HOME,DAY,COND,GROUP,FEED,PROFILE,LINK,LIVE,MAP,VOTES,NEXT,LIKES,WIPE,CHAT,SHARED,MEET,WORLD built
   class OFFLINE doing
-  class ALERT,NEARBY,RECORD,TRACK,SUMMARY,BOARD,CONTACTS,SEARCH,LOGIN,REPORT idea
+  class ALERT,NEARBY,RECORD,TRACK,CONTACTS,SEARCH,LOGIN,REPORT idea
 ```
 
 ## Built
@@ -63,6 +63,10 @@ flowchart LR
 | Meeting point | One lift, run, restaurant or spot on the map and a time, shown to the whole group and as a flag. Mates with the app open get an alert. Gone 30 minutes after |
 | Piste map look | White slopes, lavender shadows, fir trees, orange lifts, yellow ski routes and names, at every resort |
 | 3D view | The mountain from the valley side, like the big board at the lifts. Drag, pinch, twist, tap a run. Draws only when something moves. Not tried on a real phone |
+| Day summary | Metres down, runs and time when I press Stop. Lifts, the walk home and long gaps don't count. Tested with pretend GPS |
+| Vertical leaderboard | Per group: today, this week, season. Tap someone for their profile |
+| Routes | Drawn on the piste map on a profile. Mates only see a route if that person allows it, day by day. Starts at the first lift or run and ends at the last |
+| Post my day | Optional, from the summary. Numbers on the Feed, with a link to the route if it's shared |
 | Live map of mates | Replaces the chairlift on Home once you start your day. Shows roughly where everyone is, if they choose to share and are at the mountain. Tested with pretend GPS |
 | Who's riding | Mates who have started their day move on the chairlift and top the list. The rest are faded |
 | Conditions | Open lifts and runs, snow, avalanche risk for European resorts that report it. Weather everywhere |
@@ -72,7 +76,7 @@ flowchart LR
 | Run cards | Swipe open runs, each drawn in its colour or with a skier's photo, with big thumbs. Best voted for your level comes first |
 | Group feed | Posts with photos, likes and comments |
 | Profile and Delete my data | Edit your details, or wipe everything |
-| Start day | Tap your faded seat or Start day to take your seat. Runs a timer only: it doesn't record skiing yet |
+| Start day | Tap your faded seat or Start day to take your seat. Records while the app is open on screen |
 
 ## Being built
 | Feature | What it does |
@@ -82,10 +86,8 @@ flowchart LR
 ## Ideas, and what each one needs
 | Feature | Needs |
 |---|---|
-| Record vertical and runs | Starts with Start day, ends with Stop. Needs the iPhone app and testing on real snow |
+| Record with the phone in a pocket | iPhone app and testing on real snow. The prototype only records while it's open on screen |
 | Live track on the map | Recording. Me as a moving dot, my route behind me, mates around me |
-| Day summary | Recording |
-| Weekly leaderboard | Recording |
 | Buzz when a mate is close | iPhone app |
 | Meeting point alert with the phone in a pocket | iPhone app |
 | Find contacts | iPhone app and verified phone numbers |

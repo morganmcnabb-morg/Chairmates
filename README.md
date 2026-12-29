@@ -9,6 +9,8 @@ Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install 
 - `setup.html`, `setup.js`, `places.js` (mountains by country): sign-up. Name, username, birthday, home mountain and level, one per screen. The birthday stays on this device.
 - `lift.js`: draws the homepage chairlift, with your group on the chairs (sample friends until you have one).
 - `home.js`: the Home tab: the chairlift and your group. While your ski day runs, the chairlift is replaced by the group's live map.
+- `day.js`: records your ski day while the app is open, adds up the metres down when you stop, and saves it. The full track never leaves the device: only the totals, plus a route trimmed to the lifts and runs.
+- `days.js`: ski days and routes on profiles, and the group leaderboard.
 - `terrain.js`: paints the mountain like a European piste map: snow, shadows, trees, lakes, village and summit names. Heights come from Terrain Tiles (Tilezen, open data), woods and lakes from OpenStreetMap colours.
 - `tilt.js`: the 3D view: the same mountain from the side, with runs, trees, names, mates and the meeting flag. Draws only when something moves, to save battery.
 - `mates.js`: that map, also used on the group page.
@@ -25,7 +27,7 @@ Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install 
 - `maps/`: 4,145 resort maps in 70 countries, from OpenSkiData / OpenSkiMap.org and OpenStreetMap (ODbL, credit required, see `maps/README.md`). Verbier and St. Anton were drawn by hand.
 - `tools/`: `maps.py` rebuilds the maps. `names.py` checks that two scripts on one page don't use the same name, which leaves the page blank: run it before every push.
 - `server/`: the shared copy of each resort's lifts and weather, as set up in Supabase. After rebuilding the maps, push, then run `load-resorts.sql`.
-- `profile.html`, `profile.js`: your profile (with a photo, shrunk to 256 px and seen only by your groups), or a friend's with `?who=Noor`. Your own shows no ski days until recording exists. **Delete my data** wipes the account and this device's copy.
+- `profile.html`, `profile.js`: your profile (with a photo, shrunk to 256 px and seen only by your groups), or a friend's with `?who=Noor`. A mate's is `?id=`, and only opens if you share a group.
 - `crew.html`: the first screen after sign-up. Create a group, or join one by pasting its link.
 - `group-new.html`, `group.html`, `join.html`: real groups, stored in the database. Name one, share its link, friends join with their name.
 - `cloud.js`: the Supabase database (guest sign-in, people, groups, invite links). Its key is public by design; the database rules protect the data.

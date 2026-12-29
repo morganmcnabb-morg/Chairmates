@@ -12,7 +12,8 @@ async function shrink(file) {
 
 // profile.html is you. profile.html?who=Noor is a friend (sample people for now).
 (() => {
-  const who = new URLSearchParams(location.search).get("who");
+  const asked = new URLSearchParams(location.search), who = asked.get("who");
+  if (/^[0-9a-f-]{36}$/.test(asked.get("id") || "")) return matePage(asked.get("id"));
   const mine = !who, person = mine ? me() : PEOPLE[who];
   const page = document.getElementById("profile");
 
@@ -24,7 +25,7 @@ async function shrink(file) {
 
   const name = mine ? person.name : who;
   document.title = `${name} · Chairmates`;
-  const days = mine ? [] : DAYS.filter(d => d.who === who); // nothing records your own days yet
+  const days = mine ? [] : DAYS.filter(d => d.who === who);
   const down = days.reduce((sum, d) => sum + totals(d, RESORTS[d.resort]).down, 0);
   const runs = days.reduce((sum, d) => sum + d.runs.length, 0);
   const listed = person.country && person.country !== "Somewhere else";
@@ -86,7 +87,7 @@ async function shrink(file) {
     // Wipes the account from the database, then everything on this device.
     const wipe = el("button", { type: "button", className: "quiet danger" }, "Delete my data"), told = el("p", { className: "oops", role: "alert" });
     wipe.onclick = async () => {
-      if (!confirm("Delete your account and everything in it? Your profile, photos, posts, comments, votes and location are wiped. Groups you own pass to another member. This can't be undone.")) return;
+      if (!confirm("Delete your account and everything in it? Your profile, photos, posts, comments, votes, ski days and location are wiped. Groups you own pass to another member. This can't be undone.")) return;
       wipe.disabled = true;
       told.textContent = "";
       try {
@@ -104,6 +105,13 @@ async function shrink(file) {
     };
     page.append(wipe, told);
   }
+  if (mine) {
+    const list = el("div");
+    page.querySelector(".sums").after(list);
+    list.append(el("p", { className: "empty" }, "Your first ski day will appear here."));
+    session().then(s => s && showDays(s.user.id, true, page.querySelector(".sums"), list)).catch(() => {});
+    return;
+  }
   page.append(...(days.length ? days.map(card)
-    : [el("p", { className: "empty" }, mine ? "Your first ski day will appear here." : `${name} hasn't shared a ski day yet.`)]));
+    : [el("p", { className: "empty" }, `${name} hasn't shared a ski day yet.`)]));
 })();
