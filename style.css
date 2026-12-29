@@ -420,3 +420,7 @@ button:disabled { opacity:.6; }
 .board div:not(.face) { flex:1; min-width:0; } .board b { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .board div span { color:var(--soft); font-size:14px; } .board strong { flex:none; font-size:18px; font-weight:600; font-variant-numeric:tabular-nums; }
 .outing { padding:24px 0 12px; border-top:1px solid var(--line); margin-top:20px; } .outing h2 { margin:0; font-size:19px; } .outing .why { margin:2px 0 0; } .outing .resort { margin-top:8px; }
 a.photo { display:inline-flex; align-items:center; min-height:44px; }
+/* Maps are cards, in line with everything around them */
+.resort:not(.full), .map-slot:empty { margin-left:0; margin-right:0; }
+.resort:not(.full) .stage, .map-slot:empty { overflow:hidden; border-radius:18px; isolation:isolate; }
+[data-page=group] .group-map .resort:not(.full) .terrain, [data-page=group] .map-slot:empty { height:clamp(260px,46vh,440px); }

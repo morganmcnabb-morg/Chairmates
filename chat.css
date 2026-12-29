@@ -27,3 +27,5 @@
 .chat-row p { margin:0; color:var(--soft); font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .unread { flex:none; min-width:26px; height:26px; padding:0 8px; border-radius:13px; display:grid; place-items:center; background:var(--go); color:#fff; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; }
 .group-map .resort:not(.full) { margin-top:20px; }
+/* Chat itself is a slim row across the page; the meeting point keeps its full size */
+a.chat-row { gap:10px; min-height:48px; padding:6px 16px; } a.chat-row svg { width:21px; height:21px; } a.chat-row b { flex:1; font-size:16px; }

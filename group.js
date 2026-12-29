@@ -96,21 +96,21 @@
   }
 })();
 
-// The way into the group's chat, with the last message and how many you haven't read.
+// The way into the group's chat: a slim row with how many messages you haven't read.
 function chatRow(group) {
   const line = el("p"), unread = el("span", { className: "unread", hidden: true }), row = el("a", { className: "chat-row", href: "chat.html" });
   row.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#bd3b2b" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.500h16a1.500 1.500 0 0 1 1.500 1.500v8.500A1.500 1.500 0 0 1 20 17h-8.500L7 20.800V17H4a1.500 1.500 0 0 1-1.500-1.500V7A1.500 1.500 0 0 1 4 5.500Z"/></svg>';
-  row.append(el("div", {}, el("b", {}, "Chat"), line), unread);
-  const show = (last, count) => {
+  row.append(el("b", {}, "Chat"), line, unread);
+  const show = count => {
     const waiting = outbox().filter(m => m.g === group.id).at(-1);
-    line.textContent = waiting ? `Waiting to send: ${waiting.body}` : last ? `${last.mine ? "You" : last.who}: ${last.body}` : "Say hi to your group";
+    line.textContent = waiting ? "Waiting to send" : "";
     unread.hidden = !count;
     unread.textContent = count > 99 ? "99+" : count;
     unread.setAttribute("aria-label", `${count} unread`);
   };
-  let last = keptChat(group.id).messages.at(-1), count = 0;
-  show(last, count);
-  const look = async () => { ({ last, unread: count } = check(await cloud.rpc("chat_peek", { g: group.id, seen: keptChat(group.id).seen }))); show(last, count); };
-  addEventListener("outbox", () => show(last, count));
+  let count = 0;
+  show(count);
+  const look = async () => { ({ unread: count } = check(await cloud.rpc("chat_peek", { g: group.id, seen: keptChat(group.id).seen }))); show(count); };
+  addEventListener("outbox", () => show(count));
   return { row, look };
 }

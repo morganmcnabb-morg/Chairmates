@@ -7,7 +7,7 @@ function liveMap(group, members, under, user, meet, changed = () => {}) {
     const on = sharing()?.id === group.id;
     share.textContent = "Show me on the map";
     share.hidden = on; // the bar at the bottom has Stop
-    note.textContent = on ? awayFrom ? `You're not at ${awayFrom} yet. ${group.name} will see you once you're there.` : `${group.name} sees roughly where you are until you stop, or stop your day.` : `Off. Only ${group.name} would see you, roughly, while your day is running.`;
+    note.textContent = on ? awayFrom ? `You're not at ${awayFrom} yet. ${group.name} will see you once you're there.` : `${group.name} sees roughly where you are until you stop, or stop your day.` : skiing() ? `Only ${group.name} will see you, and only roughly.` : "Start your day to see your mates on the map";
   };
   share.onclick = async () => {
     share.disabled = true;
@@ -20,6 +20,7 @@ function liveMap(group, members, under, user, meet, changed = () => {}) {
     share.disabled = false;
   };
   addEventListener("sharing", showShare);
+  addEventListener("ski-day", showShare);
   showShare();
   let view, framed = false;
   const pins = new Map();
