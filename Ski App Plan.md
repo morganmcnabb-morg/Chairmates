@@ -100,6 +100,7 @@ Payments left out on purpose.
 ## Still to do
 - [ ] Update to macOS 27.3.1 (Xcode 27.3 needs 26.6 or later), then install Xcode
 - [ ] Before launch: fetch restaurants through our own server, because the free lookup service isn't meant for lots of users
+- Maps look like a European piste map, drawn from real terrain. Never copy a resort's own artwork.
 - [ ] Before launch: a paid map background (OpenStreetMap's free one forbids offline use and can be blocked) and a commercial weather plan
 - [ ] Show the feed to a few skiing friends and ask which number they look at
 - [ ] Pick the test resort

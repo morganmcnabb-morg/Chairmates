@@ -9,6 +9,7 @@ Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install 
 - `setup.html`, `setup.js`, `places.js` (mountains by country): sign-up. Name, username, birthday, home mountain and level, one per screen. The birthday stays on this device.
 - `lift.js`: draws the homepage chairlift, with your group on the chairs (sample friends until you have one).
 - `home.js`: the Home tab: the chairlift and your group. While your ski day runs, the chairlift is replaced by the group's live map.
+- `terrain.js`: paints the mountain like a European piste map: snow, shadows, trees, lakes, village and summit names. Heights come from Terrain Tiles (Tilezen, open data), woods and lakes from OpenStreetMap colours.
 - `mates.js`: that map, also used on the group page.
 - `mountain.html`: the Mountain tab, built by `conditions.js` and `runs.js` (the run cards you swipe).
 - `meet.js`: your group's meeting point: a lift, run, restaurant (from OpenStreetMap's Overpass service) or a spot on the map. Mates with the app open get an alert. One at a time, seen only by the group, gone 30 minutes after the time.

@@ -64,7 +64,6 @@
       }), ...(members.length > fit ? [el("span", { className: "face rest" }, `+${members.length - fit}`)] : []), invite, count);
       members.forEach(m => shown.add(m.person_id));
       count.textContent = members.length > 8 ? `${members.length} people` : "8 seats"; // a chairlift's worth; bigger groups still work
-      told.textContent = members.length === 1 ? "Tap + to copy your link and invite someone." : "";
       under.clear();
       people.replaceChildren(...members.map(personRow));
     };

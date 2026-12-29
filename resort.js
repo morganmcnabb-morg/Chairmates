@@ -44,7 +44,7 @@ async function direct(place, spots) {
 }
 
 // Grades are signed differently around the world: a blue is easy in Europe and medium in North America.
-const LOOKS = { green: "#1d8a4e", blue: "#1766c2", red: "#cf2435", black: "#14181a", double: "#14181a", route: "#b86a00", free: "#8a5a9e", none: "#5d7079", shut: "#93a1a8" };
+const LOOKS = { green: "#1d8a4e", blue: "#1766c2", red: "#cf2435", black: "#14181a", double: "#14181a", route: "#f0c400", free: "#8a5a9e", none: "#5d7079", shut: "#93a1a8" };
 const SIGNS = {
   europe: { novice: ["green", "Beginner"], easy: ["blue", "Easy"], intermediate: ["red", "Intermediate"], difficult: ["black", "Difficult"], expert: ["double", "Expert"] },
   north_america: { novice: ["green", "Beginner"], easy: ["green", "Easy"], intermediate: ["blue", "Intermediate"], difficult: ["black", "Difficult"], expert: ["double", "Expert"] },
@@ -54,7 +54,7 @@ const ORDER = ["novice", "easy", "intermediate", "difficult", "expert", "ski_rou
 const signOf = (grade, signs) => ({ ski_route: ["route", "Ski route"], freeride: ["free", "Off-piste"] }[grade] || (SIGNS[signs] || SIGNS.europe)[grade] || ["none", "Ungraded"]);
 // The dot, the word and the line colour for a run.
 const gradeOf = run => { const [dot, word] = signOf(run.difficulty, run.signs); return [dot, word, LOOKS[dot]]; };
-const SHUT = LOOKS.shut;
+const SHUT = LOOKS.shut, LIFT = "#c2571a";
 const isOpen = x => x.status === "open";
 const isShut = x => x.status === "closed" || x.status === "preparation";
 const STATUS = { open: "Open", closed: "Closed", preparation: "Being prepared" };
@@ -162,7 +162,8 @@ async function loadOnce(mountain, country) {
 }
 
 // The map. Tap a run to call onRun. On a phone two fingers move the small map; full screen moves with one.
-function resortMap({ mountain, at, shapes, lifts, runs, live }, onRun, card) {
+function resortMap(resort, onRun, card) {
+  const { mountain, at, shapes, lifts, runs, live } = resort;
   const place = el("div", { className: "terrain", role: "region", "aria-label": `Map of ${mountain}` });
   const grow = el("button", { type: "button", className: "grow" }, "Full screen");
   const box = el("div", { className: "resort" }, el("div", { className: "stage" }, place, grow), ...(card ? [card] : []));
@@ -171,7 +172,7 @@ function resortMap({ mountain, at, shapes, lifts, runs, live }, onRun, card) {
   // Open: solid colour. Closed: grey dashes. Unknown at a resort that does report: pale colour.
   const paint = run => (lines.get(run.id) || []).forEach(l => {
     const [dot, , colour] = gradeOf(run), picked = chosen === run.id;
-    l.setStyle({ color: isShut(run) ? SHUT : colour, weight: (picked ? 7 : 3) + (dot === "double" ? 1.5 : 0), opacity: picked ? 1 : chosen ? .45 : live && !STATUS[run.status] ? .5 : 1, dashArray: isShut(run) ? "3 6" : null });
+    l.setStyle({ color: isShut(run) ? SHUT : colour, weight: (picked ? 7 : 3.5) + (dot === "double" ? 1.5 : 0), opacity: picked ? 1 : chosen ? .45 : live && !STATUS[run.status] ? .5 : 1, dashArray: isShut(run) ? "3 6" : null });
     if (picked) l.bringToFront();
   });
   const choose = (run, move) => {
@@ -196,19 +197,24 @@ function resortMap({ mountain, at, shapes, lifts, runs, live }, onRun, card) {
   const start = () => {
     map = L.map(place, { renderer: L.canvas({ tolerance: 9 }), scrollWheelZoom: false, zoomSnap: .25, dragging: !touch });
     map.attributionControl.setPrefix(false);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: `© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>${shapes ? ', <a href="https://openskimap.org">OpenSkiMap.org</a>, <a href="https://skimap.org">Skimap.org</a>' : ""}` }).addTo(map);
-    if (!shapes) return map.setView(at, 13);
+    snowMap(shapes).addTo(map);
+    if (!shapes) { map.setView(at, 13); return nameMap(map, resort); }
     const all = L.featureGroup().addTo(map);
-    const plain = { interactive: false, weight: 2, opacity: .45 };
-    shapes.plainLifts.forEach(p => L.polyline(p, { ...plain, color: "#4d626c", weight: 1.5 }).addTo(all));
+    const plain = { interactive: false, weight: 2.5, opacity: .55 };
+    shapes.plainLifts.forEach(p => L.polyline(p, { ...plain, color: LIFT, weight: 1.5 }).addTo(all));
     shapes.plainRuns.forEach(([dot, p]) => L.polyline(p, { ...plain, color: LOOKS[dot] }).addTo(all));
-    lifts.forEach(lift => (shapes.lifts[lift.id] || []).forEach(p => L.polyline(p, { color: isShut(lift) ? SHUT : "#4d626c", weight: 1.5, dashArray: isShut(lift) ? "2 5" : null })
+    // A white edge under every run, so the colours stand out on snow, trees and shadow.
+    runs.forEach(run => (shapes.runs[run.id] || []).forEach(p => L.polyline(p, { interactive: false, color: gradeOf(run)[0] === "route" ? "#8a7a3a" : "#fff", weight: gradeOf(run)[0] === "route" ? 5 : 7, opacity: .9 }).addTo(all)));
+    lifts.forEach(lift => (shapes.lifts[lift.id] || []).forEach(p => L.polyline(p, { color: isShut(lift) ? SHUT : LIFT, weight: 2, dashArray: isShut(lift) ? "2 5" : null })
       .bindTooltip(el("span", {}, `${lift.name}: ${statusOf(lift).toLowerCase()}`), { sticky: true }).addTo(all)));
     // Open runs go on top, so they stay visible where runs share a line.
     [...runs].sort((a, b) => isOpen(a) - isOpen(b)).forEach(run => lines.set(run.id, (shapes.runs[run.id] || []).map(p => L.polyline(p, {}).bindTooltip(el("span", {}, run.name), { sticky: true })
       .on("click", e => { e.target.closeTooltip(); onRun(nearest(e.layerPoint, run)); }).addTo(all))));
+    // A station at each end of a lift.
+    lifts.forEach(lift => (shapes.lifts[lift.id] || []).forEach(p => [p[0], p.at(-1)].forEach(end => L.circleMarker(end, { interactive: false, radius: 3, weight: 1, color: "#fff", fillColor: isShut(lift) ? SHUT : LIFT, fillOpacity: 1 }).addTo(all))));
     runs.forEach(paint);
     map.fitBounds(all.getBounds(), { padding: [8, 8] });
+    nameMap(map, resort);
   };
   const drawn = runs.filter(r => shapes?.runs[r.id]), seen = new Map();
   ORDER.forEach(grade => drawn.filter(r => r.difficulty === grade).slice(0, 1).forEach(r => { const [dot, word] = gradeOf(r); seen.set(dot, word); }));
