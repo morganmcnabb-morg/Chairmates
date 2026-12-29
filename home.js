@@ -31,7 +31,7 @@ function draw() {
 draw();
 addEventListener("ski-day", () => {
   draw();
-  if (skiing() && !matchMedia("(prefers-reduced-motion: reduce)").matches) box.querySelector('[aria-label="Your profile"] .icon')?.animate([{ opacity: .4 }, { opacity: 1 }], 600);
+  if (skiing() && !matchMedia("(prefers-reduced-motion: reduce)").matches) box.querySelector('[aria-label="Your profile"] .icon')?.animate([{ opacity: .4, transform: "translateY(-16px)" }, { opacity: 1, transform: "translateY(3px)", offset: .7 }, { opacity: 1, transform: "none" }], 600);
 });
 if (mine.id) (async () => {
   try {

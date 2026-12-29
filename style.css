@@ -150,7 +150,15 @@ nav a[aria-current] { background:none; font-weight:600; }
 .lift-scene a:focus-visible { outline:3px solid var(--blue); border-radius:10px; }
 .sway { animation:sway 5s ease-in-out infinite alternate; }
 @keyframes sway { from { transform:rotate(-1.3deg); } to { transform:rotate(1.3deg); } }
-@media (prefers-reduced-motion:reduce) { .sway { animation:none; } }
+/* Riders: feet dangle, heads look around now and then */
+.foot, .head { transform-box:fill-box; transform-origin:50% 0; }
+.head { transform-origin:50% 100%; }
+.riding .foot { animation:dangle 2.1s ease-in-out var(--late) infinite alternate; }
+.riding .other { animation-delay:calc(var(--late) - .25s); }
+.riding .head { animation:look 7s ease-in-out var(--late) infinite; }
+@keyframes dangle { from { transform:rotate(-5deg); } to { transform:rotate(6deg); } }
+@keyframes look { 0%, 30%, 100% { transform:none; } 38%, 52% { transform:rotate(-9deg); } 62%, 76% { transform:rotate(8deg); } 86% { transform:translateY(-2px); } }
+@media (prefers-reduced-motion:reduce) { .sway, .riding .foot, .riding .head { animation:none; } }
 /* Homepage sections under the chairlift */
 .part { margin-top:36px; }
 .part-top { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:44px; margin-bottom:4px; }

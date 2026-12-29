@@ -9,6 +9,7 @@ const lift = (() => {
   const TINTS = ["#0b6e69", "#8a3b12", "#5a3d8a", "#334455"];
   const short = name => { const first = name.trim().split(/\s+/)[0]; return first.length > 8 ? `${first.slice(0, 7)}…` : first; };
 
+  let beat = 0;
   // One seat, drawn around x. rider: { name, href, tint, photo } or { add, href } or nothing.
   function seat(x, rider) {
     if (!rider) return s("g");
@@ -21,17 +22,18 @@ const lift = (() => {
     }
     // An icon, not a person: a round face, one solid seated shape in one colour, and skis or a board under the feet.
     const line = (d, stroke, width) => s("path", { d, stroke, fill: "none", "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round" });
-    const ride = rider.ride === "snowboard" ? [line(`M${x - 20} 135Q${x - 17} 139 ${x - 12} 139H${x + 12}Q${x + 17} 139 ${x + 20} 135`, "#14262e", 6)]
-      : [[-3, 143], [5, 135]].map(([k, y]) => line(`M${x + k - 18} ${y + 3}L${x + k + 13} ${y - 3}Q${x + k + 17} ${y - 4} ${x + k + 18} ${y - 8}`, "#14262e", 3.8));
-    // Faded until the ride starts.
-    const icon = s("g", { class: "icon", opacity: rider.start ? .4 : 1 });
+    const fill = rider.tint, leg = (left, low) => s("rect", { x: x + left, y: 112, width: 10, height: low - 112, rx: 5, fill });
+    const ski = (k, y) => line(`M${x + k - 18} ${y + 3}L${x + k + 13} ${y - 3}Q${x + k + 17} ${y - 4} ${x + k + 18} ${y - 8}`, "#14262e", 3.8);
+    // Each foot dangles with its own ski; on a board both feet move together.
+    const feet = rider.ride === "snowboard" ? [s("g", { class: "foot" }, line(`M${x - 20} 141Q${x - 17} 145 ${x - 12} 145H${x + 12}Q${x + 17} 145 ${x + 20} 141`, "#14262e", 6), leg(-11.5, 142), leg(1.5, 142))]
+      : [s("g", { class: "foot" }, ski(-3, 143), leg(-11.5, 142)), s("g", { class: "foot other" }, ski(5, 135), leg(1.5, 136))];
+    const head = s("g", { class: "head" }, s("circle", { cx: x, cy: 62, r: 20.5, fill: "#dbe8ef" }), s("circle", { cx: x, cy: 62, r: 18, fill }),
+      rider.photo ? s("image", { href: rider.photo, x: x - 18, y: 44, width: 36, height: 36, "clip-path": "url(#round)", preserveAspectRatio: "xMidYMid slice" })
+        : s("text", { class: "initial", x, y: 68 }, [...(rider.initial || rider.name)][0].toUpperCase()));
+    // Faded and still until the ride starts. Everyone moves in their own time.
+    const icon = s("g", { class: rider.start ? "icon" : "icon riding", opacity: rider.start ? .4 : 1, style: `--late:${-(beat++ * 1.3)}s` }, ...feet,
+      s("path", { d: `M${x} 83C${x + 9} 84 ${x + 14} 90 ${x + 14} 98V116Q${x + 14} 123 ${x + 7} 123H${x - 7}Q${x - 14} 123 ${x - 14} 116V98C${x - 14} 90 ${x - 9} 84 ${x} 84Z`, fill }), head);
     a.append(icon, label);
-    icon.append(
-      ...ride,
-      s("path", { d: `M${x} 83C${x + 9} 84 ${x + 14} 90 ${x + 14} 98V116Q${x + 14} 121 ${x + 11.5} 123V132Q${x + 11.5} 136 ${x + 6.5} 136Q${x + 1.5} 136 ${x + 1.5} 132V125H${x - 1.5}V138Q${x - 1.5} 142 ${x - 6.5} 142Q${x - 11.5} 142 ${x - 11.5} 138V123Q${x - 14} 121 ${x - 14} 116V98C${x - 14} 90 ${x - 9} 84 ${x} 84Z`, fill: rider.tint }),
-      s("circle", { cx: x, cy: 62, r: 20.5, fill: "#dbe8ef" }), s("circle", { cx: x, cy: 62, r: 18, fill: rider.tint }));
-    icon.append(rider.photo ? s("image", { href: rider.photo, x: x - 18, y: 44, width: 36, height: 36, "clip-path": "url(#round)", preserveAspectRatio: "xMidYMid slice" })
-      : s("text", { class: "initial", x, y: 68 }, [...(rider.initial || rider.name)][0].toUpperCase()));
     return a;
   }
   // A chair hanging from the cable at 0,0. Riders sit in front of the seat, behind the safety bar.
@@ -46,6 +48,7 @@ const lift = (() => {
 
   // you, others: riders. Before you start your day, your own seat is empty. invite: where the free seat goes.
   return (you, others, invite) => {
+    beat = 0;
     const seats = others.slice(0, 4).map((r, i) => ({ tint: TINTS[i], ...r }));
     const more = others.length - 3;
     if (others.length > 4) seats[3] = { add: `${more} more`, label: `See ${more} more people`, href: "group.html" };
