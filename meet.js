@@ -25,13 +25,35 @@ function meetAlert(m, see) {
   navigator.vibrate?.([200, 100, 200]);
 }
 
+// The little picture on the meeting point.
+function scene(kind) {
+  const things = {
+    chalet: '<g class="smoke" fill="#fff"><circle cx="124" cy="22" r="4"/><circle cx="129" cy="13" r="5.500"/><circle cx="137" cy="4" r="7"/></g><path d="M118 27h11v22h-11z" fill="#8a5a3c"/><path d="M116 24h15v5h-15z" fill="#fff"/><path d="M62 57h74v38H62z" fill="#8a5a3c"/><path d="M62 68h74M62 80h74" stroke="#744a30" stroke-width="1.500"/><path d="M68 58 99 34l31 24z" fill="#9c6847"/><path d="M50 62 99 23l49 39-6 7-43-34-43 34z" fill="#fff"/><path d="M71 68h17v14H71zM110 68h17v14h-17z" fill="#ffd98a"/><path d="M79.500 68v14M118.500 68v14" stroke="#5f3a24" stroke-width="2"/><path d="M92 71h14v24H92z" fill="#2c5871"/><path d="M99 47c-2-3-6-1-5 2 .5 2 3 4 5 5 2-1 4.500-3 5-5 1-3-3-5-5-2z" fill="#bd3b2b"/>',
+    chair: '<path d="M0 31 170 5" stroke="#fff" stroke-width="3"/><g class="swing"><path d="M96 16v28" stroke="#fff" stroke-width="4"/><path d="M89 14h14v6H89z" fill="#fff"/><path d="M66 78V52q0-8 8-8h44q8 0 8 8v26z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M66 62h60v16H66z" fill="#2c5871" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>',
+    skis: '<g stroke-linecap="round" fill="none"><path d="M88 98 84 26q-1-8-6-10" stroke="#2c5871" stroke-width="9"/><path d="m108 98 4-72q1-8 6-10" stroke="#2c5871" stroke-width="9"/><path d="M87 66h.1M110 66h.1" stroke="#ffd98a" stroke-width="13"/><path d="M66 98 72 38M132 98l-6-60" stroke="#fff" stroke-width="3"/><path d="m72.500 38-.8 8M126 38l.8 8" stroke="#14262e" stroke-width="6"/></g>',
+  };
+  return `<svg viewBox="0 0 170 112" aria-hidden="true"><path d="M20 112 62 62l16 14 30-34 62 60v10z" fill="#cf5a4a"/>${things[kind]}<path d="M0 112q38-26 86-20t84-10v30z" fill="#fff"/></svg>`;
+}
+
 function meetUp(group) {
   const kept = () => { try { const k = JSON.parse(localStorage.getItem(MEET)); return k?.g === group.id ? k.meet : null; } catch { return null; } };
   const keep = m => { try { m ? localStorage.setItem(MEET, JSON.stringify({ g: group.id, meet: m })) : localStorage.removeItem(MEET); } catch {} };
   let meet = kept(), resort, map, pin, chosen, places = [], fed, picking = false;
-  const big = el("b"), line = el("p"), row = el("button", { type: "button", className: "chat-row meet-row" });
+  const big = el("b"), at = el("strong"), line = el("p"), row = el("button", { type: "button", className: "chat-row meet-row" });
   row.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#bd3b2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21.500V3M6 4h12.500l-3 4 3 4H6"/></svg>';
-  row.append(el("div", {}, big, line));
+  row.append(el("div", {}, big, at, line));
+  const art = el("span", { className: "scene" });
+  row.append(art);
+  // A chalet for restaurants and anywhere else, a chair for lifts, skis for runs.
+  const drawArt = async () => {
+    const end = / *, (top|bottom)$/, name = meet.place.replace(end, "");
+    let kind = "chalet";
+    if (end.test(meet.place)) {
+      const r = resort || await loadResort(me().mountain).catch(() => null);
+      kind = r?.runs.some(x => x.name.slice(0, 60) === name) && !r.lifts.some(x => x.name.slice(0, 60) === name) ? "skis" : "chair";
+    }
+    if (art.dataset.kind !== kind) { art.dataset.kind = kind; art.innerHTML = scene(kind); }
+  };
 
   const where = el("input", { type: "text", maxLength: 60, placeholder: "Lift, run or restaurant", autocomplete: "off", spellcheck: false, "aria-label": "Where to meet" });
   const found = el("ul", { className: "plain found" }), when = el("input", { type: "time", required: true, "aria-label": "When to meet" });
@@ -48,10 +70,12 @@ function meetUp(group) {
   const draw = () => {
     if (meet && Date.now() - new Date(meet.at) > 30 * 60e3) { meet = null; keep(null); }
     row.classList.toggle("set", !!meet);
-    if (!meet) { big.textContent = "Meeting point"; line.textContent = "Pick a place and a time"; }
+    if (!meet) { big.textContent = "Meeting point"; at.textContent = ""; line.textContent = "Pick a place and a time"; }
     else {
       const other = new Date(meet.at).toDateString() !== new Date().toDateString();
-      big.textContent = `${clock(meet.at)} · ${meet.place}`;
+      big.textContent = clock(meet.at);
+      at.textContent = meet.place === "Spot on the map" ? "Meet at the spot on the map" : /^By /.test(meet.place) ? `Meet by ${meet.place.slice(3)}` : `Meet at ${meet.place}`;
+      drawArt();
       line.textContent = [other && "Tomorrow", left(meet.at), meet.mountain !== me().mountain && meet.mountain !== "-" && meet.mountain, meet.mine ? "set by you" : `set by ${meet.who}`].filter(Boolean).join(" · ");
     }
     drop.hidden = !meet;
