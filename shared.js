@@ -19,7 +19,9 @@ const face = (name, i = 0, photo) => {
   return f;
 };
 const keepGroup = group => { try { group ? localStorage.setItem("chairmates-group", JSON.stringify(group)) : localStorage.removeItem("chairmates-group"); } catch {} };
-const skiing = () => { try { return !!Number(sessionStorage.getItem("ski-began")); } catch { return false; } };
+// Your ski day. Runs until you stop it, or 10 hours, even if the app is closed in between.
+const dayBegan = () => { try { const t = Number(localStorage.getItem("ski-began")); return Date.now() - t < 10 * 3600e3 ? t : 0; } catch { return 0; } };
+const skiing = () => !!dayBegan();
 // Links to a friend's profile, and the round button that opens your own.
 const friendLink = name => el("a", { className: "friend", href: `profile.html?who=${encodeURIComponent(name)}` }, name);
 const meLink = () => {
@@ -41,21 +43,20 @@ const metres = n => n.toLocaleString("en-GB");
     return a;
   };
   const go = el("button", { type: "button", className: "go" }, "Start day");
-  let began = 0;
-  try { began = Number(sessionStorage.getItem("ski-began")) || 0; } catch {}
+  let began = dayBegan();
   const show = () => {
     const s = Math.floor((Date.now() - began) / 1000);
-    go.textContent = began ? `Stop · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "Start day";
+    go.textContent = began ? `Stop · ${s < 3600 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : `${Math.floor(s / 3600)} h ${Math.floor(s / 60) % 60}`}` : "Start day";
     go.classList.toggle("on", !!began);
   };
   go.onclick = () => {
     began = began ? 0 : Date.now();
-    try { sessionStorage.setItem("ski-began", began); } catch {}
+    try { localStorage.setItem("ski-began", began); } catch {}
     show();
     dispatchEvent(new Event("ski-day")); // the homepage chairlift seats you
   };
   show();
-  setInterval(() => began && show(), 1000);
+  setInterval(() => { if (!began) return; if (!skiing()) return go.click(); show(); }, 1000);
   document.body.append(el("nav", {}, tab("home", "index.html", "Home"), tab("mountain", "mountain.html", "Mountain"), tab("feed", "feed.html", "Feed"), go));
 })();
 

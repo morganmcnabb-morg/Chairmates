@@ -8,11 +8,12 @@ Prototype. Open `index.html` (homepage) or `feed.html` in a browser. No install 
 - `welcome.html`: shown on the first visit only. Open it directly to see it again.
 - `setup.html`, `setup.js`, `places.js` (mountains by country): sign-up. Name, username, birthday, home mountain and level, one per screen. The birthday stays on this device.
 - `lift.js`: draws the homepage chairlift, with your group on the chairs (sample friends until you have one).
-- `home.js`: the Home tab: the chairlift and your group.
+- `home.js`: the Home tab: the chairlift and your group. While your ski day runs, the chairlift is replaced by the group's live map.
+- `mates.js`: that map, also used on the group page.
 - `mountain.html`: the Mountain tab, built by `conditions.js` and `runs.js` (the run cards you swipe).
-- `meet.js`: your group's meeting point. One at a time, seen only by the group, gone 30 minutes after the time.
+- `meet.js`: your group's meeting point: a lift, run, restaurant (from OpenStreetMap's Overpass service) or a spot on the map. Mates with the app open get an alert. One at a time, seen only by the group, gone 30 minutes after the time.
 - `conditions.js`: lifts, runs, snow, weather, map, votes and comments for your home mountain (the Mountain tab), built from `resort.js` (live data and the map), `talk.js` (votes, comments and photos on a run) and `photo.js` (shrinks a photo and strips its location).
-- `where.js`: live location. Off until you share, one group only, only while your ski day runs and Chairmates is open. Keeps your latest position only, gone after 15 minutes.
+- `where.js`: live location. Off until you share, one group only, only while your ski day runs and Chairmates is open. Keeps your latest position only, rounded to about 100 metres, gone after 15 minutes. Nothing is sent until you're at the mountain. Also tells your groups that you're riding today.
 - `feed.js`: your group's shared posts, photos, likes and comments.
 - `chat.html`, `chat.js`, `chat.css`: your group's chat, seen only by its members.
 - `live.js`: tells an open page when something in your group changes, so it doesn't keep asking. Also keeps unsent messages on the device and sends them once there's signal. The database's announcements never contain messages, places or names.

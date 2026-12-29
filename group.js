@@ -92,7 +92,9 @@
       copy, said, el("a", { className: "quiet", href: link }, "See what friends see"),
       el("div", { className: "folds" }, ...others, el("a", { className: "row", href: "crew.html?more" }, el("span", {}, "Create or join another group"), el("span", { className: "arrow" }))));
     live.start();
-    listen(group.id, { members: checkMembers, spots: live.look, chat: chat.look, unsaid: chat.look, meet: meet.look });
+    live.again();
+    addEventListener("told-day", () => { live.look().catch(() => {}); live.again(); });
+    listen(group.id, { members: checkMembers, spots: live.look, chat: chat.look, unsaid: chat.look, meet: meet.look, riding: live.look });
     chat.look().catch(() => {});
     meet.look().catch(() => {});
     if (!mine) {
@@ -127,62 +129,4 @@ function chatRow(group) {
   const look = async () => { ({ last, unread: count } = check(await cloud.rpc("chat_peek", { g: group.id, seen: keptChat(group.id).seen }))); show(last, count); };
   addEventListener("outbox", () => show(last, count));
   return { row, look };
-}
-
-// The resort map with your mates on it. Without anyone sharing it's still a map you can move and tap.
-function liveMap(group, members, under, user, meet) {
-  const share = el("button", { type: "button", className: "wide" }), note = el("p", { className: "said", role: "status" }), slot = el("div");
-  const box = el("section", { className: "group-map" }, slot, share, note);
-  const showShare = () => {
-    const on = sharing()?.id === group.id;
-    share.textContent = on ? "Stop sharing" : "Share my location";
-    share.classList.toggle("off", on);
-    note.textContent = on ? "Your group sees where you are until you stop, or stop your day." : "Off. Only this group would see you, while your day is running.";
-  };
-  share.onclick = async () => {
-    share.disabled = true;
-    try { await (sharing()?.id === group.id ? stopSharing() : startSharing({ id: group.id, name: group.name })); await look(); }
-    catch (problem) { showShare(); note.textContent = problem?.code === 1 ? "Location is blocked. Allow it for Chairmates in your browser settings, then try again." : "Couldn't find your location. Go outside or try again. The map still works."; }
-    share.disabled = false;
-  };
-  addEventListener("sharing", showShare);
-  showShare();
-  let view;
-  const pins = new Map();
-  const since = s => s < 45 ? "now" : `${Math.max(1, Math.round(s / 60))} min ago`;
-  async function look() {
-    const spots = check(await cloud.rpc("group_spots", { g: group.id })), found = new Map(spots.map(s => [s.id, s]));
-    members.forEach(({ person_id: id, people: p }, i) => {
-      const spot = found.get(id), row = under.get(id);
-      row.p.textContent = spot ? `${spot.place || "On the map"} · ${since(spot.age)}` : row.usual;
-      row.p.classList.toggle("open", !!spot);
-      if (!view) return;
-      if (!spot) { pins.get(id)?.remove(); pins.delete(id); return; }
-      if (!pins.has(id)) {
-        const pin = el("div", { className: "mate" }, face(p.name, i, p.photo), el("b", {}, id === user ? "You" : p.name.trim().split(" ")[0]));
-        pins.set(id, L.marker([spot.lat, spot.lon], { icon: L.divIcon({ html: pin, className: "", iconSize: [44, 44], iconAnchor: [22, 22] }), keyboard: false }).addTo(view.map));
-      }
-      const pin = pins.get(id).setLatLng([spot.lat, spot.lon]);
-      pin.setOpacity(spot.age > 120 ? .5 : 1);
-    });
-  }
-  async function start() {
-    const mountain = me().mountain;
-    try {
-      const resort = window.L && await loadResort(mountain);
-      if (!resort) slot.append(el("p", { className: "why" }, mountain ? `There's no map for ${mountain} yet.` : "Add your home mountain to see its map."));
-      else {
-        const talk = talkAbout(resort.id), { card, show } = runCard(resort, talk);
-        const choose = run => { view.choose(run, !!run); show(run); if (run) card.querySelector(".vote").after(meet.here(run)); };
-        view = resortMap(resort, choose, card);
-        card.addEventListener("done", () => choose(null));
-        slot.append(view.box, el("p", { className: "why hint-tap" }, resort.shapes ? "Tap a run for photos, conditions and votes." : `Runs aren't drawn on the ${mountain} map yet.`));
-        view.start();
-        meet.ready(resort, view.map);
-        talk.load().catch(() => {});
-      }
-    } catch { slot.append(el("p", { className: "why" }, "The map didn't load. Check your connection.")); }
-    await look().catch(() => {});
-  }
-  return { box, start, look };
 }

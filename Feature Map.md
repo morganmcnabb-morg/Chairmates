@@ -20,7 +20,7 @@ flowchart LR
   GROUP --> LIVE[Live map of mates]
   GROUP --> CHAT[Group chat]
   GROUP --> MEET[Meeting point]
-  MEET -.-> ALERT[Meeting point alert]
+  MEET -.-> ALERT[Alert in your pocket]
   CHAT --> OFFLINE[Send without signal]
   DAY --> LIVE
 
@@ -60,8 +60,9 @@ flowchart LR
 | Homepage chairlift | You in the first seat, your group beside you, a free seat to invite someone |
 | Groups | Create one, share one link, join, rename, leave or remove someone |
 | Group chat | Members-only messages inside the group |
-| Meeting point | One lift, run or place and a time, shown to the whole group and as a flag on the map. Gone 30 minutes after |
-| Live map of mates | Opt-in location for one group, only while your day runs. Tested with pretend GPS |
+| Meeting point | One lift, run, restaurant or spot on the map and a time, shown to the whole group and as a flag. Mates with the app open get an alert. Gone 30 minutes after |
+| Live map of mates | Replaces the chairlift on Home once you start your day. Shows roughly where everyone is, if they choose to share and are at the mountain. Tested with pretend GPS |
+| Who's riding | Mates who have started their day move on the chairlift and top the list. The rest are faded |
 | Conditions | Open lifts and runs, snow, avalanche risk for European resorts that report it. Weather everywhere |
 | Shared lift data | Each resort is read once an hour for everyone, so more users don't mean more requests |
 | Resort maps | 4,145 maps in 70 countries. Open or closed status is Europe only |
@@ -84,7 +85,7 @@ flowchart LR
 | Day summary | Recording |
 | Weekly leaderboard | Recording |
 | Buzz when a mate is close | iPhone app |
-| Meeting point alert | iPhone app |
+| Meeting point alert with the phone in a pocket | iPhone app |
 | Find contacts | iPhone app and verified phone numbers |
 | Search usernames | Nothing: can be built now |
 | Email or phone sign-in | Needed before inviting real friends |

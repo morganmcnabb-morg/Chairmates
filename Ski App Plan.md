@@ -51,6 +51,8 @@ Reddit blocks Claude, so this is 100 public App Store reviews from 10 countries,
 - Conditions data: LiftRadar for lifts and snow (about three times a day, Europe only), Open-Meteo for weather. Liftie was ruled out because it blocks apps. Ask LiftRadar, the resorts and Open-Meteo about terms before charging money.
 - 4,145 resorts have a drawn map, from open map data. Verbier and St. Anton are hand-drawn; nine of Verbier's 28 runs are listed but not drawn. Elsewhere about 57% of reported runs match a line on the map; the rest are listed. Bormio and The Lecht match badly, and small hills have few named runs.
 - A run with no live report says "Status unknown", never open or closed.
+- Home shows the chairlift until I start my day, then the group's live map with the meeting plan on top.
+- Locations are rough (about 100 metres), only while a day runs, only at the mountain, and only if that person chose to share. The choice is remembered for the next day until they press Stop.
 - Tabs: Home (chairlift and group), Mountain (run cards, map, snow, weather) and Feed.
 - One link for a whole group isn't unique: Slopes Trips does it too. The difference to aim for is quick run votes from everyone at the resort, plus the group and its meeting point.
 - Votes are a thumbs up or down with no counts, from everyone at the resort. Run lists show a thumb for which way skiers lean.
@@ -97,6 +99,7 @@ Payments left out on purpose.
 
 ## Still to do
 - [ ] Update to macOS 27.3.1 (Xcode 27.3 needs 26.6 or later), then install Xcode
+- [ ] Before launch: fetch restaurants through our own server, because the free lookup service isn't meant for lots of users
 - [ ] Before launch: a paid map background (OpenStreetMap's free one forbids offline use and can be blocked) and a commercial weather plan
 - [ ] Show the feed to a few skiing friends and ask which number they look at
 - [ ] Pick the test resort

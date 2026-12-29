@@ -31,7 +31,7 @@ const lift = (() => {
       rider.photo ? s("image", { href: rider.photo, x: x - 18, y: 44, width: 36, height: 36, "clip-path": "url(#round)", preserveAspectRatio: "xMidYMid slice" })
         : s("text", { class: "initial", x, y: 68 }, [...(rider.initial || rider.name)][0].toUpperCase()));
     // Faded and still until the ride starts. Everyone moves in their own time.
-    const icon = s("g", { class: rider.start ? "icon" : "icon riding", opacity: rider.start ? .4 : 1, style: `--late:${-(beat++ * 1.3)}s` }, ...feet,
+    const icon = s("g", { class: rider.start || rider.away ? "icon" : "icon riding", opacity: rider.start || rider.away ? .4 : 1, style: `--late:${-(beat++ * 1.3)}s` }, ...feet,
       s("path", { d: `M${x} 83C${x + 9} 84 ${x + 14} 90 ${x + 14} 98V116Q${x + 14} 123 ${x + 7} 123H${x - 7}Q${x - 14} 123 ${x - 14} 116V98C${x - 14} 90 ${x - 9} 84 ${x} 84Z`, fill }), head);
     a.append(icon, label);
     return a;

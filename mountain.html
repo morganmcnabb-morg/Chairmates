@@ -22,8 +22,10 @@
 <script src="where.js"></script>
 <script src="photo.js"></script>
 <script src="talk.js"></script>
+<script src="meet.js"></script>
 <script src="runs.js"></script>
 <script src="conditions.js"></script>
-<script>document.getElementById("mountain").append(conditions());</script>
+<script>document.getElementById("mountain").append(conditions());
+if (myGroup().id) listen(myGroup().id, { meet: meetUp(myGroup()).look }); // hear about a new meeting point here too</script>
 </body>
 </html>

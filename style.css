@@ -380,3 +380,18 @@ button:disabled { opacity:.6; }
 .card .wide { margin-top:14px; }
 [data-page=mountain] .part { margin-top:0; } [data-page=mountain] .title { align-items:center; } [data-page=mountain] .title .me { flex:none; padding:0; color:#fff; font-size:16px; } [data-page=mountain] .now { margin-top:22px; }
 [data-page=mountain] .resort:not(.full) .terrain { height:min(400px,46vh); }
+
+/* The homepage while your day runs: the group's map in place of the chairlift */
+.slope[hidden], .lift-box[hidden] { display:none; }
+.plan .meet-row { margin-top:14px; }
+.slope .group-map .resort:not(.full) { margin-top:14px; } .slope .resort:not(.full) .terrain { height:min(400px,46vh); }
+.side { display:flex; align-items:center; gap:14px; flex:none; } .part-top .side .open { color:#13703f; font-weight:600; }
+.friends .who button { display:flex; align-items:center; gap:12px; width:100%; padding:0; background:none; text-align:left; font:inherit; color:inherit; }
+.pick { min-height:48px; border-radius:24px; background:var(--snow) !important; color:var(--ink) !important; }
+.b-food { background:#b86a00; } .aim { cursor:crosshair; box-shadow:inset 0 0 0 4px var(--go); }
+.meet-alert { position:fixed; left:12px; right:12px; top:calc(12px + env(safe-area-inset-top)); z-index:20; display:flex; align-items:center; gap:12px; padding:14px 14px 14px 18px; border-radius:22px; background:var(--go); color:#fff; box-shadow:0 12px 34px #14262e59; animation:drop .35s ease-out; }
+.meet-alert div { flex:1; min-width:0; } .meet-alert b { display:block; font-size:18px; line-height:1.25; overflow-wrap:anywhere; } .meet-alert span { font-size:14px; }
+.meet-alert button { flex:none; min-width:56px; min-height:44px; border-radius:22px; background:#fff; color:var(--go); font-weight:600; }
+@keyframes drop { from { transform:translateY(-120%); } }
+@media (prefers-reduced-motion:reduce) { .meet-alert { animation:none; } }
+.group-map .wide[hidden] { display:none; }
