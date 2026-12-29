@@ -395,3 +395,4 @@ button:disabled { opacity:.6; }
 @keyframes drop { from { transform:translateY(-120%); } }
 @media (prefers-reduced-motion:reduce) { .meet-alert { animation:none; } }
 .group-map .wide[hidden] { display:none; }
+@media (max-width:374px) { nav { padding-left:8px; padding-right:8px; } nav a { padding:0 7px; font-size:14px; } .go { width:112px; margin-left:4px; font-size:15px; } }
