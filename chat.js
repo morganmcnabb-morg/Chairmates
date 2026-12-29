@@ -102,6 +102,6 @@
   if (navigator.onLine) {
     try { if (!(await session())) return location.replace("crew.html"); } catch {}
   }
-  listen(group.id, { chat: fresh, unsaid: latest, members: async () => { if (closed) return; await latest(); } });
+  listen(group.id, { meet: meetUp(group).look, chat: fresh, unsaid: latest, members: async () => { if (closed) return; await latest(); } });
   latest().catch(() => draw());
 })();

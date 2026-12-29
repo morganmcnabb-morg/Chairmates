@@ -43,5 +43,5 @@ if (myGroup().id) (async () => {
   page.append(el("section", { className: "share" }, el("h2", {}, "How was your day?"),
     composer({ label: "Share your ski day", placeholder: `Tell ${group.name}`, max: 500, send: ({ body, photo }) => act("add_post", { g: group.id, b: body, p: photo, m: me().mountain || null }) })), oops, list);
   try { await load(); } catch (problem) { list.replaceChildren(el("p", { className: "empty" }, /not in this group|not signed in/.test(problem?.message) ? "You're not in this group any more." : "Couldn't load the feed. Check your connection.")); }
-  listen(group.id, { feed: load }); // new posts, likes and comments appear by themselves
+  listen(group.id, { meet: meetUp(group).look, feed: load }); // new posts, likes and comments appear by themselves
 })();

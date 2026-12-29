@@ -73,15 +73,33 @@ function meetUp(group) {
     });
   };
 
-  const flat = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const choose = place => { chosen = place; where.value = place.name; found.replaceChildren(); ends.hidden = !["lifts", "runs"].includes(place.kind); };
-  where.oninput = () => {
-    if (chosen?.kind !== "spot") chosen = null; // a spot on the map can be renamed
-    ends.hidden = true;
-    const typed = flat(where.value.trim());
-    const hits = typed ? places.filter(p => flat(p.name).includes(typed)).sort((a, b) => flat(b.name).startsWith(typed) - flat(a.name).startsWith(typed)).slice(0, 5) : [];
-    found.replaceChildren(...hits.map(p => { const b = el("button", { type: "button" }, p.kind === "runs" ? dotOf(p.x) : el("span", { className: `dot b-${p.kind === "food" ? "food" : "lift"}` }), p.name, el("small", {}, { runs: "Run", lifts: "Lift", food: "Food & drink" }[p.kind])); b.onclick = () => choose(p); return el("li", {}, b); }));
+  const flat = s => s.normalize("NFKD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const showEnds = () => { ends.hidden = !["lifts", "runs"].includes(chosen?.kind); };
+  const choose = place => { chosen = place; where.value = place.name; found.replaceChildren(); showEnds(); };
+  // The best match is selected while you type. Leaving the box, or Enter, fills in its full name.
+  let own = ""; // what you typed, if you asked to keep it as it is
+  const settle = () => { if (chosen && chosen.kind !== "spot") choose(chosen); else found.replaceChildren(); };
+  const option = (on, click, ...kids) => {
+    const b = el("button", { type: "button" }, ...kids);
+    b.setAttribute("aria-pressed", String(on));
+    b.onmousedown = e => e.preventDefault(); // keep the box focused until the tap lands
+    b.onclick = click;
+    return el("li", {}, b);
   };
+  where.oninput = () => {
+    if (chosen?.kind === "spot") return; // a spot on the map can be renamed
+    const typed = flat(where.value);
+    if (typed !== own) own = "";
+    // Whole name first, then names that start with it, then any word that does, then anywhere in the name.
+    const score = p => { const n = ` ${flat(p.name)}`; return n === ` ${typed}` ? 3 : n.startsWith(` ${typed}`) ? 2 : n.includes(` ${typed}`) ? 1 : n.includes(typed) ? 0 : -1; };
+    const hits = typed ? places.map(p => ({ p, s: score(p) })).filter(h => h.s >= 0).sort((a, b) => b.s - a.s).slice(0, 5) : [];
+    chosen = !own && typed.length > 1 && hits[0]?.s > 0 ? hits[0].p : null;
+    found.replaceChildren(...hits.map(({ p }) => option(p === chosen, () => { choose(p); where.blur(); }, p.kind === "runs" ? dotOf(p.x) : el("span", { className: `dot b-${p.kind === "food" ? "food" : "lift"}` }), p.name, el("small", {}, { runs: "Run", lifts: "Lift", food: "Food & drink" }[p.kind]))),
+      ...(chosen && flat(chosen.name) !== typed ? [option(false, () => { own = typed; chosen = null; found.replaceChildren(); showEnds(); }, `Just “${where.value.trim()}”`, el("small", {}, "Not on the map"))] : []));
+    showEnds();
+  };
+  where.onblur = settle;
+  where.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); where.blur(); } };
   // Tap the map to meet right there. It's named after whatever is closest.
   const stopPicking = () => { picking = false; map?.getContainer().classList.remove("aim"); onMap.textContent = "Or tap a spot on the map"; };
   const pickSpot = e => {
@@ -99,14 +117,32 @@ function meetUp(group) {
     map.once("click", pickSpot);
     map.getContainer().scrollIntoView({ block: "center", behavior: "smooth" });
   };
+  // Lifts and runs, then restaurants. Works before the map is up, because the plan is often made before the day starts.
+  const again = () => { if (document.activeElement === where && where.value) where.oninput(); };
+  const know = r => {
+    resort = r;
+    const seen = new Set();
+    places = [...["lifts", "runs"].flatMap(kind => r[kind].map(x => ({ kind, x, name: x.name.slice(0, 60) }))).filter(p => !seen.has(p.kind + p.x.id) && seen.add(p.kind + p.x.id)), ...places.filter(p => p.kind === "food")];
+    again();
+  };
+  const fill = async () => {
+    if (fed) return;
+    fed = true;
+    try {
+      if (!resort) { const r = await loadResort(me().mountain); if (!r) return; if (!resort) know(r); }
+      const list = await foodNear(resort);
+      places.push(...list.map(f => ({ kind: "food", ...f })));
+      again();
+    } catch { fed = false; }
+  };
   const open = place => {
     form.hidden = false;
     onMap.hidden = !map;
-    if (resort && !fed) { fed = true; foodNear(resort).then(list => { places.push(...list.map(f => ({ kind: "food", ...f }))); if (document.activeElement === where && !chosen) where.oninput(); }).catch(() => { fed = false; }); }
+    fill();
     oops.textContent = "";
     setEnd("Bottom");
     if (place) choose(place);
-    else { chosen = null; where.value = ""; found.replaceChildren(); ends.hidden = true; }
+    else { chosen = null; own = ""; where.value = ""; found.replaceChildren(); ends.hidden = true; }
     const soon = new Date(Math.ceil((Date.now() + 20 * 60e3) / 900e3) * 900e3);
     when.value = `${String(soon.getHours()).padStart(2, "0")}:${String(soon.getMinutes()).padStart(2, "0")}`;
     form.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -128,6 +164,7 @@ function meetUp(group) {
   };
   form.onsubmit = async e => {
     e.preventDefault();
+    settle();
     const name = where.value.trim(), [h, m] = when.value.split(":").map(Number);
     if (!name) { oops.textContent = "Choose where to meet."; return where.focus(); }
     if (!when.value) { oops.textContent = "Choose a time."; return when.focus(); }
@@ -152,9 +189,9 @@ function meetUp(group) {
   };
   // Once the resort map is up: its lifts and runs can be picked, and the point shows as a flag.
   const ready = (r, m) => {
-    resort = r; map = m;
-    const seen = new Set();
-    places = ["lifts", "runs"].flatMap(kind => r[kind].map(x => ({ kind, x, name: x.name.slice(0, 60) }))).filter(p => !seen.has(p.kind + p.x.id) && seen.add(p.kind + p.x.id));
+    map = m;
+    know(r);
+    onMap.hidden = false;
     draw();
   };
   const here = run => { const b = el("button", { type: "button", className: "wide" }, "Meet here"); b.onclick = () => { document.querySelector(".resort.full .grow")?.click(); open({ kind: "runs", x: run, name: run.name.slice(0, 60) }); row.setAttribute("aria-expanded", "true"); }; return b; };

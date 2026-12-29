@@ -82,7 +82,7 @@ Payments left out on purpose.
 - **Our lift and run shapes**: match my track to a named lift or run.
 - **Background location (iPhone app)**: keeps recording with the phone in a pocket. Battery in the cold is the main risk.
 - **Bluetooth or ultra-wideband**: could point to a mate close by without signal. Short range, so later, if at all.
-- First iPhone build: Start day, record in my pocket, and tell lifts from runs. Test it on a real day before adding more.
+- First iPhone build: Start day, record in my pocket, tell lifts from runs, and a real notification (locked phone too) when a mate tells the group where to meet. Notifications need Apple's paid developer membership. Test it on a real day before adding more.
 
 ## Not tested yet
 - Opening the app with no signal at all (needs Safari or a real phone)
