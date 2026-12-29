@@ -58,8 +58,9 @@ function meetUp(group) {
     pin?.remove();
     pin = null;
     if (map && meet?.lat != null && meet.mountain === me().mountain) {
-      const flag = el("div", { className: "flag" }, el("b", {}, clock(meet.at)));
-      pin = L.marker([meet.lat, meet.lon], { icon: L.divIcon({ html: flag, className: "", iconSize: [84, 40], iconAnchor: [42, 40] }), title: `Meeting point: ${meet.place}`, zIndexOffset: 500, keyboard: false }).addTo(map);
+      const flag = el("div", { className: "flag" }); // just the spot: the time is in the row above
+      flag.innerHTML = '<svg viewBox="0 0 36 44" aria-hidden="true"><path d="M8 5v37" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M9 6h22l-6 7.500 6 7.500H9z" fill="#bd3b2b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M8 5v37" stroke="#14262e" stroke-width="3" stroke-linecap="round"/></svg>';
+      pin = L.marker([meet.lat, meet.lon], { icon: L.divIcon({ html: flag, className: "", iconSize: [36, 44], iconAnchor: [8, 42] }), title: `Meeting point: ${meet.place}`, zIndexOffset: 500, keyboard: false }).addTo(map);
     }
   };
   const look = async () => {

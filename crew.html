@@ -65,7 +65,7 @@ document.querySelector("form").onsubmit = async e => {
   if (button.hidden || button.disabled) return;
   // Accept the link on its own or inside a whole pasted message.
   const typed = $("link").value.trim(), token = (typed.match(/join(?:\.html)?#([\w-]+)/) || typed.match(/^([\w-]{16,})$/))?.[1];
-  if (!token) { $("error").textContent = typed ? "That isn't a group link. Ask your mate to tap Copy group link." : "Paste the link to continue."; return $("link").focus(); }
+  if (!token) { $("error").textContent = typed ? "That isn't a group link. Ask your mate to tap Add mates." : "Paste the link to continue."; return $("link").focus(); }
   $("error").textContent = "";
   button.disabled = true;
   try {

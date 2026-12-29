@@ -61,7 +61,8 @@ flowchart LR
 | Groups | Create one, share one link, join, rename, leave or remove someone |
 | Group chat | Members-only messages inside the group |
 | Meeting point | One lift, run, restaurant or spot on the map and a time, shown to the whole group and as a flag. Mates with the app open get an alert. Gone 30 minutes after |
-| Piste map look | White slopes, lavender shadows, fir trees, orange lifts, yellow ski routes and names, at every resort. Seen from above, not a tilted panorama |
+| Piste map look | White slopes, lavender shadows, fir trees, orange lifts, yellow ski routes and names, at every resort |
+| 3D view | The mountain from the valley side, like the big board at the lifts. Drag, pinch, twist, tap a run. Draws only when something moves. Not tried on a real phone |
 | Live map of mates | Replaces the chairlift on Home once you start your day. Shows roughly where everyone is, if they choose to share and are at the mountain. Tested with pretend GPS |
 | Who's riding | Mates who have started their day move on the chairlift and top the list. The rest are faded |
 | Conditions | Open lifts and runs, snow, avalanche risk for European resorts that report it. Weather everywhere |

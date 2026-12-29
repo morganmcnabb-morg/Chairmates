@@ -12,7 +12,7 @@ const blend = (a, b, t) => a.map((n, i) => n + (b[i] - n) * t);
 
 const metresHigh = data => { const h = new Float32Array(256 * 256); for (let i = 0; i < h.length; i++) h[i] = data[i * 4] * 256 + data[i * 4 + 1] + data[i * 4 + 2] / 256 - 32768; return h; };
 // beside: the heights of the squares left, right, above and below, where they're loaded, so shadows carry on across the edges.
-function snowTile(canvas, { x, y, z }, high, colours, beside = []) {
+function snowTile(canvas, { x, y, z }, high, colours, beside = [], plant) {
   const N = 256, out = new ImageData(N, N), wood = new Uint8Array(N * N), dark = new Float32Array(N * N);
   const [west, east, north, south] = beside, own = (r, c) => high[r * N + c];
   const height = (r, c) => !high ? 0 : c < 0 ? west ? west[r * N + N - 1] : 2 * own(r, 0) - own(r, 1) : c >= N ? east ? east[r * N] : 2 * own(r, N - 1) - own(r, N - 2)
@@ -50,6 +50,7 @@ function snowTile(canvas, { x, y, z }, high, colours, beside = []) {
     const seed = Math.sin((x * 256 + c) * 12.9898 + (y * 256 + r) * 78.233) * 43758.5453, chance = seed - Math.floor(seed);
     const cx = c + Math.round(chance * 2), i = r * N + cx;
     if (!wood[i] || chance > .85) continue;
+    if (plant) { plant(cx, r + 1, 2.8 + chance * 1.6, Math.min(1, dark[i] * 1.4 + (chance - .4) * .3)); continue; } // the 3D view stands them up itself
     const tall = (2.8 + chance * 1.6) * S, px = cx * S, py = (r + 1) * S;
     pen.fillStyle = dark[i] > .3 ? "#3d5160" : chance > .4 ? "#6b8389" : "#536c74";
     pen.beginPath(); pen.moveTo(px, py - tall); pen.lineTo(px + tall * .36, py); pen.lineTo(px - tall * .36, py); pen.fill();
@@ -99,15 +100,21 @@ async function namesAround({ id, mountain, at, shapes }) {
   return list;
 }
 
+// Run and lift names, and where each one goes.
+function namesOn({ shapes, lifts, runs }) {
+  const middle = parts => { const l = parts.reduce((a, b) => b.length > a.length ? b : a); return l[Math.floor(l.length / 2)]; };
+  const said = new Set();
+  const once = x => !said.has(x.name) && said.add(x.name);
+  const onRuns = !shapes ? [] : runs.filter(r => shapes.runs[r.id]?.length && once(r)).map(r => ({ at: middle(shapes.runs[r.id]), name: r.name, kind: "run", dot: isShut(r) ? "shut" : gradeOf(r)[0], from: 13 }));
+  const onLifts = !shapes ? [] : lifts.filter(l => shapes.lifts[l.id]?.length && once(l)).map(l => { const line = shapes.lifts[l.id][0], a = line[0], b = line.at(-1); return { at: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], name: l.name.replace(/^\S+ • /, ""), kind: "lift", from: 13.5 }; });
+  return { onRuns, onLifts };
+}
+
 // Writes names on the map, most important first, and leaves out any that would overlap.
 function nameMap(map, resort) {
   const layer = L.layerGroup().addTo(map);
   let around = [];
-  const middle = parts => { const l = parts.reduce((a, b) => b.length > a.length ? b : a); return l[Math.floor(l.length / 2)]; };
-  const { shapes, lifts, runs } = resort, said = new Set();
-  const once = x => !said.has(x.name) && said.add(x.name);
-  const onRuns = !shapes ? [] : runs.filter(r => shapes.runs[r.id]?.length && once(r)).map(r => ({ at: middle(shapes.runs[r.id]), name: r.name, kind: "run", dot: isShut(r) ? "shut" : gradeOf(r)[0], from: 13 }));
-  const onLifts = !shapes ? [] : lifts.filter(l => shapes.lifts[l.id]?.length && once(l)).map(l => { const line = shapes.lifts[l.id][0], a = line[0], b = line.at(-1); return { at: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], name: l.name.replace(/^\S+ • /, ""), kind: "lift", from: 13.5 }; });
+  const { onRuns, onLifts } = namesOn(resort);
   const draw = () => {
     layer.clearLayers();
     const zoom = map.getZoom(), size = map.getSize(), taken = [], towns = around.filter(a => a.kind === "town" && a.rank), rest = around.filter(a => !towns.includes(a));

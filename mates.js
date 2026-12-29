@@ -47,7 +47,7 @@ function liveMap(group, members, under, user, meet, changed = () => {}) {
   // Moves the map so every mate, and the meeting point, is in view.
   function everyone() {
     const points = [...[...pins.values()].map(p => p.getLatLng()), ...(meet.point() ? [meet.point()] : [])];
-    if (points.length) view.map.fitBounds(L.latLngBounds(points), { padding: [60, 60], maxZoom: 15 });
+    if (points.length) view.map.fitBounds(L.latLngBounds(points), { paddingTopLeft: [60, 50], paddingBottomRight: [70, 100], maxZoom: 15 });
   }
   const find = id => { if (!pins.has(id)) return; view.map.setView(pins.get(id).getLatLng(), Math.max(view.map.getZoom(), 15)); view.box.scrollIntoView({ block: "center", behavior: "smooth" }); };
   async function start() {
@@ -60,7 +60,8 @@ function liveMap(group, members, under, user, meet, changed = () => {}) {
         const choose = run => { if (meet.picking()) return; view.choose(run, !!run); show(run); if (run) card.querySelector(".vote").after(meet.here(run)); };
         view = resortMap(resort, choose, card);
         card.addEventListener("done", () => choose(null));
-        slot.append(view.box, el("p", { className: "why hint-tap" }, resort.shapes ? "Tap a run for photos, conditions and votes." : `Runs aren't drawn on the ${mountain} map yet.`));
+        slot.append(view.box, ...(resort.shapes ? [] : [el("p", { className: "why hint-tap" }, `Runs aren't drawn on the ${mountain} map yet.`)]));
+        view.box.querySelector(".stage").append(share);
         view.start();
         meet.ready(resort, view.map);
         talk.load().catch(() => {});

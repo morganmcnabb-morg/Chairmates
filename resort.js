@@ -166,7 +166,11 @@ function resortMap(resort, onRun, card) {
   const { mountain, at, shapes, lifts, runs, live } = resort;
   const place = el("div", { className: "terrain", role: "region", "aria-label": `Map of ${mountain}` });
   const grow = el("button", { type: "button", className: "grow" }, "Full screen");
-  const box = el("div", { className: "resort" }, el("div", { className: "stage" }, place, grow), ...(card ? [card] : []));
+  const lean = el("button", { type: "button", className: "grow lean" }, "3D view");
+  // Mates and the meeting flag come along to the 3D view.
+  const pins = () => { const all = []; map.eachLayer(l => { const html = l.options.icon?.options.html; if (html?.matches?.(".mate, .flag")) { const { lat, lng } = l.getLatLng(), mate = html.matches(".mate"); all.push({ at: [lat, lng], html, beside: mate ? 22 - l.options.icon.options.iconAnchor[0] : 10, faded: l.options.opacity }); } }); return all; };
+  lean.onclick = () => { if (map) tiltView(resort, { pins, pick: run => onRun(run) }); };
+  const box = el("div", { className: "resort" }, el("div", { className: "stage" }, place, grow, ...(shapes && canTilt() ? [lean] : [])), ...(card ? [card] : []));
   const lines = new Map(), touch = matchMedia("(pointer:coarse)").matches;
   let chosen, map;
   // Open: solid colour. Closed: grey dashes. Unknown at a resort that does report: pale colour.

@@ -20,7 +20,7 @@
 
     const said = el("p", { className: "said" });
     said.setAttribute("role", "status");
-    const copy = el("button", { type: "button", className: "wide" }, "Copy group link");
+    const copy = el("button", { type: "button", className: "wide" }, "Add mates");
     const copyLink = async told => {
       try {
         await navigator.clipboard.writeText(link);
